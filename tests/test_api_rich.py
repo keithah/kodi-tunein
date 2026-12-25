@@ -217,9 +217,35 @@ def test_bad_url_in_browse_raises_tunein_error(client):
         client.browse(url="http://[")
 
 
-def test_bad_url_in_reply_raises_tunein_error():
-    with pytest.raises(TuneInError):
-        replying({"Items": [{"GuideId": "c1", "Actions": {"Browse": {"Url": "http://["}}}]}).home()
+def test_bad_url_in_reply_drops_only_that_link():
+    bad = {"Url": "http://["}
+    [shelf] = replying({"Items": [
+        {"Type": "Container", "Title": "T", "ContainerNavigation": bad, "Children": [
+            {"GuideId": "c1", "Title": "A", "Actions": {"Browse": bad}}]},
+    ]}).home()
+    assert (shelf.title, shelf.more_url) == ("T", "")
+    assert (shelf.items[0].title, shelf.items[0].browse_url) == ("A", "")
+
+
+def test_bad_url_in_opml_reply_drops_only_that_link():
+    link = {"type": "link", "text": "A", "guide_id": "c1", "URL": "http://["}
+    [shelf] = replying({"head": {"status": "200"}, "body": [link]}).browse()
+    assert (shelf.items[0].title, shelf.items[0].browse_url) == ("A", "")
+
+
+@pytest.mark.parametrize("play", [None, "absent"])
+def test_rich_item_without_a_play_action_is_not_playable(play):
+    actions = {"Browse": {}} if play == "absent" else {"Play": play}
+    [shelf] = replying({"Items": [{"GuideId": "s1", "Actions": actions}]}).home()
+    assert not shelf.items[0].playable
+
+
+def test_describe_coerces_non_text_fields():
+    data = {"element": "station", "guide_id": "s1", "name": 5, "title": ["x"], "slogan": {"a": 1},
+            "description": 7, "location": [], "genre_name": True}
+    p = replying({"head": {"status": "200"}, "body": [data]}).describe("s1")
+    assert (p.item.title, p.item.subtitle, p.slogan, p.description, p.location, p.genre) == (
+        "", "", "", "", "", "")
 
 
 def test_opml_local_groups_playable_stations(client):

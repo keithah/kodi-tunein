@@ -1,0 +1,4 @@
+ { "head": {	"status": "400",
+	"fault": "No associated account",
+	"fault_code": "validation.deviceNotAssociated"}, "body": [
+] }

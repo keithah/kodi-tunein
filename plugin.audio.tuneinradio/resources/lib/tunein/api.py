@@ -4,11 +4,11 @@ The OPML one (https://opml.radiotime.com) is the dependable base. The "rich" one
 (https://api.tunein.com) feeds home, search and profile pages.
 """
 import urllib.parse
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
-from .errors import TuneInError
+from .errors import NetworkError, TuneInError
 from .http import Fetch, fetch_json
-from .models import Item, NowPlaying, Profile, Shelf, Stream
+from .models import Account, Item, NowPlaying, Profile, Shelf, Stream
 
 OPML = "https://opml.radiotime.com/"
 API = "https://api.tunein.com/"
@@ -66,10 +66,20 @@ def _bool(value) -> bool:
 
 
 def _without_global_params(url: str) -> str:
-    parts = _split(_https(url))
+    """A link from a reply, fit to store; "" if it cannot be read."""
+    try:
+        parts = _split(_https(url))
+    except TuneInError:
+        return ""  # lose this one link, not the whole page
     query = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
              if k not in GLOBAL_PARAMS]
     return urllib.parse.urlunsplit(parts._replace(query=urllib.parse.urlencode(query, safe=":,")))
+
+
+def _first(sources: list, *keys: str) -> str:
+    """The first text found under any of keys, trying each key in every source."""
+    return next((source[key] for key in keys for source in sources
+                 if _str(source.get(key))), "")
 
 
 def _item(outline: dict) -> Item:
@@ -94,6 +104,7 @@ def _item(outline: dict) -> Item:
         bitrate=_int(outline.get("bitrate")),
         start=_str(outline.get("start")),
         duration=_int(outline.get("duration") or outline.get("topic_duration")),
+        is_favorite=_bool(outline.get("is_preset")),
     )
 
 
@@ -133,7 +144,7 @@ def _rich_item(data: dict) -> Item:
         kind=kind,
         subtitle=_str(data.get("Subtitle")),
         image=_https(_str(data.get("Image"))),
-        playable="Play" in actions,
+        playable=actions.get("Play") is not None,
         browse_url=_without_global_params(url) if url else "",
         premium=any(_bool(flag) for flag in (play.get("IsPremium"),
                                              play.get("SubscriptionRequired"),
@@ -178,6 +189,10 @@ class TuneInClient:
             self._params["latlon"] = latlon
 
     def _body(self, url: str, params: dict) -> list:
+        return self._reply(url, params)[1]
+
+    def _reply(self, url: str, params: dict) -> Tuple[dict, list]:
+        """(head, body) of an OPML reply."""
         response = self._fetch(url, dict(params, **self._params))
         head = response.get("head") if isinstance(response, dict) else None
         if not isinstance(head, dict):
@@ -186,7 +201,7 @@ class TuneInClient:
         if status != "200":
             raise TuneInError(head.get("fault") or "TuneIn returned an error",
                               str(head.get("fault_code") or status))
-        return _dicts(response.get("body") or [])
+        return head, _dicts(response.get("body") or [])
 
     def _rich(self, url: str, params: Optional[dict] = None) -> dict:
         response = self._fetch(url, dict(params or {}, **self._params))
@@ -228,10 +243,10 @@ class TuneInClient:
         data = body[0]
         kind = (_KIND_BY_ITEM.get(_str(data.get("element")))
                 or _KIND_BY_PREFIX.get(guide_id[:1], "category"))
-        slogan = data.get("slogan") or ""
+        slogan = _str(data.get("slogan"))
         item = Item(
             guide_id=data.get("guide_id") or guide_id,
-            title=data.get("name") or data.get("title") or "",
+            title=_str(data.get("name")) or _str(data.get("title")),
             kind=kind,
             subtitle=slogan,
             image=_https(_str(data.get("logo"))),
@@ -240,9 +255,9 @@ class TuneInClient:
         )
         return Profile(
             item=item,
-            description=data.get("description") or "",
-            location=data.get("location") or "",
-            genre=data.get("genre_name") or "",
+            description=_str(data.get("description")),
+            location=_str(data.get("location")),
+            genre=_str(data.get("genre_name")),
             slogan=slogan,
             has_schedule=_bool(data.get("has_schedule")),
         )
@@ -316,3 +331,59 @@ class TuneInClient:
                  or _str(_dict(data.get("Primary")).get("Image")))
         return NowPlaying(_str(header.get("Title")), _str(header.get("Subtitle")),
                           _https(image))
+
+    def claim_code(self) -> str:
+        """A short code the user types at account.LINK_URL to link this device."""
+        body = self._body(OPML + "Account.ashx", {"c": "claim"})
+        code = _str(body[0].get("key")) if body else ""
+        if not code:
+            raise TuneInError("TuneIn did not send a sign-in code")
+        return code
+
+    def join(self, username: str, password: str) -> Account:
+        """Link this device by password. The password is sent once and not kept.
+
+        It goes in the (https) query string: Cloudflare, in front of TuneIn,
+        answers a POST from urllib with a browser challenge instead.
+        """
+        self._body(OPML + "Account.ashx",
+                   {"c": "join", "username": username, "password": password})
+        account = self.account()
+        if account is None:
+            raise TuneInError("TuneIn did not sign this device in")
+        account.username = account.username or username
+        account.display_name = account.display_name or account.username
+        return account
+
+    def account(self) -> Optional[Account]:
+        """Who this device is linked to, or None. The names may be empty."""
+        try:
+            head, body = self._reply(OPML + "Account.ashx", {"c": "query"})
+        except TuneInError as error:
+            if error.code == "validation.deviceNotAssociated":
+                return None
+            raise
+        # No linked reply has been seen yet, so look in the likely places.
+        sources = [head] + body[:1]
+        username = _first(sources, "username", "text", "name", "email")
+        return Account(username, _first(sources, "display_name", "name", "text") or username)
+
+    def sign_out(self) -> bool:
+        """Unlink this device. False if TuneIn still has it linked."""
+        try:
+            self._body(OPML + "Account.ashx", {"c": "drop"})
+        except NetworkError:
+            raise
+        except TuneInError:
+            pass  # account() below says whether we are still linked
+        return self.account() is None
+
+    def favorites(self) -> List[Shelf]:
+        return _shelves(self._body(OPML + "Browse.ashx", {"c": "presets"}))
+
+    def add_favorite(self, guide_id: str) -> None:
+        """Stations and shows only; TuneIn refuses episode ids."""
+        self._body(OPML + "Preset.ashx", {"c": "add", "id": guide_id})
+
+    def remove_favorite(self, guide_id: str) -> None:
+        self._body(OPML + "Preset.ashx", {"c": "remove", "id": guide_id})

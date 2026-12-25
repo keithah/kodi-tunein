@@ -1,0 +1,5 @@
+ { "head": {	"status": "200"}, "body": [
+ { "element" : "outline",
+"type" : "text",
+"text" : "No Favorites available" }
+] }

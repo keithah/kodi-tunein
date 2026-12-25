@@ -1,0 +1,43 @@
+ { "head": {	"title": "Favorites",
+	"status": "200"}, "body": [
+ { "element" : "outline",
+"text" : "Shows (1)",
+"key" : "shows", 
+"children": [
+ { "element" : "outline",
+"type" : "link",
+"text" : "Variety Mix w/ Rotating Hosts",
+"URL" : "http://opml.radiotime.com/Tune.ashx?c=pbrowse&id=p1360631&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=00000000000000000000000000000000",
+"guide_id" : "p1360631",
+"subtext" : "KEXP Radio hand selects all of its music, with...",
+"item" : "show",
+"image" : "http://cdn-profiles.tunein.com/s32537/images/logod.png?t=3",
+"current_track" : "KEXP Radio hand selects all of its music, with...",
+"preset_number" : "2",
+"preset_id" : "p1360631",
+"is_preset" : "true" }
+] },
+ { "element" : "outline",
+"text" : "Stations (1)",
+"key" : "stations", 
+"children": [
+ { "element" : "outline",
+"type" : "audio",
+"text" : "90.3 | KEXP (College Radio)",
+"URL" : "http://opml.radiotime.com/Tune.ashx?id=s32537&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=00000000000000000000000000000000",
+"bitrate" : "160",
+"reliability" : "100",
+"guide_id" : "s32537",
+"subtext" : "Variety Mix w/ Rotating Hosts",
+"genre_id" : "g6",
+"formats" : "aac",
+"show_id" : "p1360631",
+"item" : "station",
+"image" : "http://cdn-profiles.tunein.com/s32537/images/logod.png?t=3",
+"current_track" : "Variety Mix w/ Rotating Hosts",
+"now_playing_id" : "s32537",
+"preset_number" : "1",
+"preset_id" : "s32537",
+"is_preset" : "true" }
+] }
+] }
