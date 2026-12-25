@@ -245,7 +245,7 @@ class TuneInClient:
                 or _KIND_BY_PREFIX.get(guide_id[:1], "category"))
         slogan = _str(data.get("slogan"))
         item = Item(
-            guide_id=data.get("guide_id") or guide_id,
+            guide_id=_str(data.get("guide_id")) or guide_id,
             title=_str(data.get("name")) or _str(data.get("title")),
             kind=kind,
             subtitle=slogan,
@@ -365,6 +365,10 @@ class TuneInClient:
             raise
         # No linked reply has been seen yet, so look in the likely places.
         sources = [head] + body[:1]
+        # "text" is often a sentence for people to read, not anyone's name.
+        sources = [{k: v for k, v in source.items()
+                    if not (k == "text" and len(_str(v).split()) > 1)}
+                   for source in sources]
         username = _first(sources, "username", "text", "name", "email")
         return Account(username, _first(sources, "display_name", "name", "text") or username)
 

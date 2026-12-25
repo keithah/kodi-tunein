@@ -114,3 +114,16 @@ def test_no_playable_stream_raises(streams):
     with pytest.raises(TuneInError) as error:
         resolve(streams, "best", lambda url: "")
     assert error.value.message == "No playable stream"
+
+
+def test_quality_cap_beats_direct_and_reliability():
+    loud = stream(320, url="http://s/loud", reliability=100)
+    modest = stream(96, url="http://s/modest", is_direct=False, reliability=10)
+    assert order_streams([loud, modest], "balanced") == [modest, loud]
+    assert order_streams([loud, modest], "best") == [loud, modest]
+
+
+def test_lowest_bitrate_wins_when_nothing_fits_the_cap():
+    reliable = stream(320, url="http://s/r", reliability=100)
+    small = stream(96, url="http://s/s", is_direct=False, reliability=10)
+    assert order_streams([reliable, small], "saver") == [small, reliable]

@@ -212,3 +212,9 @@ def test_browse_url_rejects_foreign_host(client, calls, url):
     with pytest.raises(TuneInError):
         client.browse(url=url)
     assert not calls
+
+
+@pytest.mark.parametrize("bad", [None, 7, ["s1"], ""])
+def test_describe_ignores_a_guide_id_that_is_not_text(bad):
+    client = body({"element": "station", "name": "N", "guide_id": bad})
+    assert client.describe("s32537").item.guide_id == "s32537"

@@ -220,3 +220,16 @@ def test_refused_favorite_raises():
     reply = {"head": {"status": "400", "fault": "Required parameter 'id' not provided"}}
     with pytest.raises(TuneInError):
         replying(reply).add_favorite("t1")
+
+
+@pytest.mark.parametrize("body", [
+    [{"type": "text", "text": "This device is now associated with your account."}],
+    [],
+])
+def test_join_keeps_the_typed_username_over_a_sentence(body):
+    reply = {"head": {"status": "200"}, "body": body}
+    assert replying(reply).join("someone", "pw") == Account("someone", "someone")
+
+
+def test_linked_fixture_says_it_is_synthetic():
+    assert "SYNTHETIC" in load(LINKED)["head"]["note"]

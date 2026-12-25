@@ -18,10 +18,11 @@ def order_streams(streams: List[Stream], quality: str) -> List[Stream]:
     cap = _CAPS.get(quality)
 
     def rank(stream):
-        over = cap is not None and stream.bitrate > cap
-        # Within the cap the highest bitrate is closest; above it, the lowest.
-        closeness = stream.bitrate if over else -stream.bitrate
-        return (not stream.is_direct, -stream.reliability, over, closeness)
+        # The cap is firm: whatever fits it comes first. If nothing does, the
+        # lowest bitrate wins, however good the bigger streams look.
+        if cap is not None and stream.bitrate > cap:
+            return (True, stream.bitrate, not stream.is_direct, -stream.reliability)
+        return (False, not stream.is_direct, -stream.reliability, -stream.bitrate)
 
     return sorted((s for s in streams if s.playable), key=rank)
 

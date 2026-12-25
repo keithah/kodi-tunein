@@ -1,3 +1,4 @@
-{ "head": { "status": "200" }, "body": [
+{ "head": { "status": "200",
+  "note": "SYNTHETIC: hand-made. The reply for a linked device has not been observed." }, "body": [
 { "element" : "outline", "type" : "text", "text" : "example-listener" }
 ] }
