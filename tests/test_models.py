@@ -5,7 +5,8 @@ import pytest
 from tunein.models import Account, Item, NowPlaying, Profile, Shelf, Stream
 
 ITEM = Item("s1", "Ö3", "station", subtitle="sub", image="https://x/y.png", playable=True,
-            browse_url="u", premium=True, is_favorite=True, bitrate=128, start="now", duration=5)
+            browse_url="u", premium=True, is_favorite=True, bitrate=128, start="now", duration=5,
+            unavailable=True)
 SHELF = Shelf("Top", [ITEM], more_url="more")
 
 

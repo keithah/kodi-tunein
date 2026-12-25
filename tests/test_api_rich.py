@@ -96,8 +96,8 @@ def test_radiotime_api_host_is_rewritten(client, calls):
     assert calls[-1].params["serial"] == "test-serial"
 
 
-def test_category(client, calls):
-    shelves = client.category("music")
+def test_a_category_page(client, calls):
+    shelves = client.browse(url=API + "categories/music")
     assert calls[-1].url == API + "categories/music"
     assert shelves[0].title == "" and shelves[0].items  # a container with no title
     assert shelves[1].title == "TuneIn Exclusive Music Stations"
@@ -106,8 +106,8 @@ def test_category(client, calls):
 
 
 def test_guide_id_cannot_change_the_path(client, calls):
-    client.category("../x?y")
-    assert calls[-1].url == API + "categories/..%2Fx%3Fy"
+    client.now_playing("../x?y")
+    assert calls[-1].url == API + "profiles/..%2Fx%3Fy/nowPlaying"
 
 
 def test_search_groups_by_container(client, calls):

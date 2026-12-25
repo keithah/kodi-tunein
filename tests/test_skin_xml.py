@@ -99,7 +99,7 @@ def test_cards_and_tiles_have_badges(list_id):
     [panel] = [c for c in controls() if c.get("id") == list_id]
     for layout in panel.findall("itemlayout") + panel.findall("focusedlayout"):
         conditions = " ".join(e.text for e in layout.iter("visible"))
-        for name in ("favorite", "premium", "guide_id"):
+        for name in ("favorite", "premium", "unavailable", "guide_id"):
             assert "Property(%s)" % name in conditions
 
 
@@ -108,3 +108,10 @@ def test_the_bars_heart_goes_when_something_else_than_tunein_plays():
     heart = skin.index('id="604"')
     condition = skin[:heart].rsplit("<visible>", 1)[1].split("</visible>")[0]
     assert "!String.IsEmpty(Window(Home).Property(tunein.guide_id))" in condition
+
+
+def test_nothing_is_marked_as_playing_while_nothing_plays():
+    """The id is known before the stream opens, and it may never open."""
+    marks = [e.text for e in ElementTree.parse(MAIN).getroot().iter("visible")
+             if "ListItem.Property(guide_id)" in (e.text or "")]
+    assert marks and all("Player.HasAudio" in mark for mark in marks)

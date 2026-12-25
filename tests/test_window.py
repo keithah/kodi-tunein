@@ -93,6 +93,23 @@ def test_opening_loads_home_in_the_background(ui, threads):
     assert titles(ui, 301) == [] and len(threads.jobs) == 1
 
 
+@pytest.mark.parametrize("control_id", [window.STOP, window.PLAY, window.FAVORITE,
+                                        window.SCHEDULE])
+def test_buttons_before_there_is_a_page(ui, control_id):
+    ui.onClick(control_id)
+    assert ui.getFocusId() == SIDEBAR
+
+
+def test_cards_say_what_cannot_be_played(home, client, threads):
+    client.replies["browse"] = [Shelf("", [
+        station("s1", unavailable=True), station("s2", premium=True, unavailable=True),
+        station("s3")])]
+    section(home, "music")
+    threads.run()
+    assert [(i.getProperty("premium"), i.getProperty("unavailable"))
+            for i in home.getControl(TILES).items] == [("", "1"), ("1", ""), ("", "")]
+
+
 def test_home_fills_the_rows(home):
     assert titles(home, 301) == ["Station s1", "Station s2"]
     assert titles(home, 302) == ["Country", "Jazz"] and titles(home, 303) == []
@@ -604,6 +621,20 @@ def test_signing_out(home, client, threads, monkeypatch, unlinked):
     assert ("lost" in xbmcgui.dialogs[-1][1][1]) is not unlinked
 
 
+@pytest.mark.parametrize("change", ["code", "password", "sign out"])
+def test_the_folder_listing_forgets_who_was_signed_in(
+        home, client, threads, sign_in_dialog, change):
+    xbmcgui.windows[10000][context.ACCOUNT] = "whoever it was"
+    who = Account("someone")
+    client.replies.update(account=who, join=who)
+    sign_in_dialog["account"] = who
+    xbmcgui.answers["input"].extend(["someone", "hunter2"])
+    xbmcgui.answers["yesno"].append(True)
+    home.onClick({"code": CODE, "password": PASSWORD, "sign out": SIGN_OUT}[change])
+    threads.run()
+    assert context.ACCOUNT not in xbmcgui.windows[10000]
+
+
 def test_not_signing_out_after_all(home, client, threads):
     client.replies["account"] = Account("someone")
     section(home, "account")
@@ -666,3 +697,19 @@ def test_open_window_without_storage(monkeypatch):
     monkeypatch.setattr(context, "get_client", lambda: None)
     window.open_window()
     assert xbmcgui.notifications[-1][1] == "Could not read or save addon data."
+
+
+def test_any_other_failure_to_open_is_a_notification(monkeypatch):
+    secret = "abcdef"
+
+    def fail(self):
+        raise RuntimeError(secret)
+
+    xbmc.reset()
+    xbmcgui.reset()
+    monkeypatch.setattr(context, "get_store", lambda: None)
+    monkeypatch.setattr(context, "get_client", lambda: None)
+    monkeypatch.setattr(window.TuneInWindow, "doModal", fail)
+    window.open_window()
+    assert xbmcgui.notifications[-1][1] == "Something went wrong. See the Kodi log."
+    assert "abcdef" not in repr(xbmc.logs) and "tunein.window" not in xbmcgui.windows[10000]

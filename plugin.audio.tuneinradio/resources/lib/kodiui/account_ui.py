@@ -21,6 +21,7 @@ def signed_in_text(account: Account) -> str:
 
 
 def welcome(account: Account) -> None:
+    context.forget_account()
     notify(signed_in_text(account), logged=string(30050))
 
 
@@ -40,6 +41,7 @@ def signin() -> None:
 def _by_code():
     client = context.get_client()
     code = client.claim_code()
+    context.forget_account()  # the code may be used even after this dialog is closed
     monitor = xbmc.Monitor()
     progress = xbmcgui.DialogProgress()
     progress.create(string(30052), "%s [B]%s[/B]\n%s [B]%s[/B]\n%s" % (
@@ -111,5 +113,6 @@ def confirm_signout(leave) -> bool:
     if not dialog.yesno(string(30061), string(30062)):
         return False
     done = leave(lambda: dialog.yesno(string(30061), string(30063)))
+    context.forget_account()
     notify(string(30065 if done else 30064))
     return done

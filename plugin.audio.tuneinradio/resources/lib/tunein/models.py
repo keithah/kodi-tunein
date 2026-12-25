@@ -26,6 +26,7 @@ class Item(Model):
     bitrate: int = 0
     start: str = ""
     duration: int = 0
+    unavailable: bool = False  # TuneIn refuses to play it, without saying why
 
     def times(self) -> Optional[Tuple[datetime, datetime]]:
         """When a scheduled show starts and ends, in local time. TuneIn's times are GMT."""

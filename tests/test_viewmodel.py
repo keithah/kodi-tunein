@@ -277,6 +277,12 @@ def test_toggle_favourite(vm, client):
     assert client.calls[-1] == ("remove_favorite", "s1")
 
 
+def test_favourites_forgotten_while_one_is_added(vm, client):
+    vm.toggle_favorite(station("s2"))
+    client.add_favorite = lambda guide_id: setattr(vm, "_favorites", None)
+    assert vm.toggle_favorite(station("s1")) is True
+
+
 def test_a_failed_favourite_changes_nothing(vm, client):
     item = station()
     client.replies["add_favorite"] = NetworkError("Could not connect. Check your network.")

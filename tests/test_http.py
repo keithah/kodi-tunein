@@ -63,7 +63,7 @@ def test_fetch_text_decodes_body(monkeypatch):
 
 def test_fetch_text_stops_reading_an_endless_body(monkeypatch):
     fake_urlopen(monkeypatch, body=b"a" * (3 * 1024 * 1024))
-    assert len(fetch_text("http://radio.example/live")) == 1024 * 1024
+    assert len(fetch_text("http://radio.example/live")) == 64 * 1024
 
 
 def test_fetch_text_refuses_non_web_urls(monkeypatch):
@@ -110,3 +110,22 @@ def test_within_does_not_wait_for_slow_work():
         within(0.05, lambda: done.wait(5))
     assert not done.is_set()
     done.set()
+
+
+def test_fetch_text_gives_up_on_a_live_stream(monkeypatch):
+    """Such a server keeps sending, so no single read ever times out."""
+    now = [0.0]
+
+    class Radio(io.BytesIO):
+        def read1(self, size=-1):
+            now[0] += 1
+            return b"a"
+
+        def read(self, size=-1):
+            raise AssertionError("waits for all of it")
+
+    monkeypatch.setattr("tunein.http.time.monotonic", lambda: now[0])
+    monkeypatch.setattr("urllib.request.urlopen", lambda request, timeout: Radio())
+    with pytest.raises(NetworkError):
+        fetch_text("http://radio.example/a.m3u")
+    assert now[0] < 10

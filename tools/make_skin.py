@@ -87,12 +87,14 @@ def grow(x, y, focus):
             'tween="sine" condition="%s">Conditional</animation>' % (x, y, focus))
 
 
-def playing(property_name="ListItem.Property(guide_id)"):
-    return "String.IsEqual(%s,Window(Home).Property(tunein.guide_id))" % property_name
+def playing():
+    """The id is set before its stream opens, which may fail."""
+    return ("Player.HasAudio + String.IsEqual(ListItem.Property(guide_id),"
+            "Window(Home).Property(tunein.guide_id))")
 
 
 def badges(x, y, width, height):
-    """On a card's corners: a favourite, what is playing, and what needs Premium."""
+    """On a card's corners: a favourite, what is playing, and what cannot be played by all."""
     return "".join([
         '<control type="group">%s%s%s</control>' % (
             visible(has("favorite")),
@@ -102,11 +104,13 @@ def badges(x, y, width, height):
             visible(has("guide_id") + " + " + playing()),
             image(x + 10, y + 10, 40, 40, "circle.png", TEAL),
             image(x + 16, y + 16, 28, 28, "icon-playing.png", BACKGROUND)),
-        '<control type="group">%s%s%s</control>' % (
-            visible(has("premium")),
-            image(x + 10, y + height - 44, 120, 34, "panel.png", "E60B1B2B", border=16),
-            label(x + 10, y + height - 44, 120, 34, text(30120), "font10", TEAL,
-                  align="center"))])
+    ] + ['<control type="group">%s%s%s</control>' % (
+        visible(has(name)),
+        image(x + 10, y + height - 44, badge_width, 34, "panel.png", "E60B1B2B", border=16),
+        label(x + 10, y + height - 44, badge_width, 34, text(words), "font10", colour,
+              align="center"))
+        for name, words, badge_width, colour in (("premium", 30120, 120, TEAL),
+                                                 ("unavailable", 30128, 160, GREY))])
 
 
 def tile_layouts(list_id):

@@ -1,6 +1,7 @@
 import http.client
 import json
 import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -10,8 +11,8 @@ from .errors import NetworkError, TuneInError
 
 Fetch = Callable[[str, dict], Any]  # (url, params) -> parsed JSON
 
-# A playlist is tiny; the cap stops us reading a live audio stream forever.
-MAX_BYTES = 1024 * 1024
+# A playlist is tiny, but what its address leads to can be a live stream, which never ends.
+MAX_BYTES = 64 * 1024
 
 
 def within(seconds: float, work: Callable[[], Any]) -> Any:
@@ -50,8 +51,18 @@ def _read(url: str, timeout: float, limit: Optional[int] = None) -> bytes:
         raise TuneInError("Unsupported web address")
     try:
         with urllib.request.urlopen(urllib.request.Request(url), timeout=timeout) as response:
-            # Not read(-1): on a chunked reply that leaves the chunk framing in the body.
-            return response.read(limit)
+            if limit is None:
+                return response.read()
+            deadline, body = time.monotonic() + timeout, b""
+            while len(body) < limit:
+                # Not read(): that waits until all of it is here.
+                chunk = response.read1(limit - len(body))
+                if not chunk:
+                    break
+                body += chunk
+                if time.monotonic() > deadline:
+                    raise TimeoutError
+            return body
     except urllib.error.HTTPError as error:
         raise NetworkError("Server error (HTTP %d)" % error.code, str(error.code)) from None
     except (OSError, http.client.HTTPException, ValueError):
@@ -69,5 +80,6 @@ def fetch_json(url: str, params: dict, timeout: float = 10.0) -> Any:
         raise TuneInError("TuneIn sent an unreadable reply") from None
 
 
-def fetch_text(url: str, timeout: float = 10.0) -> str:
-    return _read(url, timeout, MAX_BYTES).decode("utf-8", "replace")
+def fetch_text(url: str, timeout: float = 5.0) -> str:
+    """The start of a short text, or NetworkError if it takes longer than timeout."""
+    return within(timeout, lambda: _read(url, timeout, MAX_BYTES)).decode("utf-8", "replace")

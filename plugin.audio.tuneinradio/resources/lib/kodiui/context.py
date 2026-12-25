@@ -1,5 +1,7 @@
 """What every screen needs: settings, strings, the client, the store, messages."""
 import functools
+import json
+import time
 import traceback
 import urllib.parse
 from typing import Optional, Set
@@ -13,11 +15,14 @@ from tunein.account import load_or_create_serial
 from tunein.api import TuneInClient
 from tunein.errors import TuneInError
 from tunein.http import fetch_json, within
-from tunein.models import guide_ids
+from tunein.models import Account, guide_ids
 from tunein.store import Store
 
 ADDON_ID = "plugin.audio.tuneinradio"
+HOME_WINDOW = 10000
 LOOKUP_SECONDS = 3  # the longest a listing waits for what it can do without
+ACCOUNT = "tunein.account"  # property of Kodi's Home window
+ACCOUNT_SECONDS = 5 * 60
 
 
 def build_url(action: str, **params) -> str:
@@ -71,6 +76,29 @@ def favorite_ids() -> Optional[Set[str]]:
         # The type only: an unexpected message can quote a URL.
         log("Favourites are not known: %s" % type(error).__name__, xbmc.LOGWARNING)
         return None
+
+
+def account() -> Optional[Account]:
+    """Who was signed in at most ACCOUNT_SECONDS ago, or None. Raises TuneInError, OSError.
+
+    Kept in a window property, which both interfaces see and which is not written to disk.
+    """
+    window = xbmcgui.Window(HOME_WINDOW)
+    try:
+        saved = json.loads(window.getProperty(ACCOUNT))
+        if 0 <= time.time() - saved["at"] < ACCOUNT_SECONDS:
+            return Account.from_dict(saved["account"]) if saved["account"] else None
+    except (ValueError, KeyError, TypeError):  # nothing there, or nothing of ours
+        pass
+    found = within(LOOKUP_SECONDS, get_client(timeout=LOOKUP_SECONDS).account)
+    window.setProperty(ACCOUNT, json.dumps(
+        {"at": time.time(), "account": found.to_dict() if found else None}))
+    return found
+
+
+def forget_account() -> None:
+    """Whoever is signed in may have changed: ask TuneIn the next time."""
+    xbmcgui.Window(HOME_WINDOW).clearProperty(ACCOUNT)
 
 
 def get_store() -> Store:

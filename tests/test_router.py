@@ -179,6 +179,70 @@ def test_root_still_lists_when_offline(run_plugin, server):
     assert run_plugin.labels == ROOT_LABELS and xbmcplugin.ended == [(HANDLE, True)]
 
 
+def test_root_asks_who_is_signed_in_only_now_and_then(run_plugin, server, monkeypatch):
+    server.replies["Account:query"] = LINKED
+    now = [1000.0]
+    monkeypatch.setattr(context.time, "time", lambda: now[0])
+    for _ in range(3):
+        run_plugin()
+        assert run_plugin.labels[-1] == "Signed in as example-listener (Sign out)"
+    assert server.commands("Account") == ["query"]
+    now[0] += 5 * 60 + 1
+    run_plugin()
+    assert server.commands("Account") == ["query"] * 2
+
+
+def test_root_remembers_that_nobody_is_signed_in(run_plugin, server):
+    run_plugin()
+    run_plugin()
+    assert server.commands("Account") == ["query"] and run_plugin.labels == ROOT_LABELS
+
+
+def test_root_asks_again_after_a_failure(run_plugin, server):
+    server.replies["Account:query"] = [NetworkError("blip"), LINKED]
+    run_plugin()
+    assert run_plugin.labels == ROOT_LABELS
+    run_plugin()
+    assert run_plugin.labels[-1].startswith("Signed in as")
+
+
+def test_root_knows_about_signing_in_and_out_at_once(run_plugin, server):
+    run_plugin()
+    server.replies["Account:query"] = LINKED
+    xbmcgui.answers["select"].append(1)
+    xbmcgui.answers["input"].extend(["someone", "s3cret-pw"])
+    run_plugin("signin", handle=-1)
+    run_plugin()
+    assert run_plugin.labels[-1].startswith("Signed in as")
+    server.replies["Account:query"] = NOT_LINKED
+    xbmcgui.answers["yesno"].append(True)
+    run_plugin("signout", handle=-1)
+    run_plugin()
+    assert run_plugin.labels == ROOT_LABELS
+
+
+def test_a_slow_account_reply_does_not_hold_up_the_root(run_plugin, server, monkeypatch):
+    answer = threading.Event()
+
+    def slow(url, params, timeout=10.0):
+        assert timeout <= 3
+        answer.wait(5)
+        return server(url, params, timeout)
+
+    monkeypatch.setattr(context, "fetch_json", slow)
+    monkeypatch.setattr(context, "LOOKUP_SECONDS", 0.05)
+    run_plugin()
+    assert not answer.is_set() and run_plugin.labels == ROOT_LABELS
+    answer.set()
+
+
+@pytest.mark.parametrize("saved", ["nonsense", "[]", '{"at": "x"}', '{"at": 1e99}'])
+def test_a_damaged_account_cache_is_ignored(run_plugin, server, saved):
+    xbmcgui.Window(10000).setProperty(context.ACCOUNT, saved)
+    run_plugin()
+    assert run_plugin.labels == ROOT_LABELS and server.commands("Account") == ["query"]
+
+
 def test_requests_use_settings_and_kodi_language(run_plugin, server):
     run_plugin("browse", category="music")
     assert server.pages()[-1][1]["locale"] == "en" and "latlon" not in server.pages()[-1][1]
@@ -257,10 +321,14 @@ def test_empty_listing_says_so(run_plugin, server):
     assert run_plugin.labels == ["Nothing here"] and xbmcplugin.ended == [(HANDLE, True)]
 
 
-def test_premium_item_label_has_badge(run_plugin, server):
+def test_labels_say_what_cannot_be_played(run_plugin, server):
     server.replies["Browse:music"] = ok(station(key="unavailable"))
     run_plugin("browse", category="music")
-    assert run_plugin.labels == ["KEXP [Premium]"]
+    assert run_plugin.labels == ["KEXP [Unavailable]"]
+    server.replies["home"] = {"Items": [
+        {"GuideId": "s1", "Title": "One", "Actions": {"Play": {"IsPremium": True}}}]}
+    run_plugin("home")
+    assert run_plugin.labels == ["One [Premium]"]
 
 
 def test_context_menu_on_stations(run_plugin, server):
@@ -676,7 +744,7 @@ def test_play_of_an_unavailable_station_fails_and_is_not_remembered(run_plugin, 
         "url": "https://cdn-cms.tunein.com/service/Audio/notcompatible.enUS.mp3"})
     run_plugin("play", id="s32537")
     assert [r[1] for r in xbmcplugin.resolved] == [False]
-    assert xbmcgui.notifications == [("TuneIn Radio (unofficial)", "No playable stream")]
+    assert xbmcgui.notifications == [("TuneIn Radio (unofficial)", "TuneIn says this is not available here")]
     assert "tunein.guide_id" not in xbmcgui.windows.get(10000, {})
     assert Store(str(run_plugin.data_dir)).recents() == []
 

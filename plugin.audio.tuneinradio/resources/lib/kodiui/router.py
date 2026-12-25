@@ -1,5 +1,4 @@
 """Turn a plugin:// URL into a screen or a command."""
-import traceback
 import urllib.parse
 
 import xbmc
@@ -34,7 +33,7 @@ def _root(handle: int) -> None:
 
 def _account_entry():
     try:
-        account = context.get_client().account()
+        account = context.account()
     except (TuneInError, OSError) as error:  # the menu must work offline
         context.log("Could not check sign-in: %s" % error, xbmc.LOGWARNING)
         account = None
@@ -195,14 +194,5 @@ def run(argv: list) -> None:
                 COMMANDS[action](**params)
             if handle >= 0:
                 xbmcplugin.endOfDirectory(handle, succeeded=False)
-    except TuneInError as error:
-        _give_up(handle, action, error.message)
-    except OSError as error:
-        context.log("Storage error: %s" % error, xbmc.LOGERROR)
-        _give_up(handle, action, string(30041))
     except Exception as error:  # never show Kodi's error dialog
-        # Where it happened, not what it said: a message can quote a URL or input.
-        context.log("%s\n%s" % (type(error).__name__,
-                                "".join(traceback.format_tb(error.__traceback__))),
-                    xbmc.LOGERROR)
-        _give_up(handle, action, string(30042))
+        _give_up(handle, action, context.explain(error))

@@ -113,13 +113,30 @@ def test_playlist_fetch_error_moves_to_next_stream():
 
 @pytest.mark.parametrize("streams", [
     [],
-    [Stream(url="http://s/notcompatible", playable=False)],
     [Stream(url="http://s/a.pls")],
 ])
 def test_no_playable_stream_raises(streams):
     with pytest.raises(TuneInError) as error:
         resolve(streams, "best", lambda url: "")
     assert error.value.message == "No playable stream"
+
+
+def test_only_refused_streams_have_an_error_of_their_own():
+    with pytest.raises(TuneInError) as error:
+        resolve([Stream(url="http://s/notcompatible", playable=False)], "best", never_fetch)
+    assert error.value.code == "unavailable"
+
+
+@pytest.mark.parametrize("url", ["file:///etc/passwd", "ftp://a/x", "special://home/x", "/x"])
+def test_only_web_addresses_are_streams(url):  # M3
+    with pytest.raises(TuneInError):
+        resolve([stream(url=url)], "best", never_fetch)
+    assert resolve([stream(160, url=url), stream(64)], "best", never_fetch) == "http://s/64"
+
+
+def test_candidates_know_what_is_hls():
+    streams = [stream(160, is_hls=True), stream(64)]
+    assert [s.is_hls for s in candidates(streams, "best", never_fetch)] == [True, False]
 
 
 def test_quality_cap_beats_direct_and_reliability():

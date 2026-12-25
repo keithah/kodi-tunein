@@ -77,7 +77,8 @@ def _context_menu(item: Item, favorites: Optional[Set[str]]) -> list:
 
 
 def _label(item: Item) -> str:
-    return item.title + " [Premium]" if item.premium else item.title
+    badge = 30120 if item.premium else 30128 if item.unavailable else 0
+    return "%s [%s]" % (item.title, string(badge)) if badge else item.title
 
 
 def to_listitem(item: Item, favorites: Optional[Set[str]]) -> Entry:

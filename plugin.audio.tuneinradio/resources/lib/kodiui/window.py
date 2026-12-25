@@ -49,7 +49,8 @@ def _listitem(item: Item, label2: str, **properties: str) -> xbmcgui.ListItem:
     if item.image:
         listitem.setArt({"thumb": item.image})
     properties.update(guide_id=item.guide_id, favorite="1" if item.is_favorite else "",
-                      premium="1" if item.premium else "")
+                      premium="1" if item.premium else "",
+                      unavailable="1" if item.unavailable and not item.premium else "")
     for name, value in properties.items():
         listitem.setProperty(name, value)
     return listitem
@@ -130,19 +131,22 @@ class TuneInWindow(xbmcgui.WindowXML):
             self._open(lambda: self._vm.load_nav(key), key)
         elif control_id == STOP:
             xbmc.executebuiltin("PlayerControl(Stop)")
-            self._focus(page)  # the bar is about to go, with the focus in it
+            if page:
+                self._focus(page)  # the bar is about to go, with the focus in it
         elif control_id == PLAY_PAUSE:
             xbmc.executebuiltin("PlayerControl(Play)")
         elif control_id == PLAYING_FAVORITE:
             guide_id = self._playing_id()
             if self._vm.can_favorite(guide_id):
                 self._toggle_favorite(Item(guide_id, "", ""))
-        elif control_id == PLAY:
-            self._play(page.play)
-        elif control_id == FAVORITE:
-            self._toggle_favorite(page.profile.item)
-        elif control_id == SCHEDULE:
-            self._toggle_schedule(page)
+        elif control_id in (PLAY, FAVORITE, SCHEDULE):
+            if page and page.profile:  # it may have gone in the meantime
+                if control_id == PLAY:
+                    self._play(page.play)
+                elif control_id == FAVORITE:
+                    self._toggle_favorite(page.profile.item)
+                else:
+                    self._toggle_schedule(page)
         elif control_id == SIGN_IN_CODE:
             self._sign_in_with_code()
         elif control_id == SIGN_IN_PASSWORD:
@@ -272,6 +276,7 @@ class TuneInWindow(xbmcgui.WindowXML):
                                       "Default", "1080i")
         dialog.start(self._vm)
         dialog.doModal()
+        context.forget_account()  # the code may be used even after this
         if dialog.account:
             account_ui.welcome(dialog.account)
             self._change_account(lambda: True)
@@ -538,7 +543,7 @@ def open_window() -> None:
         window = TuneInWindow(XML, context.addon().getAddonInfo("path"), "Default", "1080i")
         window.start(viewmodel)
         window.doModal()
-    except OSError as error:
+    except Exception as error:  # never show Kodi's error dialog
         context.notify(context.explain(error))
     finally:
         home.clearProperty(OPEN)

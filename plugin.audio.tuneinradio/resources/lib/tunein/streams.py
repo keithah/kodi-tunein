@@ -35,10 +35,18 @@ def order_streams(streams: List[Stream], quality: str) -> List[Stream]:
     return sorted((s for s in streams if s.playable), key=rank)
 
 
+def _is_web(url: str) -> bool:
+    return url.lower().startswith(("http://", "https://"))
+
+
 def unwrap(url: str, fetch_text: FetchText = fetch_text) -> List[str]:
+    """The addresses behind url. Only web addresses: TuneIn has no other kind, and Kodi
+    would open a local file just as well."""
     try:
         path = urllib.parse.urlsplit(url).path.lower()
     except ValueError:
+        return []
+    if not _is_web(url):
         return []
     if not path.endswith((".pls", ".m3u")):
         return [url]
@@ -50,7 +58,7 @@ def unwrap(url: str, fetch_text: FetchText = fetch_text) -> List[str]:
         lines = [match.group(1) for match in map(_PLS_ENTRY.match, lines) if match]
     entries = (line.strip() for line in lines)
     # Comments, blank lines and anything that is not a web address drop out here.
-    return [e for e in entries if e.lower().startswith(("http://", "https://"))]
+    return [e for e in entries if _is_web(e)]
 
 
 def candidates(streams: List[Stream], quality: str,
@@ -69,6 +77,8 @@ def candidates(streams: List[Stream], quality: str,
             if url not in seen:
                 seen.add(url)
                 yield dataclasses.replace(stream, url=url)
+    if streams and not any(stream.playable for stream in streams):
+        raise TuneInError("TuneIn says this is not available here", "unavailable")
     if not seen:
         raise TuneInError("No playable stream")
 

@@ -365,14 +365,17 @@ class ViewModel:
         if not self.can_favorite(item.guide_id):
             raise TuneInError(self._text["favorites_only"])
         with self._changing:  # so that a second press undoes the first
-            while self._favorites is None:
+            while True:
+                with self.lock:
+                    account, known = self._accounts, self._favorites is not None
+                    favorite = not self.is_favorite(item.guide_id)
+                if known:
+                    break
                 self._load_favorites()  # what to do depends on them
-            account = self._accounts
-            favorite = not self.is_favorite(item.guide_id)
             (self.client.add_favorite if favorite
              else self.client.remove_favorite)(item.guide_id)
             with self.lock:
-                if account != self._accounts:
+                if account != self._accounts or self._favorites is None:
                     return favorite  # somebody else's by now
                 (self._favorites.add if favorite
                  else self._favorites.discard)(item.guide_id)

@@ -44,6 +44,19 @@ def clock(monkeypatch):
     monkeypatch.setattr(player.time, "monotonic", lambda: sum(xbmc.waits))
 
 
+def test_kodi_is_told_of_hls_that_does_not_look_like_it(server):
+    server.replies["Tune"] = ok({"url": "http://s/live", "media_type": "hls"})
+    player.resolve_and_play("s1")
+    assert xbmc.started[0][1].mime_type == "application/vnd.apple.mpegurl"
+
+
+def test_a_refused_station_says_why(server):
+    server.replies["Tune"] = ok({"url": "http://s/notcompatible.mp3", "key": "unavailable"})
+    player.resolve_and_play("s1")
+    assert xbmc.started == []
+    assert xbmcgui.notifications[-1][1] == "TuneIn says this is not available here"
+
+
 class Playback:
     """Changes what Kodi does while the player waits: {number of the wait: change}."""
 

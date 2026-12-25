@@ -100,7 +100,7 @@ def _item(outline: dict) -> Item:
         image=_https(_str(outline.get("image"))),
         playable=playable,
         browse_url=_without_global_params(url) if url and not playable else "",
-        premium=outline.get("key") == "unavailable",
+        unavailable=outline.get("key") == "unavailable",
         bitrate=_int(outline.get("bitrate")),
         start=_str(outline.get("start_utc") or outline.get("start")),  # in GMT
         duration=_int(outline.get("duration") or outline.get("topic_duration")),
@@ -286,9 +286,6 @@ class TuneInClient:
 
     def home(self) -> List[Shelf]:
         return self._rich_page(API + "categories/home")
-
-    def category(self, guide_id: str) -> List[Shelf]:
-        return self._rich_page(API + "categories/" + urllib.parse.quote(guide_id, safe=""))
 
     def search(self, query: str) -> List[Shelf]:
         try:

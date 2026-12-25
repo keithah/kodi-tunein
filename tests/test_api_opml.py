@@ -140,10 +140,11 @@ def test_show_and_episode_outlines(client):
     assert episode.playable and episode.guide_id.startswith("t") and episode.duration > 0
 
 
-def test_unavailable_key_marks_premium():
+def test_unavailable_is_not_the_same_as_premium():
     station = {"element": "outline", "type": "audio", "item": "station", "text": "X",
                "guide_id": "s1", "key": "unavailable"}
-    assert body(station).browse()[0].items[0].premium
+    item = body(station).browse()[0].items[0]
+    assert item.unavailable and not item.premium  # it may as well be the region
 
 
 def test_search_encodes_non_ascii(client, calls):
@@ -232,7 +233,7 @@ def test_unavailable_streams_are_not_playable(element):
     assert [s.playable for s in streams] == [False]
     with pytest.raises(TuneInError) as error:
         resolve(streams, "best")
-    assert error.value.message == "No playable stream"
+    assert error.value.code == "unavailable"
 
 
 def test_schedule_times_are_gmt_whatever_zone_tunein_answers_in():

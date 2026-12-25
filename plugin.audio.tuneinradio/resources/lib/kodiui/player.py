@@ -11,9 +11,9 @@ from tunein.models import Item, Stream
 from tunein.streams import working
 
 from . import context
+from .context import HOME_WINDOW
 from .listing import set_art, set_info
 
-HOME_WINDOW = 10000
 SUBTITLE = "tunein.subtitle"  # property of an item that cannot have a music tag
 POLL_SECONDS = 0.1
 OPEN_SECONDS = 60  # the longest to wait for any of a station's streams to open
@@ -72,6 +72,10 @@ def _streams(client, guide_id: str) -> Iterator[Stream]:
     return working(streams, context.setting("quality"))
 
 
+def _reason(error: TuneInError) -> str:
+    return context.string(30044) if error.code == "unavailable" else error.message
+
+
 def play(handle: int, guide_id: str) -> None:
     """Answer Kodi, which is waiting on a plugin:// URL.
 
@@ -81,7 +85,7 @@ def play(handle: int, guide_id: str) -> None:
     try:
         url = next(_streams(client, guide_id)).url
     except TuneInError as error:
-        context.notify(error.message)
+        context.notify(_reason(error))
         fail(handle)
         return
     item = _details(client, guide_id)
@@ -112,7 +116,7 @@ def resolve_and_play(guide_id: str, wanted=lambda: True) -> None:
                 _remember(item)
             tried = True
             publish(guide_id, stream.url)
-            opened = _open(stream.url, _background_item(stream.url, item), wanted,
+            opened = _open(stream.url, _background_item(stream, item), wanted,
                            min(deadline, time.monotonic() + TRY_SECONDS))
             if opened or not wanted():
                 return
@@ -123,26 +127,27 @@ def resolve_and_play(guide_id: str, wanted=lambda: True) -> None:
                 break
         message = context.string(30043)
     except TuneInError as error:
-        message = error.message
+        message = _reason(error)
     if wanted():
         context.notify(message)
 
 
-def _background_item(url: str, item) -> xbmcgui.ListItem:
+def _background_item(stream: Stream, item) -> xbmcgui.ListItem:
     """An item that Kodi opens without freezing its interface.
 
     Kodi's music player connects on the thread that draws the screen and takes the
     remote; the one for video does not, and plays audio just as well. Without a type,
     Kodi would first ask the server for it, on that same thread.
     """
-    listitem = xbmcgui.ListItem(item.title if item else "", path=url)
+    listitem = xbmcgui.ListItem(item.title if item else "", path=stream.url)
     title = item.title if item else ""
     tag = getattr(listitem, "getVideoInfoTag", lambda: None)()
     if hasattr(tag, "setTitle"):
         tag.setTitle(title)
     else:  # Kodi 19 has no tag setters
         listitem.setInfo("video", {"title": title})
-    is_hls = url.split("?")[0].lower().endswith(".m3u8")
+    # TuneIn does not always say so, nor can a playlist.
+    is_hls = stream.is_hls or stream.url.split("?")[0].lower().endswith(".m3u8")
     listitem.setMimeType("application/vnd.apple.mpegurl" if is_hls
                          else "application/octet-stream")
     listitem.setContentLookup(False)
