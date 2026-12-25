@@ -20,3 +20,11 @@ def pacific_time(monkeypatch):
     yield
     monkeypatch.undo()
     time.tzset()
+
+
+@pytest.fixture(autouse=True)
+def no_probes(request, monkeypatch):
+    """Stream servers are not asked whether they work: every one of them does."""
+    from tunein import streams
+    if request.module.__name__ != "test_streams":
+        monkeypatch.setattr(streams, "answers", lambda url: True, raising=False)

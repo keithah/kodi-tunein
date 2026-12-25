@@ -131,6 +131,10 @@ msgctxt "#30042"
 msgid "Something went wrong. See the Kodi log."
 msgstr ""
 
+msgctxt "#30043"
+msgid "Could not play this: none of its streams opened"
+msgstr ""
+
 msgctxt "#30050"
 msgid "Signed in"
 msgstr ""

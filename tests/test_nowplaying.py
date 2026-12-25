@@ -252,6 +252,7 @@ def test_episode_from_the_interface_keeps_its_subtitle(updater, monkeypatch, tmp
         {"element": "topic", "guide_id": "t123", "title": "Episode 7",
          "show_title": "A Show"})
     monkeypatch.setattr(context, "fetch_json", server)
+    xbmc.opens.add(server.replies["Tune"]["body"][0]["url"])
     player.resolve_and_play("t123")
     [(url, item)] = xbmc.started
     expected = player._details(context.get_client(), "t123")

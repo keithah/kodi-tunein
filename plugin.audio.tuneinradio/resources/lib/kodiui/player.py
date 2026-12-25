@@ -1,11 +1,14 @@
 """Resolve a TuneIn id to a stream when Kodi asks to play it."""
+import time
+from typing import Iterator, Optional
+
 import xbmc
 import xbmcgui
 import xbmcplugin
 
 from tunein.errors import TuneInError
-from tunein.models import Item
-from tunein.streams import resolve
+from tunein.models import Item, Stream
+from tunein.streams import working
 
 from . import context
 from .listing import set_art, set_info
@@ -13,8 +16,10 @@ from .listing import set_art, set_info
 HOME_WINDOW = 10000
 SUBTITLE = "tunein.subtitle"  # property of an item that cannot have a music tag
 POLL_SECONDS = 0.1
-OPEN_SECONDS = 60  # the longest to wait for a stream to open
-QUIET_SECONDS = 3  # with no player for so long, it has failed
+OPEN_SECONDS = 60  # the longest to wait for any of a station's streams to open
+TRY_SECONDS = 25  # for one of them; Kodi itself gives up after about 20
+QUIET_SECONDS = 3  # with no player and no message for so long, it was stopped
+FAILED_DIALOG = "okdialog"  # how Kodi says "Playback failed"
 
 
 def fail(handle: int) -> None:
@@ -51,30 +56,40 @@ def publish(guide_id: str, url: str) -> None:
     window.setProperty("tunein.guide_id", guide_id)
 
 
-def _resolve(guide_id: str) -> tuple:
-    """(url, what to show, what to remember). Raises TuneInError."""
-    client = context.get_client()
+def _unpublish(url: str) -> None:
+    """Take back publish(), unless something newer has been published since."""
+    window = xbmcgui.Window(HOME_WINDOW)
+    if window.getProperty("tunein.url") == url:
+        window.clearProperty("tunein.guide_id")
+        window.clearProperty("tunein.url")
+
+
+def _streams(client, guide_id: str) -> Iterator[Stream]:
+    """What to try, the best first. Raises TuneInError, here or when it is read."""
     streams = client.tune(guide_id)
     if not streams:
         raise TuneInError(context.string(30040))
-    url = resolve(streams, context.setting("quality"))
+    return working(streams, context.setting("quality"))
+
+
+def play(handle: int, guide_id: str) -> None:
+    """Answer Kodi, which is waiting on a plugin:// URL.
+
+    Kodi takes one address and does not say how it went, so this is the first that answers.
+    """
+    client = context.get_client()
+    try:
+        url = next(_streams(client, guide_id)).url
+    except TuneInError as error:
+        context.notify(error.message)
+        fail(handle)
+        return
     item = _details(client, guide_id)
     listitem = xbmcgui.ListItem(path=url)
     if item:
         listitem.setLabel(item.title)
         set_info(listitem, item.title, item.subtitle)
         set_art(listitem, item.image)
-    return url, listitem, item
-
-
-def play(handle: int, guide_id: str) -> None:
-    """Answer Kodi, which is waiting on a plugin:// URL."""
-    try:
-        url, listitem, item = _resolve(guide_id)
-    except TuneInError as error:
-        context.notify(error.message)
-        fail(handle)
-        return
     xbmcplugin.setResolvedUrl(handle, True, listitem)
     _started(guide_id, url, item)
 
@@ -82,19 +97,35 @@ def play(handle: int, guide_id: str) -> None:
 def resolve_and_play(guide_id: str, wanted=lambda: True) -> None:
     """Start playing from the TuneIn interface, unless wanted() has turned false.
 
-    Returns once the stream plays, has failed, or is no longer wanted.
+    Returns once a stream plays, all have failed, or it is no longer wanted.
     """
+    client = context.get_client()
+    item, tried = None, False
+    deadline = time.monotonic() + OPEN_SECONDS
     try:
-        url, _, item = _resolve(guide_id)
+        for stream in _streams(client, guide_id):
+            if not tried:
+                item = _details(client, guide_id)
+            if not wanted():
+                return
+            if not tried and item:
+                _remember(item)
+            tried = True
+            publish(guide_id, stream.url)
+            opened = _open(stream.url, _background_item(stream.url, item), wanted,
+                           min(deadline, time.monotonic() + TRY_SECONDS))
+            if opened or not wanted():
+                return
+            _unpublish(stream.url)
+            if opened is None:
+                return
+            if time.monotonic() >= deadline:
+                break
+        message = context.string(30043)
     except TuneInError as error:
-        if wanted():
-            context.notify(error.message)
-        return
+        message = error.message
     if wanted():
-        already = _is_playing(url)
-        xbmc.Player().play(url, _background_item(url, item), windowed=True)
-        _started(guide_id, url, item)
-        _wait_until_open(url, already, wanted)
+        context.notify(message)
 
 
 def _background_item(url: str, item) -> xbmcgui.ListItem:
@@ -121,37 +152,62 @@ def _background_item(url: str, item) -> xbmcgui.ListItem:
     return listitem
 
 
-def _is_playing(url: str) -> bool:
-    player = xbmc.Player()
-    try:
-        return player.isPlayingAudio() and player.getPlayingFile() == url
-    except RuntimeError:  # it stopped between the two calls
-        return False
+class _Watcher(xbmc.Player):
+    """Knows when a stream has really started.
 
-
-def _wait_until_open(url: str, already: bool, wanted) -> None:
-    """Keep Kodi's busy dialog, which takes the remote, away until the stream plays.
-
-    already: this url was playing before, so the old playback has to end first.
+    isPlayingAudio() does not: while a stream opens it can still speak of the one before.
     """
-    player, monitor = xbmc.Player(), xbmc.Monitor()
-    quiet = 0  # seconds in which nothing happened
-    for _ in range(int(OPEN_SECONDS / POLL_SECONDS)):
+
+    def __init__(self):
+        super().__init__()
+        self.started = False
+
+    def onAVStarted(self) -> None:
+        self.started = True
+
+
+def _playing_file(player: xbmc.Player) -> str:
+    try:
+        return player.getPlayingFile() if player.isPlaying() else ""
+    except RuntimeError:  # it stopped between the two calls
+        return ""
+
+
+def _open(url: str, listitem: xbmcgui.ListItem, wanted, deadline: float) -> Optional[bool]:
+    """Play url. True once it plays, False if it fails, None if the user has moved on.
+
+    Meanwhile this keeps Kodi's busy dialog, which takes the remote, away.
+    """
+    player, monitor = _Watcher(), xbmc.Monitor()
+    player.play(url, listitem, windowed=True)
+    opening = False
+    seen = time.monotonic()  # when there was a player last
+    while time.monotonic() < deadline:
         if monitor.waitForAbort(POLL_SECONDS) or not wanted():
-            return
+            return None
+        file = _playing_file(player)
+        if file == url and player.started:
+            return True
+        if file:
+            if opening and file != url:
+                return None  # something else was started
+            opening, seen = file == url, time.monotonic()
+        # Both of these wait for Kodi if it is busy.
         if xbmc.getCondVisibility("Window.IsActive(busydialog)"):
             xbmc.executebuiltin("Dialog.Close(busydialog,true)")
-        playing = _is_playing(url)
-        if playing and not already:
-            return
-        if already and not playing:
-            already, quiet = False, 0
-        elif already or not player.isPlaying():
-            quiet += POLL_SECONDS
-        else:
-            quiet = 0
-        if quiet > QUIET_SECONDS:  # it failed, and Kodi has said so; or was very quick
-            return
+        failed = xbmc.getCondVisibility("Window.IsActive(%s)" % FAILED_DIALOG)
+        if failed:
+            xbmc.executebuiltin("Dialog.Close(%s,true)" % FAILED_DIALOG)
+        # The message comes at once if the stream failed. If the user stopped it, Kodi may
+        # freeze until the server's time is up, and only then complain.
+        if time.monotonic() - seen > QUIET_SECONDS:
+            return None
+        if failed:
+            return False
+    if _playing_file(player) not in ("", url):
+        return None
+    player.stop()
+    return False
 
 
 def _started(guide_id: str, url: str, item) -> None:

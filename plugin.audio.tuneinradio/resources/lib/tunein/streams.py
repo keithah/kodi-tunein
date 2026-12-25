@@ -1,15 +1,23 @@
 """Pick a stream and unwrap .pls/.m3u playlists. Stream URLs are used as TuneIn gives them."""
+import dataclasses
+import http.client
+import itertools
 import re
+import time
 import urllib.parse
-from typing import Callable, List
+import urllib.request
+from typing import Callable, Iterator, List, Optional
 
-from .errors import TuneInError
-from .http import fetch_text
+from .errors import NetworkError, TuneInError
+from .http import fetch_text, within
 from .models import Stream
 
 QUALITIES = ("best", "balanced", "saver")
 _CAPS = {"balanced": 128, "saver": 64}  # kbps; "best" has no cap
 _PLS_ENTRY = re.compile(r"\s*File\d+\s*=(.*)", re.IGNORECASE)
+
+PROBE_SECONDS = 4  # the longest to wait for a stream server to answer
+PROBING_SECONDS = 10  # for all of them together
 
 FetchText = Callable[[str], str]
 
@@ -45,12 +53,75 @@ def unwrap(url: str, fetch_text: FetchText = fetch_text) -> List[str]:
     return [e for e in entries if e.lower().startswith(("http://", "https://"))]
 
 
-def resolve(streams: List[Stream], quality: str, fetch_text: FetchText = fetch_text) -> str:
+def candidates(streams: List[Stream], quality: str,
+               fetch_text: FetchText = fetch_text) -> Iterator[Stream]:
+    """Every address to try, the best first; playlists are read as they are reached.
+
+    Raises TuneInError if there is none.
+    """
+    seen = set()
     for stream in order_streams(streams, quality):
         try:
             entries = unwrap(stream.url, fetch_text)
         except TuneInError:
             continue
-        if entries:
-            return entries[0]
-    raise TuneInError("No playable stream")
+        for url in entries:
+            if url not in seen:
+                seen.add(url)
+                yield dataclasses.replace(stream, url=url)
+    if not seen:
+        raise TuneInError("No playable stream")
+
+
+def resolve(streams: List[Stream], quality: str, fetch_text: FetchText = fetch_text) -> str:
+    """The first address, whether it works or not."""
+    return next(candidates(streams, quality, fetch_text)).url
+
+
+def answers(url: str) -> bool:
+    """Whether a stream server is there and has this. Reads nothing of the stream."""
+    def ask() -> bool:
+        # Some servers turn Python's own name away.
+        request = urllib.request.Request(url, headers={"User-Agent": "Kodi"})
+        try:
+            with urllib.request.urlopen(request, timeout=PROBE_SECONDS):
+                return True
+        except (OSError, ValueError):  # refused, timed out, an HTTP error, a bad address
+            return False
+        except http.client.HTTPException:  # "ICY 200 OK", which Kodi understands
+            return True
+
+    try:
+        return within(PROBE_SECONDS, ask)
+    except NetworkError:
+        return False
+
+
+def working(streams: List[Stream], quality: str, fetch_text: FetchText = fetch_text,
+            probe: Optional[Callable[[str], bool]] = None,
+            seconds: float = PROBING_SECONDS) -> Iterator[Stream]:
+    """The candidates that answer. If none does, the first: Kodi may still reach it.
+
+    Raises TuneInError if there are no candidates.
+    """
+    probe = probe or answers
+    found = candidates(streams, quality, fetch_text)
+    first = next(found)
+    if len(order_streams(streams, quality)) == 1:
+        rest = list(found)
+        if not rest:  # nothing to choose from
+            yield first
+            return
+        found = iter(rest)
+    any_answered = False
+    for stream in itertools.chain([first], found):
+        if seconds <= 0:
+            break
+        began = time.monotonic()
+        alive = probe(stream.url)
+        seconds -= time.monotonic() - began
+        if alive:
+            any_answered = True
+            yield stream
+    if not any_answered:
+        yield first

@@ -3,9 +3,11 @@ import pytest
 import xbmc
 import xbmcaddon
 import xbmcgui
+import xbmcplugin
 import xbmcvfs
 
 from kodiui import context, player
+from tunein import streams
 
 from test_router import STREAM, Server, ok
 
@@ -36,46 +38,157 @@ def test_kodi_gets_an_item_it_opens_without_blocking(server, url, mime_type):
     assert listitem.mime_type == mime_type and not listitem.content_lookup
 
 
+@pytest.fixture(autouse=True)
+def clock(monkeypatch):
+    """Time passes only while the player waits."""
+    monkeypatch.setattr(player.time, "monotonic", lambda: sum(xbmc.waits))
+
+
+class Playback:
+    """Changes what Kodi does while the player waits: {number of the wait: change}."""
+
+    def __init__(self, monkeypatch, **changes):
+        self.waits, self.players = 0, []
+        original = player._Watcher.__init__
+
+        def remember(watcher, *args):
+            original(watcher, *args)
+            self.players.append(watcher)
+
+        def wait(monitor, timeout):
+            self.waits += 1
+            xbmc.waits.append(timeout)
+            changes.get("at_%d" % self.waits, lambda: None)()
+            return False
+
+        monkeypatch.setattr(player._Watcher, "__init__", remember)
+        monkeypatch.setattr(xbmc.Monitor, "waitForAbort", wait)
+
+    def open(self, url):
+        xbmc.playing_file = url
+        self.players[-1].onAVStarted()
+
+
+def playing():
+    window = xbmcgui.windows.get(10000, {})
+    return window.get("tunein.guide_id"), window.get("tunein.url")
+
+
 def test_kodis_busy_dialog_is_closed_until_the_stream_plays(server, monkeypatch):
-    waits = []
-
-    def wait(self, timeout):
-        waits.append(timeout)
-        if len(waits) == 3:
-            xbmc.playing_file = STREAM
-        return False
-
-    monkeypatch.setattr(xbmc.Monitor, "waitForAbort", wait)
+    kodi = Playback(monkeypatch, at_3=lambda: kodi.open(STREAM))
     player.resolve_and_play("s1")
-    assert len(waits) == 3 and set(xbmc.builtins) == {CLOSE_BUSY}
+    assert kodi.waits == 3 and set(xbmc.builtins) == {CLOSE_BUSY}
+    assert xbmcgui.notifications == [] and playing() == ("s1", STREAM)
 
 
-def test_waiting_ends_when_playback_failed_or_something_newer_plays(server):
-    xbmc.hidden.add(BUSY)
-    player.resolve_and_play("s1")  # nothing ever plays
-    assert xbmc.builtins == [] and 0 < sum(xbmc.waits) < 10
-    del xbmc.waits[:]
+def test_waiting_ends_when_something_newer_plays(server):
     answers = [True, False]
-    player.resolve_and_play("s1", lambda: answers.pop(0))
-    assert len(xbmc.waits) == 1
+    player.resolve_and_play("s1", lambda: answers.pop(0) if answers else False)
+    assert len(xbmc.waits) <= 1 and xbmcgui.notifications == []
 
 
-def test_the_same_stream_again_must_first_stop(server, monkeypatch):
-    """Otherwise the old playback would pass for the new one."""
+def test_the_old_playback_does_not_pass_for_the_new_one(server, monkeypatch):
+    """Kodi gives the new url, with the audio of the old one, before it has opened."""
     xbmc.playing_file = STREAM
-    waits = []
+    kodi = Playback(monkeypatch, at_5=lambda: kodi.open(STREAM))
+    player.resolve_and_play("s1")
+    assert kodi.waits == 5
+
+
+def test_a_stream_the_user_stops_is_not_replaced(server, monkeypatch):
+    """Then playback ends as well, but without a message from Kodi."""
+    server.replies["Tune"] = ok({"url": "http://s/slow"}, {"url": "http://s/other"})
+    monkeypatch.setattr(xbmc, "opens", set())
+    xbmc.hidden.add(BUSY)
+    player.resolve_and_play("s1")
+    assert [url for url, _ in xbmc.started] == ["http://s/slow"]
+    assert 0 < sum(xbmc.waits) < 10 and xbmcgui.notifications == [] and xbmc.builtins == []
+    assert playing() == (None, None)
+
+
+def test_kodis_late_message_about_a_stopped_stream_is_not_a_failure(server, monkeypatch):
+    """Kodi freezes when a silent stream is stopped, and says "Playback failed" afterwards."""
+    two_streams(server, first="http://s/silent")
+    xbmc.hidden.add(BUSY)
+    visible = xbmc.getCondVisibility
+
+    def frozen(condition):
+        if "busydialog" in condition and not xbmc.failed:
+            xbmc.waits.append(17)  # stopped, just now
+            xbmc.playing_file, xbmc.failed = "", True
+        return visible(condition)
+
+    monkeypatch.setattr(xbmc, "getCondVisibility", frozen)
+    player.resolve_and_play("s1")
+    assert len(xbmc.started) == 1 and xbmcgui.notifications == [] and not xbmc.failed
+
+
+# Streams that do not work
+
+FAILED = "Could not play this: none of its streams opened"
+
+
+def two_streams(server, first="http://s/dead", second="http://s/ok"):
+    server.replies["Tune"] = ok({"url": first, "bitrate": "128"},
+                                {"url": second, "bitrate": "64"})
+
+
+def test_the_next_stream_is_played_when_one_fails(server):
+    two_streams(server)
+    xbmc.dead.add("http://s/dead")
+    xbmc.opens.add("http://s/ok")
+    player.resolve_and_play("s1")
+    assert [url for url, _ in xbmc.started] == ["http://s/dead", "http://s/ok"]
+    assert playing() == ("s1", "http://s/ok") and xbmcgui.notifications == []
+    assert not xbmc.failed  # Kodi's message about the first one is gone
+
+
+def test_streams_that_do_not_answer_never_reach_kodi(server, monkeypatch):
+    """Kodi takes 20 seconds to give one up, and freezes if it is stopped before."""
+    two_streams(server)
+    monkeypatch.setattr(streams, "answers", lambda url: url != "http://s/dead")
+    xbmc.opens.add("http://s/ok")
+    player.resolve_and_play("s1")
+    assert [url for url, _ in xbmc.started] == ["http://s/ok"]
+
+
+def test_one_message_when_every_stream_fails(server):
+    two_streams(server, second="http://s/dead2")
+    xbmc.dead.update(["http://s/dead", "http://s/dead2"])
+    player.resolve_and_play("s1")
+    assert len(xbmc.started) == 2 and not xbmc.failed
+    assert [message for _, message in xbmcgui.notifications] == [FAILED]
+    assert playing() == (None, None)  # or it would keep its badge
+
+
+def test_the_wait_for_all_streams_together_is_bounded(server, monkeypatch):
+    server.replies["Tune"] = ok(*[{"url": "http://s/%d" % n} for n in range(9)])
 
     def wait(self, timeout):
-        waits.append(timeout)
-        xbmc.playing_file = {2: "", 5: STREAM}.get(len(waits), xbmc.playing_file)
+        xbmc.waits.append(1)
+        xbmc.playing_file = xbmc.started[-1][0]  # opening, for ever
         return False
 
     monkeypatch.setattr(xbmc.Monitor, "waitForAbort", wait)
     player.resolve_and_play("s1")
-    assert len(waits) == 5
+    assert 1 < len(xbmc.started) < 9 and sum(xbmc.waits) <= 61
+    assert xbmcgui.notifications[-1][1] == FAILED and xbmc.playing_file == ""
 
 
-def test_a_restart_too_quick_to_see_does_not_wait_forever(server):
-    xbmc.playing_file = STREAM
+def test_something_else_the_user_started_is_left_alone(server, monkeypatch):
+    Playback(monkeypatch, at_2=lambda: setattr(xbmc, "playing_file", "other.mp3"))
+    two_streams(server)
+    monkeypatch.setattr(player, "TRY_SECONDS", 0.2)
     player.resolve_and_play("s1")
-    assert 0 < sum(xbmc.waits) < 10
+    assert xbmc.playing_file == "other.mp3" and len(xbmc.started) == 1
+    assert xbmcgui.notifications == []
+
+
+def test_the_folder_listing_gets_a_stream_that_answers(server, monkeypatch):
+    two_streams(server)
+    xbmcplugin.reset()
+    monkeypatch.setattr(streams, "answers", lambda url: url != "http://s/dead")
+    player.play(7, "s1")
+    [(_, succeeded, listitem)] = xbmcplugin.resolved
+    assert succeeded and listitem.getPath() == "http://s/ok"
+    assert playing() == ("s1", "http://s/ok")

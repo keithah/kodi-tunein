@@ -1,8 +1,14 @@
+import http.client
+import io
+import threading
+import urllib.error
+
 import pytest
 
 from tunein.errors import NetworkError, TuneInError
 from tunein.models import Stream
-from tunein.streams import QUALITIES, order_streams, resolve, unwrap
+from tunein import streams as streams_module
+from tunein.streams import QUALITIES, candidates, order_streams, resolve, unwrap, working
 
 
 def stream(bitrate=128, url=None, **kwargs):
@@ -127,3 +133,104 @@ def test_lowest_bitrate_wins_when_nothing_fits_the_cap():
     reliable = stream(320, url="http://s/r", reliability=100)
     small = stream(96, url="http://s/s", is_direct=False, reliability=10)
     assert order_streams([reliable, small], "saver") == [small, reliable]
+
+
+# More than one address to try
+
+def urls(streams, quality="best", fetch=never_fetch):
+    return [s.url for s in candidates(streams, quality, fetch)]
+
+
+def test_candidates_are_every_address_in_order():
+    def fetch(url):
+        return "File1=http://a/1\nFile2=http://a/2\nFile3=http://s/direct"
+
+    streams = [stream(64, url="http://s/direct"), stream(160, url="http://s/a.pls")]
+    assert urls(streams, fetch=fetch) == ["http://a/1", "http://a/2", "http://s/direct"]
+
+
+def test_candidates_are_read_only_when_needed():
+    streams = [stream(160, url="http://s/direct"), stream(64, url="http://s/a.pls")]
+    assert next(candidates(streams, "best", never_fetch)).url == "http://s/direct"
+
+
+def picked(streams, answers, asked=None, fetch=never_fetch, **kwargs):
+    def probe(url):
+        if asked is not None:
+            asked.append(url)
+        return answers.get(url, False)
+
+    return [s.url for s in working(streams, "best", fetch, probe, **kwargs)]
+
+
+def test_a_dead_stream_is_skipped():
+    streams = [stream(160, url="http://s/dead"), stream(128, url="http://s/ok"),
+               stream(64, url="http://s/spare")]
+    asked = []
+    answers = {"http://s/ok": True, "http://s/spare": True}
+    assert picked(streams, answers, asked) == ["http://s/ok", "http://s/spare"]
+    assert asked == ["http://s/dead", "http://s/ok", "http://s/spare"]
+    del asked[:]
+    first = next(working(streams, "best", never_fetch, lambda url: asked.append(url) or True))
+    assert first.url == "http://s/dead" and len(asked) == 1  # no more than needed
+
+
+def test_working_tries_every_entry_of_a_playlist():
+    streams = [stream(160, url="http://s/a.pls")]
+    assert picked(streams, {"http://a/2": True},
+                  fetch=lambda url: "File1=http://a/1\nFile2=http://a/2") == ["http://a/2"]
+
+
+def test_only_the_first_is_left_when_nothing_answers():
+    """Kodi gets to try: it may reach what the probe did not."""
+    assert picked([stream(160), stream(64)], {}) == ["http://s/160"]
+
+
+def test_nothing_is_probed_when_there_is_no_choice():
+    asked = []
+    assert picked([stream(160)], {}, asked) == ["http://s/160"] and asked == []
+
+
+def test_probing_stops_when_time_is_up():
+    asked = []
+    assert picked([stream(160), stream(64)], {}, asked, seconds=0) == ["http://s/160"]
+    assert asked == []
+
+
+def test_working_without_streams_raises():
+    with pytest.raises(TuneInError):
+        picked([], {})
+
+
+class Endless(io.BytesIO):
+    def read(self, *args):
+        raise AssertionError("a live stream must not be read")
+
+
+@pytest.mark.parametrize("reply, alive", [
+    (Endless(), True),
+    (urllib.error.HTTPError("http://s/", 404, "Not Found", {}, None), False),
+    (urllib.error.URLError("refused"), False),
+    (TimeoutError(), False),
+    (http.client.BadStatusLine("ICY 200 OK"), True),  # old SHOUTcast servers; Kodi copes
+])
+def test_answers(monkeypatch, reply, alive):
+    def urlopen(request, timeout):
+        assert 0 < timeout <= 4
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+    monkeypatch.setattr("urllib.request.urlopen", urlopen)
+    assert streams_module.answers("http://s/x") is alive
+    if isinstance(reply, Endless):
+        assert reply.closed
+
+
+def test_a_server_that_says_nothing_does_not_answer(monkeypatch):
+    done = threading.Event()
+    monkeypatch.setattr(streams_module, "PROBE_SECONDS", 0.05)
+    monkeypatch.setattr("urllib.request.urlopen",
+                        lambda request, timeout: done.wait(5) and io.BytesIO())
+    assert streams_module.answers("http://s/x") is False
+    done.set()

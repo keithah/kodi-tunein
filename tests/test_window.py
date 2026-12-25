@@ -58,6 +58,7 @@ def ui(client, threads, tmp_path, monkeypatch):
     for module in (xbmc, xbmcgui, xbmcaddon):
         module.reset()
     monkeypatch.setattr(xbmcvfs, "profile", str(tmp_path))
+    xbmc.opens.add(STREAM)
     ui = window.TuneInWindow(window.XML, "/addon", "Default", "1080i")
     ui.start(ViewModel(client, Store(str(tmp_path))))
     ui.onInit()

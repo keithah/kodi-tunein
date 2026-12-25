@@ -11,15 +11,21 @@ playing_file = ""  # "" when nothing is playing
 playing_item = None  # the ListItem of what is playing
 playing_video = False
 started = []  # (url, listitem) passed to Player.play
+opens = set()  # urls that play when Player.play gets them
+dead = set()  # urls that make Kodi say "Playback failed"
+failed = False  # that message, an OK dialog, is open
 hidden = set()  # conditions getCondVisibility answers False to
 updates = []  # ListItems passed to Player.updateInfoTag
 
 
 def reset():
-    global abort, playing_file, playing_item, playing_video
+    global abort, playing_file, playing_item, playing_video, failed
+    failed = False
     abort, playing_file, playing_item, playing_video = False, "", None, False
     del logs[:], builtins[:], waits[:], updates[:], started[:]
     hidden.clear()
+    opens.clear()
+    dead.clear()
 
 
 def log(msg, level=LOGDEBUG):
@@ -27,7 +33,10 @@ def log(msg, level=LOGDEBUG):
 
 
 def executebuiltin(function, wait=False):
+    global failed
     builtins.append(function)
+    if function.startswith("Dialog.Close(okdialog"):
+        failed = False
 
 
 def getLanguage(format=ENGLISH_NAME, region=False):
@@ -39,6 +48,8 @@ def getRegion(id):
 
 
 def getCondVisibility(condition):
+    if condition == "Window.IsActive(okdialog)":
+        return failed
     return condition not in hidden
 
 
@@ -60,7 +71,20 @@ class Player:
             raise RuntimeError("Kodi is not playing any media file")
 
     def play(self, item="", listitem=None, windowed=False, startpos=-1):
+        global playing_file, failed
         started.append((item, listitem))
+        failed = item in dead
+        if item in opens or failed:
+            playing_file = "" if failed else item
+        if item in opens:
+            self.onAVStarted()
+
+    def stop(self):
+        global playing_file
+        playing_file = ""
+
+    def onAVStarted(self):
+        pass
 
     def isPlaying(self):
         return bool(playing_file)
