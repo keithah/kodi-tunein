@@ -8,9 +8,9 @@
 
 **Tech Stack:** Python 3 standard library only (`urllib`, `json`, `dataclasses`), Kodi 19+ Python API (`xbmc`, `xbmcgui`, `xbmcplugin`, `xbmcaddon`, `xbmcvfs`), pytest on the host.
 
-**Spec:** `kodi.tunein/docs/superpowers/specs/2026-12-24-tunein-kodi-addon-design.md`
+**Spec:** `docs/superpowers/specs/2026-12-24-tunein-kodi-addon-design.md`
 
-All paths below are relative to `kodi.tunein/` in the worktree. `ADDON` means `plugin.audio.tuneinradio/`. Run pytest from `kodi.tunein/`. Run git from the worktree top. Commits go to branch `claude/happy-noyce-e7f804`; nothing is pushed.
+All paths below are relative to the repository root (`~/src/kodi-tunein`; the build itself ran under `kodi.tunein/` on a branch of the infra repo and was moved here afterwards). `ADDON` means `plugin.audio.tuneinradio/`. Run pytest and git from the repository root. Nothing is pushed.
 
 ## Global Constraints
 

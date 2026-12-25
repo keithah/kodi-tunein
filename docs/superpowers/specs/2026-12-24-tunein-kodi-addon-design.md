@@ -112,15 +112,14 @@ skin.
 
 ### Shape
 
-Everything lives under `kodi.tunein/` in the session's worktree (branch
-`claude/happy-noyce-e7f804` of the repository rooted at `~/src`, which is
-otherwise the infra repo). Whether it later moves to a repository of its own
-is Keith's call; nothing in the design depends on it. The addon sits in a
+Everything lives in its own repository, `~/src/kodi-tunein` (built on a
+branch of the infra repo under `kodi.tunein/`, then moved here with its
+history at Keith's request). The addon sits in a
 subfolder named for its id so it can be zipped or symlinked straight into
 Kodi:
 
 ```
-kodi.tunein/
+kodi-tunein/
   plugin.audio.tuneinradio/
     addon.xml            plugin entry (provides audio) + script entry
     default.py           plugin entry: routes URLs to listing/playback
