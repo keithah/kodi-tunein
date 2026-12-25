@@ -1,0 +1,73 @@
+{
+ "head": {
+  "title": "KEXP 90.3 Show Schedule",
+  "status": "200"
+ },
+ "body": [
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Drive Time w/ Evie Stokes",
+   "URL": "http://opml.radiotime.com/Tune.ashx?c=pbrowse&id=p1360619&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "p1360619",
+   "start": "2026-12-25T00:00:00",
+   "start_utc": "2026-12-25T00:00:00",
+   "duration": "10800",
+   "tz": "GMT (Casablanca)",
+   "image": "http://cdn-profiles.tunein.com/s32537/images/logod.png?t=3",
+   "preset_id": "p1360619"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Eastern Echoes",
+   "URL": "http://opml.radiotime.com/Tune.ashx?c=pbrowse&id=p1360624&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "p1360624",
+   "start": "2026-12-25T03:00:00",
+   "start_utc": "2026-12-25T03:00:00",
+   "duration": "10800",
+   "tz": "GMT (Casablanca)",
+   "image": "http://cdn-profiles.tunein.com/s32537/images/logod.png?t=3",
+   "preset_id": "p1360624"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Variety Mix w/ Rotating Hosts",
+   "URL": "http://opml.radiotime.com/Tune.ashx?c=pbrowse&id=p1360631&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "p1360631",
+   "start": "2026-12-25T06:00:00",
+   "start_utc": "2026-12-25T06:00:00",
+   "duration": "10800",
+   "tz": "GMT (Casablanca)",
+   "image": "http://cdn-profiles.tunein.com/s32537/images/logod.png?t=3",
+   "preset_id": "p1360631"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Mechanical Breakdown",
+   "URL": "http://opml.radiotime.com/Tune.ashx?c=pbrowse&id=p1360637&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "p1360637",
+   "start": "2026-12-25T09:00:00",
+   "start_utc": "2026-12-25T09:00:00",
+   "duration": "7200",
+   "tz": "GMT (Casablanca)",
+   "image": "http://cdn-profiles.tunein.com/s32537/images/logod.png?t=3",
+   "preset_id": "p1360637"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Variety Mix w/ Rotating Hosts",
+   "URL": "http://opml.radiotime.com/Tune.ashx?c=pbrowse&id=p1360636&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "p1360636",
+   "start": "2026-12-25T11:00:00",
+   "start_utc": "2026-12-25T11:00:00",
+   "duration": "10800",
+   "tz": "GMT (Casablanca)",
+   "image": "http://cdn-profiles.tunein.com/s32537/images/logod.png?t=3",
+   "preset_id": "p1360636"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "head": {
+  "status": "200"
+ },
+ "body": [
+  {
+   "element": "audio",
+   "url": "https://kexp.streamguys1.com/kexp160.aac",
+   "reliability": 100,
+   "bitrate": 160,
+   "media_type": "aac",
+   "position": 0,
+   "player_width": 640,
+   "player_height": 480,
+   "is_hls_advanced": "false",
+   "live_seek_stream": "false",
+   "guide_id": "e598612535",
+   "is_ad_clipped_content_enabled": "false",
+   "instream_ads_reporting_enabled": "false",
+   "is_boost_station": "false",
+   "is_direct": true
+  },
+  {
+   "element": "audio",
+   "url": "https://kexp.streamguys1.com/kexp64.aac",
+   "reliability": 100,
+   "bitrate": 64,
+   "media_type": "aac",
+   "position": 0,
+   "player_width": 640,
+   "player_height": 480,
+   "is_hls_advanced": "false",
+   "live_seek_stream": "false",
+   "guide_id": "e672967016",
+   "is_ad_clipped_content_enabled": "false",
+   "instream_ads_reporting_enabled": "false",
+   "is_boost_station": "false",
+   "is_direct": true
+  },
+  {
+   "element": "audio",
+   "url": "https://tunein-live-e.cdnstream1.com/11457_TIN-325776_128_PROMO.mp3?aw_0_1st.playerid=RadioTime&aw_0_1st.skey=1798179192&aw_0_1st.bundleId=tunein.com&lat=0&lon=0&aw_0_1st.abtest=10237&partnerId=RadioTime&aw_0_1st.stationId=s325776&aw_0_1st.premium=false&source=TuneIn&aw_0_1st.platform=tunein&aw_0_1st.genre_id=g2748&aw_0_1st.class=music&aw_0_1st.ads_partner_alias=dsk.Web&aw_0_azn.planguage=en&aw_0_1st.is_ondemand=false&aw_0_1st.topicId=na&aw_0_1st.affiliateIds=a40156%2ca40075%2ca39905%2ca39110%2ca39100&aw_0_1st.bandId=16&delivery=1",
+   "reliability": 100,
+   "bitrate": 128,
+   "media_type": "mp3",
+   "position": 0,
+   "player_width": 640,
+   "player_height": 480,
+   "is_hls_advanced": "false",
+   "live_seek_stream": "false",
+   "guide_id": "e706987159",
+   "use_stream_metadata": "true",
+   "is_ad_clipped_content_enabled": "false",
+   "instream_ads_reporting_enabled": "false",
+   "is_boost_station": "true",
+   "is_direct": true
+  }
+ ]
+}

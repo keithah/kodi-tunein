@@ -1,0 +1,176 @@
+{
+ "head": {
+  "title": "Local Radio",
+  "status": "200"
+ },
+ "body": [
+  {
+   "element": "outline",
+   "text": "FM",
+   "children": [
+    {
+     "element": "outline",
+     "type": "audio",
+     "text": "88 HD2 | Jazz24 - KNKX-HD2 (Jazz)",
+     "URL": "http://opml.radiotime.com/Tune.ashx?id=s34682&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+     "bitrate": "128",
+     "reliability": "100",
+     "guide_id": "s34682",
+     "subtext": "World Class Jazz",
+     "genre_id": "g11",
+     "formats": "mp3",
+     "item": "station",
+     "image": "http://cdn-profiles.tunein.com/s34682/images/logod.jpg?t=157297",
+     "now_playing_id": "s34682",
+     "preset_id": "s34682"
+    },
+    {
+     "element": "outline",
+     "type": "audio",
+     "text": "88.1 | KEFX (Christian Rock)",
+     "URL": "http://opml.radiotime.com/Tune.ashx?id=s19198&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+     "bitrate": "47",
+     "reliability": "98",
+     "guide_id": "s19198",
+     "subtext": "Today's Christian Alternative",
+     "genre_id": "g101",
+     "formats": "aac",
+     "item": "station",
+     "image": "http://cdn-radiotime-logos.tunein.com/s32446d.png",
+     "now_playing_id": "s19198",
+     "preset_id": "s19198"
+    },
+    {
+     "element": "outline",
+     "type": "audio",
+     "text": "88.5 | KNKX (Jazz)",
+     "URL": "http://opml.radiotime.com/Tune.ashx?id=s44526&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+     "bitrate": "128",
+     "reliability": "100",
+     "guide_id": "s44526",
+     "subtext": "The Lounge",
+     "genre_id": "g11",
+     "formats": "mp3",
+     "show_id": "p4671126",
+     "item": "station",
+     "image": "http://cdn-profiles.tunein.com/s44526/images/logod.png?t=155085",
+     "current_track": "The Lounge",
+     "now_playing_id": "s44526",
+     "preset_id": "s44526"
+    }
+   ]
+  },
+  {
+   "element": "outline",
+   "text": "AM",
+   "children": [
+    {
+     "element": "outline",
+     "type": "audio",
+     "text": "570 | Talk Radio 570 KVI (Conservative Talk)",
+     "URL": "http://opml.radiotime.com/Tune.ashx?id=s36032&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+     "bitrate": "96",
+     "reliability": "99",
+     "guide_id": "s36032",
+     "subtext": "THE SAVAGE NATION",
+     "genre_id": "g237",
+     "formats": "mp3,aac",
+     "show_id": "p20626",
+     "item": "station",
+     "image": "http://cdn-profiles.tunein.com/s36032/images/logod.png?t=1",
+     "current_track": "THE SAVAGE NATION",
+     "now_playing_id": "s36032",
+     "preset_id": "s36032"
+    },
+    {
+     "element": "outline",
+     "type": "audio",
+     "text": "630 | AM 630 KCIS (Christian Talk)",
+     "URL": "http://opml.radiotime.com/Tune.ashx?id=s32043&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+     "bitrate": "64",
+     "reliability": "100",
+     "guide_id": "s32043",
+     "subtext": "Quiet Time Music",
+     "genre_id": "g271",
+     "formats": "aac",
+     "show_id": "p54445",
+     "item": "station",
+     "image": "http://cdn-profiles.tunein.com/s32043/images/logod.png?t=1707400812000",
+     "current_track": "Quiet Time Music",
+     "now_playing_id": "s32043",
+     "preset_id": "s32043"
+    },
+    {
+     "element": "outline",
+     "type": "audio",
+     "text": "680 | KBRD (Standards)",
+     "URL": "http://opml.radiotime.com/Tune.ashx?id=s31831&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+     "bitrate": "56",
+     "reliability": "88",
+     "guide_id": "s31831",
+     "subtext": "America's Ninth Best Radio Station Playing Music of The 20s, 30s",
+     "genre_id": "g90",
+     "formats": "mp3",
+     "item": "station",
+     "image": "http://cdn-radiotime-logos.tunein.com/s31831d.png",
+     "now_playing_id": "s31831",
+     "preset_id": "s31831"
+    }
+   ]
+  },
+  {
+   "element": "outline",
+   "text": "Internet Only",
+   "children": [
+    {
+     "element": "outline",
+     "type": "audio",
+     "text": "Classcial Calm - KING-HD2 (Classical)",
+     "URL": "http://opml.radiotime.com/Tune.ashx?id=s122610&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+     "bitrate": "128",
+     "reliability": "100",
+     "guide_id": "s122610",
+     "subtext": "Relaxing Classical Favorites, 24/7",
+     "genre_id": "g5",
+     "formats": "aac",
+     "item": "station",
+     "image": "http://cdn-profiles.tunein.com/s122610/images/logod.png?t=1",
+     "now_playing_id": "s122610",
+     "preset_id": "s122610"
+    },
+    {
+     "element": "outline",
+     "type": "audio",
+     "text": "90's Classic Rock (Rock)",
+     "URL": "http://opml.radiotime.com/Tune.ashx?id=s308954&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+     "bitrate": "128",
+     "reliability": "100",
+     "guide_id": "s308954",
+     "subtext": "When hair metal turned to grunge and power pop—the '90s are where it's at for rock fans",
+     "genre_id": "g19",
+     "formats": "hls,mp3",
+     "item": "station",
+     "image": "http://cdn-profiles.tunein.com/s308954/images/logod.png?t=1",
+     "now_playing_id": "s308954",
+     "preset_id": "s308954"
+    },
+    {
+     "element": "outline",
+     "type": "audio",
+     "text": "Alice 95 (Classic Rock)",
+     "URL": "http://opml.radiotime.com/Tune.ashx?id=s262624&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+     "bitrate": "192",
+     "reliability": "100",
+     "guide_id": "s262624",
+     "subtext": "Seattle's Amazing Classic Rock",
+     "genre_id": "g54",
+     "formats": "mp3",
+     "item": "station",
+     "image": "http://cdn-profiles.tunein.com/s262624/images/logod.png?t=162558",
+     "now_playing_id": "s262624",
+     "preset_id": "s262624"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "head": {
+  "title": "Browse",
+  "status": "200"
+ },
+ "body": [
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Local Radio",
+   "URL": "http://opml.radiotime.com/Browse.ashx?c=local&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "key": "local"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Music",
+   "URL": "http://opml.radiotime.com/Browse.ashx?c=music&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "key": "music"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Talk",
+   "URL": "http://opml.radiotime.com/Browse.ashx?c=talk&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "key": "talk"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Sports",
+   "URL": "http://opml.radiotime.com/Browse.ashx?c=sports&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "key": "sports"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "By Location",
+   "URL": "http://opml.radiotime.com/Browse.ashx?id=r0&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "key": "location"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "By Language",
+   "URL": "http://opml.radiotime.com/Browse.ashx?c=lang&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "key": "language"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Podcasts",
+   "URL": "http://opml.radiotime.com/Browse.ashx?c=podcast&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "key": "podcast"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Settings",
+   "URL": "http://opml.radiotime.com/Settings.aspx?formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "key": "settings"
+  }
+ ]
+}

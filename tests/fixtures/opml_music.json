@@ -1,0 +1,50 @@
+{
+ "head": {
+  "title": "Music",
+  "status": "200"
+ },
+ "body": [
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Country",
+   "URL": "http://opml.radiotime.com/Browse.ashx?id=c57940&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "c57940"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Apple Music",
+   "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035525&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "c100035525"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Powerhitz",
+   "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035612&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "c100035612"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "World Music",
+   "URL": "http://opml.radiotime.com/Browse.ashx?id=g22&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "g22"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Top 40 & Pop Music",
+   "URL": "http://opml.radiotime.com/Browse.ashx?id=c57943&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "c57943"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Soul & R&B",
+   "URL": "http://opml.radiotime.com/Browse.ashx?id=c1367173&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "c1367173"
+  }
+ ]
+}

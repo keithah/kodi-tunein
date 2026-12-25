@@ -1,0 +1,82 @@
+{
+ "head": {
+  "title": "Search Results: kexp",
+  "status": "200"
+ },
+ "body": [
+  {
+   "element": "outline",
+   "type": "audio",
+   "text": "KEXP",
+   "URL": "http://opml.radiotime.com/Tune.ashx?id=s32537&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "bitrate": "160",
+   "reliability": "100",
+   "guide_id": "s32537",
+   "subtext": "Variety Mix w/ Rotating Hosts",
+   "genre_id": "g6",
+   "formats": "aac",
+   "show_id": "p1360631",
+   "item": "station",
+   "image": "http://cdn-profiles.tunein.com/s32537/images/logod.png?t=3",
+   "current_track": "Variety Mix w/ Rotating Hosts",
+   "now_playing_id": "s32537",
+   "preset_id": "s32537"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "Live on KEXP",
+   "URL": "http://opml.radiotime.com/Tune.ashx?c=pbrowse&id=p60254&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "p60254",
+   "subtext": "Live on KEXP brings you the very best of...",
+   "genre_id": "g3414",
+   "key": "topics",
+   "item": "show",
+   "image": "http://cdn-profiles.tunein.com/p60254/images/logod.png?t=158577",
+   "current_track": "Live on KEXP brings you the very best of...",
+   "preset_id": "p60254"
+  },
+  {
+   "element": "outline",
+   "type": "link",
+   "text": "KEXP Song of the Day",
+   "URL": "http://opml.radiotime.com/Tune.ashx?c=pbrowse&id=p3334592&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "p3334592",
+   "subtext": "KEXP's Song of the Day podcast features...",
+   "genre_id": "g3414",
+   "key": "topics",
+   "item": "show",
+   "image": "http://cdn-profiles.tunein.com/p3334592/images/logod.png?t=2",
+   "current_track": "KEXP's Song of the Day podcast features...",
+   "preset_id": "p3334592"
+  },
+  {
+   "element": "outline",
+   "type": "audio",
+   "text": "Bomba Estéreo Live on KEXP - Cancioneros Summer Break",
+   "URL": "http://opml.radiotime.com/Tune.ashx?id=t564502345&sid=p3531376&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "t564502345",
+   "stream_type": "download",
+   "topic_duration": "1378",
+   "subtext": "Monday Jul 6",
+   "item": "topic",
+   "image": "http://cdn-profiles.tunein.com/p3531376/images/logod.png?t=5",
+   "current_track": "Monday Jul 6",
+   "now_playing_id": "t564502345"
+  },
+  {
+   "element": "outline",
+   "type": "audio",
+   "text": "Enjambre: rock mexicano, nostalgia y Daños Luz | El Sonido: Cancioneros",
+   "URL": "http://opml.radiotime.com/Tune.ashx?id=t577921535&sid=p3531376&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en",
+   "guide_id": "t577921535",
+   "stream_type": "download",
+   "topic_duration": "1673",
+   "subtext": "Monday Sep 21",
+   "item": "topic",
+   "image": "http://cdn-profiles.tunein.com/p3531376/images/logod.png?t=5",
+   "current_track": "Monday Sep 21",
+   "now_playing_id": "t577921535"
+  }
+ ]
+}

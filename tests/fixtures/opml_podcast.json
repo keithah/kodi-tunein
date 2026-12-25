@@ -1,0 +1,89 @@
+{
+ "head": {
+  "title": "Podcasts",
+  "status": "200"
+ },
+ "body": [
+  {
+   "element": "outline",
+   "text": "Music",
+   "children": [
+    {
+     "element": "outline",
+     "type": "link",
+     "text": "Schlager",
+     "URL": "http://opml.radiotime.com/Browse.ashx?id=c100000594&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en&filter=p:topic",
+     "guide_id": "c100000594"
+    },
+    {
+     "element": "outline",
+     "type": "link",
+     "text": "Country",
+     "URL": "http://opml.radiotime.com/Browse.ashx?id=c57940&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en&filter=p:topic",
+     "guide_id": "c57940"
+    },
+    {
+     "element": "outline",
+     "type": "link",
+     "text": "Top 40 & Pop Music",
+     "URL": "http://opml.radiotime.com/Browse.ashx?id=c57943&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en&filter=p:topic",
+     "guide_id": "c57943"
+    }
+   ]
+  },
+  {
+   "element": "outline",
+   "text": "Talk",
+   "children": [
+    {
+     "element": "outline",
+     "type": "link",
+     "text": "International Public Radio",
+     "URL": "http://opml.radiotime.com/Browse.ashx?id=c100001487&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en&filter=p:topic",
+     "guide_id": "c100001487"
+    },
+    {
+     "element": "outline",
+     "type": "link",
+     "text": "History Podcasts",
+     "URL": "http://opml.radiotime.com/Browse.ashx?id=c100000897&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en&filter=p:topic",
+     "guide_id": "c100000897"
+    },
+    {
+     "element": "outline",
+     "type": "link",
+     "text": "The Breakfast Shows",
+     "URL": "http://opml.radiotime.com/Browse.ashx?id=c100000885&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en&filter=p:topic",
+     "guide_id": "c100000885"
+    }
+   ]
+  },
+  {
+   "element": "outline",
+   "text": "Sports",
+   "children": [
+    {
+     "element": "outline",
+     "type": "link",
+     "text": "Tennis",
+     "URL": "http://opml.radiotime.com/Browse.ashx?id=c23980497&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en&filter=p:topic",
+     "guide_id": "c23980497"
+    },
+    {
+     "element": "outline",
+     "type": "link",
+     "text": "WNBA",
+     "URL": "http://opml.radiotime.com/Browse.ashx?id=c583296&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en&filter=p:topic",
+     "guide_id": "c583296"
+    },
+    {
+     "element": "outline",
+     "type": "link",
+     "text": "Racing Round-Ups",
+     "URL": "http://opml.radiotime.com/Browse.ashx?id=c100001477&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en&filter=p:topic",
+     "guide_id": "c100001477"
+    }
+   ]
+  }
+ ]
+}
