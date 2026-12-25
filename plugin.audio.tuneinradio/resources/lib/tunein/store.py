@@ -17,6 +17,8 @@ def _item(data):
         item = Item.from_dict(data)
     except TypeError:  # not an object, or missing or unknown keys
         return None
+    # f.type must be a class: "from __future__ import annotations" in models.py
+    # would turn it into a string and break this check.
     typed = all(isinstance(getattr(item, f.name), f.type) for f in dataclasses.fields(item))
     return item if typed and item.guide_id else None
 
@@ -68,7 +70,9 @@ class Store:
         try:
             with open(path, encoding="utf-8") as handle:
                 data = json.load(handle)
-        except (OSError, ValueError, RecursionError):  # missing or damaged
+        # Any other OSError propagates: treating an unreadable file as empty would
+        # let the next write wipe it.
+        except (FileNotFoundError, ValueError, RecursionError):  # missing or damaged
             return []
         return data if isinstance(data, list) else []
 

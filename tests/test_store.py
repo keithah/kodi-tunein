@@ -1,3 +1,4 @@
+import dataclasses
 import json
 import os
 
@@ -118,3 +119,25 @@ def test_failed_write_keeps_old_file_and_leaves_no_temp(store, tmp_path, monkeyp
         store.add_search("news")
     assert store.searches() == ["jazz"]
     assert os.listdir(str(tmp_path)) == ["searches.json"]
+
+
+@pytest.mark.parametrize("name, add", [("recents.json", lambda s: s.add_recent(make(2))),
+                                       ("searches.json", lambda s: s.add_search("news"))])
+def test_unreadable_file_raises_and_is_not_overwritten(store, tmp_path, monkeypatch, name, add):
+    store.add_recent(make(1))
+    store.add_search("jazz")
+    before = (tmp_path / name).read_bytes()
+
+    def refuse(*args, **kwargs):
+        raise PermissionError("not allowed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr("builtins.open", refuse)
+        with pytest.raises(PermissionError):
+            add(store)
+    assert (tmp_path / name).read_bytes() == before
+
+
+def test_every_item_field_type_can_be_checked():
+    # isinstance() needs real classes: postponed annotations would make these strings.
+    assert all(isinstance(f.type, type) for f in dataclasses.fields(Item))
