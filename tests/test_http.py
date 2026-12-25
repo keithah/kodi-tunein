@@ -1,12 +1,13 @@
 import http.client
 import io
 import socket
+import threading
 import urllib.error
 
 import pytest
 
 from tunein.errors import NetworkError, TuneInError
-from tunein.http import fetch_json, fetch_text
+from tunein.http import fetch_json, fetch_text, within
 
 URL = "https://opml.radiotime.com/Search.ashx"
 
@@ -94,3 +95,18 @@ def test_chunked_reply_is_read_cleanly(monkeypatch):
 def test_malformed_url_raises_tunein_error(fetch):
     with pytest.raises(TuneInError):
         fetch("http://[")
+
+
+def test_within_passes_on_what_the_work_gives_or_raises():
+    assert within(5, lambda: 7) == 7
+    with pytest.raises(TuneInError) as e:
+        within(5, lambda: fetch_text("file:///etc/passwd"))
+    assert not isinstance(e.value, NetworkError)
+
+
+def test_within_does_not_wait_for_slow_work():
+    done = threading.Event()
+    with pytest.raises(NetworkError):
+        within(0.05, lambda: done.wait(5))
+    assert not done.is_set()
+    done.set()

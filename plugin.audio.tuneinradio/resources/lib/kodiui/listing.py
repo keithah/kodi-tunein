@@ -1,5 +1,9 @@
-"""Turn shelves of items into a Kodi folder listing."""
-from typing import List, Tuple
+"""Turn shelves of items into a Kodi folder listing.
+
+favorites is what context.favorite_ids() gives: the ids of the favourites, or None if
+they are not known.
+"""
+from typing import List, Optional, Set, Tuple
 
 import xbmcgui
 import xbmcplugin
@@ -28,13 +32,14 @@ def set_art(listitem: xbmcgui.ListItem, image: str) -> None:
         listitem.setArt({"icon": image, "thumb": image})
 
 
-def playable_entry(item: Item, label: str, comment: str = "") -> Entry:
+def playable_entry(item: Item, label: str, comment: str,
+                   favorites: Optional[Set[str]]) -> Entry:
     listitem = xbmcgui.ListItem(label, comment)
     listitem.setProperty("IsPlayable", "true")
     listitem.setContentLookup(False)  # the URL is ours, there is nothing to sniff
     set_info(listitem, label, comment, item.duration)
     set_art(listitem, item.image)
-    listitem.addContextMenuItems(_context_menu(item))
+    listitem.addContextMenuItems(_context_menu(item, favorites))
     return build_url("play", id=item.guide_id), listitem, False
 
 
@@ -49,12 +54,19 @@ def text_entry(label: str) -> Entry:
     return entry(label, build_url("noop"), False)
 
 
-def _context_menu(item: Item) -> list:
+def can_favorite(item: Item) -> bool:
+    return item.guide_id[:1] in ("s", "p")  # TuneIn refuses anything else
+
+
+def _context_menu(item: Item, favorites: Optional[Set[str]]) -> list:
     prefix = item.guide_id[:1]
     menu = []
-    if prefix in ("s", "p"):  # TuneIn refuses anything else as a favourite
-        action, label = (("fav_remove", 30031) if item.is_favorite else ("fav_add", 30030))
-        menu.append((string(label), "RunPlugin(%s)" % build_url(action, id=item.guide_id)))
+    if can_favorite(item):
+        # Both if it is not known which applies: a wrong one alone would be a dead end.
+        for action, label, applies in (("fav_add", 30030, False), ("fav_remove", 30031, True)):
+            if favorites is None or (item.guide_id in favorites) is applies:
+                menu.append((string(label),
+                             "RunPlugin(%s)" % build_url(action, id=item.guide_id)))
     if prefix in ("s", "p", "t"):
         menu.append((string(30032), "Container.Update(%s)"
                      % build_url("profile", id=item.guide_id)))
@@ -68,17 +80,17 @@ def _label(item: Item) -> str:
     return item.title + " [Premium]" if item.premium else item.title
 
 
-def to_listitem(item: Item) -> Entry:
+def to_listitem(item: Item, favorites: Optional[Set[str]]) -> Entry:
     label = _label(item)
     comment = " · ".join(part for part in (
         item.subtitle, "%d kbps" % item.bitrate if item.bitrate else "") if part)
     if item.kind != "text" and item.guide_id:
         if item.kind != "show" and item.playable:
-            return playable_entry(item, label, comment)
+            return playable_entry(item, label, comment, favorites)
         if item.kind in ("show", "station", "episode"):
             url, listitem, folder = entry(label, build_url("profile", id=item.guide_id), True,
                                           comment, item.image)
-            listitem.addContextMenuItems(_context_menu(item))
+            listitem.addContextMenuItems(_context_menu(item, favorites))
             return url, listitem, folder
     if item.kind != "text":
         if item.browse_url:
@@ -90,13 +102,13 @@ def to_listitem(item: Item) -> Entry:
     return text_entry(label)
 
 
-def shelf_entries(shelves: List[Shelf]) -> List[Entry]:
+def shelf_entries(shelves: List[Shelf], favorites: Optional[Set[str]]) -> List[Entry]:
     shelves = [shelf for shelf in shelves if shelf.items]
     entries = []
     for shelf in shelves:
         if len(shelves) > 1 and shelf.title:
             entries.append(text_entry("[B]%s[/B]" % shelf.title))
-        entries.extend(to_listitem(item) for item in shelf.items)
+        entries.extend(to_listitem(item, favorites) for item in shelf.items)
         if shelf.more_url:
             entries.append(entry(("%s: %s" % (string(30034), shelf.title)).rstrip(": "),
                                  build_url("browse", url=shelf.more_url), True))
@@ -109,5 +121,5 @@ def finish(handle: int, entries: List[Entry], content: str = "songs") -> None:
     xbmcplugin.endOfDirectory(handle)
 
 
-def show(handle: int, shelves: List[Shelf], content: str = "songs") -> None:
-    finish(handle, shelf_entries(shelves), content)
+def show(handle: int, shelves: List[Shelf], favorites: Optional[Set[str]]) -> None:
+    finish(handle, shelf_entries(shelves, favorites))

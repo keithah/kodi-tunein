@@ -1,6 +1,6 @@
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
-from typing import List, Optional, Tuple
+from typing import List, Optional, Set, Tuple
 
 
 class Model:
@@ -45,6 +45,10 @@ class Shelf(Model):
     @classmethod
     def from_dict(cls, data: dict):
         return cls(**dict(data, items=[Item.from_dict(i) for i in data["items"]]))
+
+
+def guide_ids(shelves: List[Shelf]) -> Set[str]:
+    return {item.guide_id for shelf in shelves for item in shelf.items if item.guide_id}
 
 
 @dataclass

@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import Callable, List, Optional
 
 from tunein.errors import NetworkError, TuneInError
-from tunein.models import Account, Item, Profile, Shelf
+from tunein.models import Account, Item, Profile, Shelf, guide_ids
 
 NAV = ["home", "search", "favorites", "recents", "local", "music", "sports", "talk",
        "podcasts", "location", "language", "account"]
@@ -344,7 +344,7 @@ class ViewModel:
         with self.lock:
             if number >= self._oldest_valid:  # nothing newer is known by now
                 self._oldest_valid = number
-                self._favorites = {i.guide_id for s in shelves for i in s.items if i.guide_id}
+                self._favorites = guide_ids(shelves)
         return shelves
 
     def _marked(self, page: Page, ask: bool = True) -> Page:

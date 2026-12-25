@@ -1,5 +1,6 @@
 import http.client
 import json
+import threading
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -11,6 +12,32 @@ Fetch = Callable[[str, dict], Any]  # (url, params) -> parsed JSON
 
 # A playlist is tiny; the cap stops us reading a live audio stream forever.
 MAX_BYTES = 1024 * 1024
+
+
+def within(seconds: float, work: Callable[[], Any]) -> Any:
+    """What work() gives or raises; NetworkError if that takes longer than seconds.
+
+    A timeout given to a request covers one step of it, and there are many: each of the
+    server's addresses, the handshake, every piece of the reply. If those take too long
+    together, the thread is left to end by itself.
+    """
+    outcome = []
+
+    def run():
+        try:
+            outcome.append((work(), None))
+        except Exception as error:
+            outcome.append((None, error))
+
+    thread = threading.Thread(target=run, name="tunein-request")
+    thread.start()
+    thread.join(seconds)
+    if not outcome:
+        raise NetworkError("Could not connect. Check your network.")
+    result, error = outcome[0]
+    if error:
+        raise error
+    return result
 
 
 def _read(url: str, timeout: float, limit: Optional[int] = None) -> bytes:

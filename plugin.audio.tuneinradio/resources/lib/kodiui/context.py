@@ -2,6 +2,7 @@
 import functools
 import traceback
 import urllib.parse
+from typing import Optional, Set
 
 import xbmc
 import xbmcaddon
@@ -11,10 +12,12 @@ import xbmcvfs
 from tunein.account import load_or_create_serial
 from tunein.api import TuneInClient
 from tunein.errors import TuneInError
-from tunein.http import fetch_json
+from tunein.http import fetch_json, within
+from tunein.models import guide_ids
 from tunein.store import Store
 
 ADDON_ID = "plugin.audio.tuneinradio"
+LOOKUP_SECONDS = 3  # the longest a listing waits for what it can do without
 
 
 def build_url(action: str, **params) -> str:
@@ -53,6 +56,21 @@ def get_client(timeout: float = 10) -> TuneInClient:
         latlon=setting("latlon").strip(),
         fetch=functools.partial(fetch_json, timeout=timeout),
     )
+
+
+def favorite_ids() -> Optional[Set[str]]:
+    """The ids of the user's favourites as TuneIn lists them; None if it does not say.
+
+    The only thing to go by: replies to browsing leave out what is a favourite, and the
+    flag of an item saved earlier may be out of date.
+    """
+    try:
+        return guide_ids(within(LOOKUP_SECONDS,
+                                get_client(timeout=LOOKUP_SECONDS).favorites))
+    except Exception as error:  # a listing is worth showing without them
+        # The type only: an unexpected message can quote a URL.
+        log("Favourites are not known: %s" % type(error).__name__, xbmc.LOGWARNING)
+        return None
 
 
 def get_store() -> Store:

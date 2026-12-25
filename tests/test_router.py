@@ -1,5 +1,5 @@
 """The folder-listing interface, driven the way Kodi drives it, against stubs."""
-import json
+import threading
 import urllib.parse
 
 import pytest
@@ -12,6 +12,7 @@ import xbmcvfs
 from kodiui import context, router
 from tunein import http
 from tunein.errors import NetworkError
+from tunein.models import Item
 from tunein.store import Store
 
 from test_api_opml import load
@@ -80,6 +81,10 @@ class Server:
         if isinstance(reply, Exception):
             raise reply
         return reply
+
+    def pages(self):
+        """The calls, without the ones that only ask for the favourites."""
+        return [c for c in self.calls if c[1].get("c") != "presets"]
 
     def commands(self, endpoint):
         return [p.get("c") for u, p in self.calls if u.endswith(endpoint + ".ashx")]
@@ -176,12 +181,12 @@ def test_root_still_lists_when_offline(run_plugin, server):
 
 def test_requests_use_settings_and_kodi_language(run_plugin, server):
     run_plugin("browse", category="music")
-    assert server.calls[-1][1]["locale"] == "en" and "latlon" not in server.calls[-1][1]
+    assert server.pages()[-1][1]["locale"] == "en" and "latlon" not in server.pages()[-1][1]
     xbmcaddon.settings.update(locale="fr", latlon="47.6,-122.3")
     run_plugin("browse", category="music")
-    assert server.calls[-1][1]["locale"] == "fr"
-    assert server.calls[-1][1]["latlon"] == "47.6,-122.3"
-    assert (run_plugin.data_dir / "serial").read_text() == server.calls[-1][1]["serial"]
+    assert server.pages()[-1][1]["locale"] == "fr"
+    assert server.pages()[-1][1]["latlon"] == "47.6,-122.3"
+    assert (run_plugin.data_dir / "serial").read_text() == server.pages()[-1][1]["serial"]
 
 
 def test_browse_lists_stations_as_playable_non_folders(run_plugin):
@@ -221,14 +226,14 @@ def test_category_item_url_round_trips_browse_url(run_plugin, server):
     assert params_of(url)["url"] == "https://opml.radiotime.com/Browse.ashx?id=c57940"
     server.replies["Browse"] = ok(station())
     run_plugin.follow(url)
-    assert server.calls[-1][0] == "https://opml.radiotime.com/Browse.ashx"
-    assert server.calls[-1][1]["id"] == "c57940" and run_plugin.labels == ["KEXP"]
+    assert server.pages()[-1][0] == "https://opml.radiotime.com/Browse.ashx"
+    assert server.pages()[-1][1]["id"] == "c57940" and run_plugin.labels == ["KEXP"]
 
 
 def test_browse_by_id(run_plugin, server):
     server.replies["Browse"] = ok(station())
     run_plugin("browse", id="c57940")
-    assert server.calls[-1][1]["id"] == "c57940" and run_plugin.labels == ["KEXP"]
+    assert server.pages()[-1][1]["id"] == "c57940" and run_plugin.labels == ["KEXP"]
 
 
 def test_browse_refuses_a_foreign_url(run_plugin, server):
@@ -259,6 +264,7 @@ def test_premium_item_label_has_badge(run_plugin, server):
 
 
 def test_context_menu_on_stations(run_plugin, server):
+    server.replies["Browse:presets"] = load("opml_presets_empty.json")
     server.replies["Browse:music"] = ok(station(), station("t1", "An episode", item="topic"))
     run_plugin("browse", category="music")
     menu = run_plugin.entry("KEXP")[1].context
@@ -269,10 +275,77 @@ def test_context_menu_on_stations(run_plugin, server):
     assert menu[2][1] == "Container.Update(%s?action=schedule&id=s32537)" % BASE
     episode = run_plugin.entry("An episode")[1].context
     assert [label for label, _ in episode] == ["Station info"]
+    server.replies["Browse:presets"] = load("opml_presets.json")
     run_plugin("favorites")
     menu = run_plugin.entry("90.3 | KEXP (College Radio)")[1].context
     assert menu[0] == ("Remove from TuneIn favourites",
                        "RunPlugin(%s?action=fav_remove&id=s32537)" % BASE)
+
+
+ADD, REMOVE = "Add to TuneIn favourites", "Remove from TuneIn favourites"
+
+
+def favorite_actions(run_plugin, label="KEXP"):
+    return [name for name, _ in run_plugin.entry(label)[1].context if name in (ADD, REMOVE)]
+
+
+def test_listings_mark_favourites_from_tuneins_list(run_plugin, server):
+    """The replies to browsing do not say what is a favourite."""
+    server.replies["Browse:music"] = ok(station(), station("s2", "Other"))
+    server.replies["Browse:presets"] = ok(station(is_preset="true"))
+    run_plugin("browse", category="music")
+    assert favorite_actions(run_plugin) == [REMOVE]
+    assert favorite_actions(run_plugin, "Other") == [ADD]
+    assert server.commands("Browse") == ["music", "presets"]  # once, not once an item
+
+
+@pytest.mark.parametrize("saved", [True, False])
+@pytest.mark.parametrize("favorite", [True, False])
+def test_recents_do_not_trust_the_flag_saved_with_them(run_plugin, server, saved, favorite):
+    Store(str(run_plugin.data_dir)).add_recent(
+        Item("s32537", "KEXP", "station", playable=True, is_favorite=saved))
+    server.replies["Browse:presets"] = (ok(station(is_preset="true")) if favorite
+                                        else load("opml_presets_empty.json"))
+    run_plugin("recents")
+    assert favorite_actions(run_plugin) == [REMOVE if favorite else ADD]
+
+
+@pytest.mark.parametrize("error", [NetworkError("Could not connect. Check your network."),
+                                   RuntimeError("serial=abcdef")])
+def test_both_actions_when_the_favourites_are_unknown(run_plugin, server, error):
+    server.replies["Browse:music"] = ok(station(is_preset="true"))
+    server.replies["Browse:presets"] = error
+    run_plugin("browse", category="music")
+    assert favorite_actions(run_plugin) == [ADD, REMOVE]
+    assert xbmcplugin.ended == [(HANDLE, True)] and xbmcgui.notifications == []
+    assert "abcdef" not in repr(xbmc.logs)
+
+
+def test_slow_favourites_do_not_hold_up_a_listing(run_plugin, server, monkeypatch):
+    answer = threading.Event()
+
+    def slow(url, params, timeout=10.0):
+        if params.get("c") == "presets":
+            answer.wait(5)
+        return server(url, params, timeout)
+
+    monkeypatch.setattr(context, "fetch_json", slow)
+    monkeypatch.setattr(context, "LOOKUP_SECONDS", 0.05)
+    server.replies["Browse:music"] = ok(station())
+    run_plugin("browse", category="music")
+    assert not answer.is_set() and favorite_actions(run_plugin) == [ADD, REMOVE]
+    answer.set()
+
+
+def test_favourites_are_not_asked_for_without_stations_or_shows(run_plugin, server):
+    run_plugin("browse", category="music")  # genres only
+    assert server.commands("Browse") == ["music"]
+
+
+def test_station_profile_offers_to_remove_a_favourite(run_plugin):
+    run_plugin("profile", id="s32537")
+    label = xbmcplugin.items[0][1].label
+    assert favorite_actions(run_plugin, label) == [REMOVE]
 
 
 def test_home_lists_shelves_with_separators_and_more_links(run_plugin, server):
@@ -402,7 +475,7 @@ def test_search_prompts_then_lists_and_saves_history(run_plugin, server):
     [builtin] = xbmc.builtins
     assert builtin == "Container.Update(%s?action=search&q=kexp)" % BASE
     run_plugin.follow(builtin[len("Container.Update("):-1])
-    assert server.calls[-1][1]["query"] == "kexp"
+    assert server.pages()[-1][1]["query"] == "kexp"
     assert xbmcplugin.items and xbmcplugin.ended == [(HANDLE, True)]
 
 

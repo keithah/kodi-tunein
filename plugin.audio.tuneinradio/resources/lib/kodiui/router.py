@@ -7,7 +7,7 @@ import xbmcgui
 import xbmcplugin
 
 from tunein.errors import TuneInError
-from tunein.models import Shelf
+from tunein.models import Shelf, guide_ids
 
 from . import account_ui, context, listing, player
 from .context import ADDON_ID, build_url, notify, string
@@ -44,30 +44,44 @@ def _account_entry():
     return listing.entry(label, build_url("signout"), False)
 
 
+def _favorites_for(shelves):
+    """What is a favourite, or None if unknown. Asks TuneIn once, and only if it matters."""
+    if any(listing.can_favorite(item) for shelf in shelves for item in shelf.items):
+        return context.favorite_ids()
+    return set()
+
+
+def _show(handle, shelves):
+    listing.show(handle, shelves, _favorites_for(shelves))
+
+
 def _browse(handle, category="", id="", url=""):
-    listing.show(handle, context.get_client().browse(category=category, guide_id=id, url=url))
+    _show(handle, context.get_client().browse(category=category, guide_id=id, url=url))
 
 
 def _home(handle):
-    listing.show(handle, context.get_client().home())
+    _show(handle, context.get_client().home())
 
 
 def _favorites(handle):
-    listing.show(handle, context.get_client().favorites())
+    shelves = context.get_client().favorites()
+    listing.show(handle, shelves, guide_ids(shelves))
 
 
 def _recents(handle):
-    listing.show(handle, [Shelf("", context.get_store().recents())])
+    _show(handle, [Shelf("", context.get_store().recents())])
 
 
 def _profile(handle, id):
     client = context.get_client()
     profile = client.profile(id)
     item = profile.item
+    favorites = _favorites_for([Shelf("", [item])] + profile.shelves)
     entries = []
     if item.playable:
         entries.append(listing.playable_entry(
-            item, "%s %s" % (string(30020), item.title), profile.description or item.subtitle))
+            item, "%s %s" % (string(30020), item.title), profile.description or item.subtitle,
+            favorites))
     if item.kind == "station":
         now = client.now_playing(id)
         if now:
@@ -79,7 +93,7 @@ def _profile(handle, id):
             entries.append(listing.text_entry(line))
     if profile.has_schedule:
         entries.append(listing.entry(string(30033), build_url("schedule", id=id), True))
-    listing.finish(handle, entries + listing.shelf_entries(profile.shelves))
+    listing.finish(handle, entries + listing.shelf_entries(profile.shelves, favorites))
 
 
 def _schedule(handle, id):
@@ -88,13 +102,13 @@ def _schedule(handle, id):
         times = item.times()
         if times:
             item.title = "%s  %s" % (context.clock(times[0]), item.title)
-    listing.show(handle, [Shelf("", items)])
+    _show(handle, [Shelf("", items)])
 
 
 def _search(handle, q=""):
     q = q.strip()
     if q:
-        listing.show(handle, context.get_client().search(q))
+        _show(handle, context.get_client().search(q))
         return
     # Ask, then move to a URL that holds the query. Listing the results here would
     # make Kodi ask again every time it refreshed or returned to this folder.
