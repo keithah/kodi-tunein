@@ -1,6 +1,6 @@
 # TuneIn for Kodi — design
 
-Date: 2026-12-24. Status: awaiting approval.
+Date: 2026-12-24. Status: implemented 2026-12-25; see README for what is verified.
 
 ## Intent
 
@@ -75,10 +75,21 @@ Favourites: `Browse.ashx?c=presets` lists; `Preset.ashx?c=add|remove&id=`
 changes. Works for an unlinked device (verified), so favourites exist before
 sign-in.
 
-**Unverified, to be checked during the build with Keith's account:** the
-exact device-linking URL to show beside the code; `c=drop`; whether favourites
-made before sign-in merge into the account; whether a Premium account unlocks
-Premium streams. None of these may be claimed as working until tested.
+**What the build found (2026-12-25):**
+
+- The dialog sends the user to `tunein.com/devices` (fallback `tunein.com/pair`). The
+  page exists, but linking a device with a code there is unconfirmed.
+- `c=join` works only with its parameters in the query string: a POST from `urllib` is
+  answered with a Cloudflare challenge. Only the refusal of bad credentials has been seen.
+- `c=drop` on an unlinked device answers 200 with an empty body, so its reply proves
+  nothing; sign-out asks `c=query` again afterwards.
+- One addon declares both the plugin and the script extension points: Music add-ons opens
+  the folder listing, Program add-ons opens the full-screen interface. "Launched from the
+  Add-ons menu" could not be detected reliably, so the auto-open setting was removed.
+
+**Still unverified** (needs a linked TuneIn account): a successful sign-in by either
+method, `c=drop` on a linked device, whether favourites made before sign-in carry over to
+the account, and Premium playback. None of these may be claimed as working until tested.
 
 Environment: Kodi 21.3 (Omega) via Flatpak (`tv.kodi.Kodi`) on this machine;
 Python 3.12 on the host for tests. Target Kodi 19+ (`xbmc.python` 3.0.0).

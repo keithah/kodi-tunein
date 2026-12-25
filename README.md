@@ -1,11 +1,41 @@
 # TuneIn Radio for Kodi (unofficial)
 
-A Kodi audio addon (`plugin.audio.tuneinradio`) for browsing, searching and
-playing TuneIn stations and podcasts, and managing favourites. It is not made or
-endorsed by TuneIn. It needs Kodi 19 or newer and has no third-party Python
-dependencies. It has been run on Kodi 21.3 (Flatpak, Linux) only.
+An unofficial Kodi audio addon (`plugin.audio.tuneinradio`) for TuneIn stations and
+podcasts. It is not made or endorsed by TuneIn. It has two interfaces over the same
+client: a plain folder listing that works in any skin, and a full-screen
+TuneIn-style interface for a remote. It targets Kodi 19 or newer, has no
+third-party Python dependencies, and has been run on Kodi 21.3 (Flatpak, Linux) only.
 
 ![Root folder in the Music window](docs/screenshots/root-music-window.png)
+
+## Install into Kodi
+
+**`--real` has not yet been run against a real profile.**
+
+    tools/dev_install.sh --real
+
+This copies the addon into `~/.var/app/tv.kodi.Kodi/data/addons/`, replacing an
+installed copy with the same id, and changes no settings. Then enable it in Kodi's
+add-on browser: Add-ons > My add-ons > Music add-ons (restart Kodi if it is not
+listed). It then appears in two places:
+
+- **Music add-ons**: the folder listing
+- **Program add-ons**: the full-screen interface
+
+`--link` (also never run) symlinks instead of copying. The Flatpak sandbox cannot see a
+checkout under `~/src` unless you grant it access, so copying is the default.
+
+## Features
+
+- Browse home shelves (full-screen interface and folder "Home"), local radio, music,
+  sports, news and talk, podcasts, by location and by language
+- Search stations, shows and podcasts, with recent searches
+- Station and show pages: description, what is on, schedule, shows, episodes
+- Play live stations and podcast episodes; a background service follows the current
+  show or song
+- Favourites (stations and shows), kept by TuneIn; recently played, kept on this device
+- Sign in with a code or a username and password, and sign out (see "Not verified")
+- Settings: stream quality, location and language overrides, clear history
 
 ## The TuneIn interface
 
@@ -37,64 +67,76 @@ add-ons, from "Open TuneIn interface" in the addon's folder, or with
 - A page shows at most 12 rows. When TuneIn sends more, the last row has a card for each
   of the rest.
 
-Known limit: after a favourite is added or removed, the Favourites row on Home changes
-only when Home is opened again.
-
 `tools/make_skin.py` writes the skin XML and `tools/make_art.py` the textures. Edit
 those, not what they write.
 
 ## Verified
 
-In Kodi 21.3, in a throwaway profile under Xvfb:
+Final run, 2026-12-25, Kodi 21.3 (Flatpak), Estuary, a new empty profile under Xvfb,
+driven over JSON-RPC, with audio written to a pipe that nothing listens to:
 
-- the addon enables, and the root, category, location, language, station info,
-  schedule and show folders list
-- search, including through the on-screen keyboard
-- adding and removing a TuneIn favourite without signing in, and listing
-- recents, and clearing history
-- the settings dialog
-- a station and a podcast episode start playing
-- the TuneIn interface, under Estuary: moving between sidebar, rows, grid and bar;
-  the sections; search; opening a genre and a show; back; playing from a card;
-  favourites; pause and stop; its skin files load without errors in Kodi's log
-- in it, too: station and show pages, schedule, episodes, recent searches, the menu of a
-  card, the hearts, the account page; running it again returns to the open window
-- the sign-in choices, link code and password keyboard appear and can be
-  cancelled, in the interface and from the folder
-- in the interface, the remote keeps working while a slow station opens, and a dead
-  stream gives Kodi's "Playback failed" message
+- unit tests: 475 passed; live tests against TuneIn: 6 passed
+- folder listing: root, the Music and Podcasts categories, search (on-screen keyboard),
+  a station and a podcast episode playing (started with `Player.Open`), a favourite added
+  and removed (`RunPlugin`, not the context menu), favourites and recents listed
+- full-screen interface: Home, a category, a station page with Play and the favourite
+  button both ways, a podcast page with an episode playing, search, the account page,
+  the sign-in dialog opened with a code and cancelled
+- running the interface again, on top and from Settings, returned to the one window
+- `kodi.log`: no addon errors, no Python tracebacks, no skin errors; the device id is
+  not in the log, and the addon's data folder holds no password
+
+Seen in earlier runs during the build, not repeated in the final one:
+
+- location, language, station info, schedule and show folders list
+- clearing history; the settings dialog
+- card menu, recent searches, the pause, stop and heart buttons in the bar, back
+- the password keyboard appears and can be cancelled
+- the remote keeps working while a slow station opens, and a dead stream gives Kodi's
+  "Playback failed" message
 - a few HLS stations start playing from the interface
-- with a silent audio device, the background service sets the player's title and
-  artist and the `tunein.np.*` window properties, and clears them on stop
+- the service sets the player's title and artist and the `tunein.np.*` window properties,
+  and clears them on stop
 
 ## Not verified
 
-- signing in and signing out: neither was ever completed, so the signed-in account page
-  has only been seen by unit tests
+These need a TuneIn account, and none has been linked to a test device:
+
+- completing a sign-in, by code or by password
+- the signed-in account page, and sign-out (unit tests only)
+- whether favourites made before signing in carry over to the account
+- playing Premium stations or shows
+
+Also not verified:
+
 - `dev_install.sh --real` against a real Kodi profile, and `--link`: never run
-- the TuneIn interface under any skin but Estuary, with a mouse or touch, and with no
-  network (unit tests only)
-- audible output
+- audible output: the build machine has no audio device, so nothing was heard
+- any skin but Estuary, mouse or touch
+- behaviour with no network (unit tests only)
 - Kodi versions other than 21.3, including the Kodi 19 fallbacks
 - `tunein.np.image` falling back to the station's picture (unit tests only)
+
+## Known limitations
+
+- The full-screen interface plays through Kodi's video player, so that the remote keeps
+  working while a stream opens. Kodi's own player title stays on the station's name, and
+  Kodi writes a `files` row per stream address and a resume point for part-played episodes
+  in its video database (details under "Findings from real Kodi").
+- Playing from the folder listing can freeze Kodi briefly while the stream opens.
+- Password sign-in sends the password as an https query parameter, because the old TuneIn
+  service requires it here (a POST is answered with a browser challenge). It is encrypted
+  in transit and never stored or logged by the addon, but TuneIn's servers could log it.
+  Signing in with a code avoids this.
+- Favourites saved before signing in may not carry over to the account.
+- The Favourites row on the interface's Home changes only when Home is opened again.
+- The episode length in a list is TuneIn's and can differ from the stream's (seen: 12 min
+  listed, 17:13 played).
+- Only tested under the Estuary skin on Kodi 21.3.
 
 ## Tests
 
     python3 -m pytest -q            # no network, Kodi replaced by stubs
     python3 -m pytest -q -m live    # talks to the real TuneIn service
-
-## Install into Kodi
-
-**Not yet run:** `--real` has never been tried against a real profile.
-
-    tools/dev_install.sh --real
-
-This copies the addon into `~/.var/app/tv.kodi.Kodi/data/addons/`, replacing an
-installed copy with the same id, and changes no settings. Enable it in Kodi under Add-ons > My add-ons > Music add-ons (restart
-Kodi if it is not listed).
-
-`--link` (also never run) symlinks instead of copying. The Flatpak sandbox cannot see a checkout
-under `~/src` unless you grant it access, so copying is the default.
 
 ## Try it in a throwaway profile
 
