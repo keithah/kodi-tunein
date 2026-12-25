@@ -580,3 +580,23 @@ def test_kodi_19_gets_metadata_through_set_info(run_plugin, monkeypatch, tag):
         monkeypatch.setattr(xbmcgui.ListItem, "getMusicInfoTag", lambda self: object())
     run_plugin("browse", category="local")
     assert any(li.info.get("title", "").startswith("88.5") for _, li, _ in xbmcplugin.items)
+
+
+def test_play_of_an_unavailable_station_fails_and_is_not_remembered(run_plugin, server):
+    server.replies["Tune"] = ok({
+        "element": "audio", "key": "unavailable",
+        "url": "https://cdn-cms.tunein.com/service/Audio/notcompatible.enUS.mp3"})
+    run_plugin("play", id="s32537")
+    assert [r[1] for r in xbmcplugin.resolved] == [False]
+    assert xbmcgui.notifications == [("TuneIn Radio (unofficial)", "No playable stream")]
+    assert "tunein.guide_id" not in xbmcgui.windows.get(10000, {})
+    assert Store(str(run_plugin.data_dir)).recents() == []
+
+
+def test_play_survives_any_failure_fetching_details(run_plugin, server):
+    server.replies["Describe"] = RuntimeError("serial=abcdef")
+    run_plugin("play", id="s32537")
+    assert [(r[1], r[2].path) for r in xbmcplugin.resolved] == [(True, STREAM)]
+    assert xbmcgui.notifications == []
+    log = "".join(message for message, _ in xbmc.logs)
+    assert "RuntimeError" in log and "abcdef" not in log

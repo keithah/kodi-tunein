@@ -21,8 +21,10 @@ def _details(client, guide_id: str):
     """The station's name and picture, or None. Nice to have, never required."""
     try:
         return client.describe(guide_id).item
-    except TuneInError as error:
-        context.log("No details for %s: %s" % (guide_id, error.message), xbmc.LOGWARNING)
+    except Exception as error:  # the stream already resolved; nothing here may stop it
+        # The type only: an unexpected message can quote a URL.
+        context.log("No details for %s: %s" % (guide_id, type(error).__name__),
+                    xbmc.LOGWARNING)
         return None
 
 

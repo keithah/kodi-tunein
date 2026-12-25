@@ -276,6 +276,9 @@ class TuneInClient:
                 reliability=_int(entry.get("reliability")),
                 is_direct=_bool(entry.get("is_direct", True)),
                 is_hls=_bool(entry.get("is_hls_advanced")) or entry.get("media_type") == "hls",
+                # What TuneIn refuses still has a URL: audio that says so.
+                playable=(entry.get("key") != "unavailable"
+                          and "notcompatible" not in _str(entry.get("url"))),
             )
             for entry in self._body(OPML + "Tune.ashx", {"id": guide_id})
             if _str(entry.get("url"))

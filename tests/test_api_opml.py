@@ -6,6 +6,7 @@ import pytest
 
 from tunein.api import TuneInClient
 from tunein.errors import TuneInError
+from tunein.streams import resolve
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 BASE = "https://opml.radiotime.com/"
@@ -218,3 +219,17 @@ def test_browse_url_rejects_foreign_host(client, calls, url):
 def test_describe_ignores_a_guide_id_that_is_not_text(bad):
     client = body({"element": "station", "name": "N", "guide_id": bad})
     assert client.describe("s32537").item.guide_id == "s32537"
+
+
+@pytest.mark.parametrize("element", [
+    {"url": "https://cdn-cms.tunein.com/service/Audio/notcompatible.enUS.mp3",
+     "key": "unavailable"},
+    {"url": "https://cdn-cms.tunein.com/service/Audio/notcompatible.enUS.mp3"},
+    {"url": "http://s/sorry.mp3", "key": "unavailable"},
+])
+def test_unavailable_streams_are_not_playable(element):
+    streams = body(dict(element, element="audio", bitrate="128")).tune("s1")
+    assert [s.playable for s in streams] == [False]
+    with pytest.raises(TuneInError) as error:
+        resolve(streams, "best")
+    assert error.value.message == "No playable stream"
