@@ -200,7 +200,7 @@ def test_a_station_change_while_reading_is_not_paired_with_the_old_id(updater, m
 
     monkeypatch.setattr(xbmcgui.Window, "getProperty", interrupted)
     updater.tick()
-    assert updater._key == ("s999", "http://stream.example/other.mp3")
+    assert updater._key[:2] == ("s999", "http://stream.example/other.mp3")
 
 
 def test_the_id_is_absent_while_the_url_changes(monkeypatch):
@@ -214,7 +214,7 @@ def test_the_id_is_absent_while_the_url_changes(monkeypatch):
 
     monkeypatch.setattr(xbmcgui.Window, "setProperty", spy)
     player.publish("s999", "http://new")
-    assert seen == [(None, "http://new"), ("s999", "http://new")]
+    assert seen == [(None, "http://new"), (None, "http://new"), ("s999", "http://new")]
 
 
 def test_no_now_playing_changes_nothing(updater, client):
@@ -325,6 +325,18 @@ def test_a_brief_gap_keeps_the_station(updater, client, monitor):
     run(updater, monitor, 10, {5: stop, 6: start})
     assert window()["tunein.guide_id"] == "s32537"
     assert client.calls == ["s32537", "s32537"]  # the new playback needs its details again
+
+
+def test_the_same_station_played_again_gets_its_time_to_start(updater, monitor):
+    """Stopped, and asked for again at once: it is opening, not gone."""
+    def again():
+        player.publish("s32537", URL)
+
+    resolve()
+    start()
+    run(updater, monitor, 30, {5: stop, 6: again, 20: start})
+    assert window()["tunein.guide_id"] == "s32537"
+    assert window()["tunein.np.title"] == "The Morning Show"
 
 
 def test_restart_of_the_same_station_is_pushed_again(updater, monitor):

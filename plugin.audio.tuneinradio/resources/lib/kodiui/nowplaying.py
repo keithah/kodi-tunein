@@ -16,7 +16,7 @@ from . import context
 from .player import HOME_WINDOW, SUBTITLE
 
 NOW_PLAYING = ("tunein.np.title", "tunein.np.subtitle", "tunein.np.image")
-PROPERTIES = ("tunein.guide_id", "tunein.url") + NOW_PLAYING
+PROPERTIES = ("tunein.guide_id", "tunein.url", "tunein.play") + NOW_PLAYING
 
 
 class NowPlayingUpdater:
@@ -29,7 +29,7 @@ class NowPlayingUpdater:
         self._player = player
         self._monitor = monitor
         self._clock = clock
-        self._key = ("", "")  # the (guide_id, url) being followed
+        self._key = ("", "", "")  # the (guide_id, url, play) being followed
         self._played = False  # whether it has been heard playing
         self._away_since = None
         self._pushed = None  # what was published last
@@ -92,8 +92,9 @@ class NowPlayingUpdater:
         while True:
             guide_id = window.getProperty("tunein.guide_id")
             url = window.getProperty("tunein.url")
+            play = window.getProperty("tunein.play")
             if window.getProperty("tunein.guide_id") == guide_id:
-                return guide_id, url
+                return guide_id, url, play
 
     def _playing_url(self):
         try:

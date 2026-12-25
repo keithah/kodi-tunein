@@ -110,7 +110,8 @@ def answers(url: str) -> bool:
 def working(streams: List[Stream], quality: str, fetch_text: FetchText = fetch_text,
             probe: Optional[Callable[[str], bool]] = None,
             seconds: float = PROBING_SECONDS) -> Iterator[Stream]:
-    """The candidates that answer. If none does, the first: Kodi may still reach it.
+    """The candidates that answer, then those there was no time left to ask. If none of
+    these, the first: Kodi may still reach it.
 
     Raises TuneInError if there are no candidates.
     """
@@ -123,15 +124,17 @@ def working(streams: List[Stream], quality: str, fetch_text: FetchText = fetch_t
             yield first
             return
         found = iter(rest)
-    any_answered = False
+    answered = asked = False
     for stream in itertools.chain([first], found):
-        if seconds <= 0:
-            break
+        if seconds <= 0:  # not asked, so not known to be dead
+            yield stream
+            continue
         began = time.monotonic()
         alive = probe(stream.url)
         seconds -= time.monotonic() - began
+        asked = True
         if alive:
-            any_answered = True
+            answered = True
             yield stream
-    if not any_answered:
+    if asked and not answered:  # the first was asked, then, and did not answer
         yield first

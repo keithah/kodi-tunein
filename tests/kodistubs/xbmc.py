@@ -14,13 +14,14 @@ started = []  # (url, listitem) passed to Player.play
 opens = set()  # urls that play when Player.play gets them
 dead = set()  # urls that make Kodi say "Playback failed"
 failed = False  # that message, an OK dialog, is open
+ok_heading = "Playback failed"  # the heading of the OK dialog that is open
 hidden = set()  # conditions getCondVisibility answers False to
 updates = []  # ListItems passed to Player.updateInfoTag
 
 
 def reset():
-    global abort, playing_file, playing_item, playing_video, failed
-    failed = False
+    global abort, playing_file, playing_item, playing_video, failed, ok_heading
+    failed, ok_heading = False, "Playback failed"
     abort, playing_file, playing_item, playing_video = False, "", None, False
     del logs[:], builtins[:], waits[:], updates[:], started[:]
     hidden.clear()
@@ -53,6 +54,14 @@ def getCondVisibility(condition):
     return condition not in hidden
 
 
+def getInfoLabel(label):
+    return ok_heading if failed and label == "Control.GetLabel(1)" else ""
+
+
+def getLocalizedString(id):
+    return {16026: "Playback failed"}.get(id, "")
+
+
 def sleep(milliseconds):
     pass
 
@@ -74,6 +83,7 @@ class Player:
         global playing_file, failed
         started.append((item, listitem))
         failed = item in dead
+        self.onPlayBackStarted()
         if item in opens or failed:
             playing_file = "" if failed else item
         if item in opens:
@@ -82,6 +92,9 @@ class Player:
     def stop(self):
         global playing_file
         playing_file = ""
+
+    def onPlayBackStarted(self):
+        pass
 
     def onAVStarted(self):
         pass

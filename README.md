@@ -80,7 +80,8 @@ Fix run after the final review, 2026-12-25, same Kodi, in a test profile used be
   it is a favourite, and "Add" again after removal; with the favourites unknown (reply
   delayed on purpose), both, and the folder opens after 3 seconds
 - a station played from the folder listing and one from the interface; Home; no
-  tracebacks, skin errors or account names in `kodi.log`
+  tracebacks or skin errors in `kodi.log` (nobody was signed in, so that run could not
+  show that account names stay out of the log; only unit tests cover that)
 - the interface's playback, given made-up lists of streams on a local server: a missing
   stream, one that never answers and one that Kodi fails to open are each replaced by the
   next; one message if all fail; a stream that the user stops is not replaced
@@ -111,6 +112,16 @@ Seen in earlier runs during the build, not repeated in the final one:
 - a few HLS stations start playing from the interface
 - the service sets the player's title and the `tunein.np.*` window properties,
   and clears them on stop
+
+Follow-up after the re-review of those fixes, same day and setup (548 unit tests pass):
+
+- a stream Kodi cannot open is told apart by the heading of Kodi's "Playback failed"
+  message, which is closed; another message with an OK button, opened while a stream that
+  never answers was opening, was left alone
+- the same station stopped and started again at once, six times in a row, kept its
+  playing state each time (before the fix, two runs in six lost it)
+- unit tests only: streams left unasked when the time for asking runs out, Kodi being slow
+  to answer while a stream opens, and a "started" signal that belongs to the stream before
 
 ## Not verified
 
@@ -143,9 +154,12 @@ Also not verified:
   they are a listening history that "clear history" does not remove (details under
   "Findings from real Kodi").
 - Playing from the folder listing hands Kodi a single stream address: the first of the
-  station's that answers within 4 seconds, looking for at most about 10, or the very first
-  if none does. If Kodi then cannot play that one, the others are not tried. The interface
-  does go on to the next, for up to about a minute in all.
+  station's that answers. Each gets up to 4 seconds; once about 10 seconds have gone the
+  rest are not asked, and the next of them is handed over untested. If none answers it is
+  the very first. That search can take about 14 seconds, and reading a playlist that does
+  not answer adds up to 5 seconds each, outside that limit. If Kodi then cannot play the
+  address, the others are not tried. The interface does go on to the next, for up to about
+  a minute in all.
 - The check of a stream only asks whether its server has it. A station with one stream is
   not checked.
 - If a stream that sends nothing is stopped while it opens, Kodi freezes for up to about 20

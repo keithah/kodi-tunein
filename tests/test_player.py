@@ -136,6 +136,50 @@ def test_kodis_late_message_about_a_stopped_stream_is_not_a_failure(server, monk
     assert len(xbmc.started) == 1 and xbmcgui.notifications == [] and not xbmc.failed
 
 
+def test_kodi_being_slow_to_answer_is_not_the_user_stopping(server, monkeypatch):
+    """Asking Kodi about its dialogs can take seconds while it opens a stream."""
+    monkeypatch.setattr(player, "QUIET_SECONDS", -1)  # as if every question took long
+    kodi = Playback(monkeypatch, at_1=lambda: setattr(xbmc, "playing_file", STREAM),
+                    at_3=lambda: kodi.open(STREAM))
+    player.resolve_and_play("s1")
+    assert kodi.waits == 3 and playing() == ("s1", STREAM)
+
+
+def test_another_message_with_an_ok_is_not_a_failure(server, monkeypatch):
+    def message():
+        xbmc.failed, xbmc.ok_heading = True, "Sign in"
+
+    two_streams(server)
+    monkeypatch.setattr(streams, "answers", lambda url: True)
+    kodi = Playback(monkeypatch, at_1=lambda: setattr(xbmc, "playing_file", "http://s/dead"),
+                    at_2=message, at_4=lambda: kodi.open("http://s/dead"))
+    player.resolve_and_play("s1")
+    assert [url for url, _ in xbmc.started] == ["http://s/dead"]
+    assert playing() == ("s1", "http://s/dead")
+    assert xbmc.failed and not any("okdialog" in b for b in xbmc.builtins)  # left open
+
+
+def test_a_heading_kodi_does_not_give_counts_as_the_failure(server, monkeypatch):
+    two_streams(server)
+    xbmc.dead.add("http://s/dead")
+    xbmc.opens.add("http://s/ok")
+    monkeypatch.setattr(xbmc, "getInfoLabel", lambda label: "")
+    player.resolve_and_play("s1")
+    assert playing() == ("s1", "http://s/ok")
+
+
+def test_a_start_reported_late_for_the_stream_before_does_not_count():
+    watcher = player._Watcher()
+    watcher.onAVStarted()  # the old stream's, arriving after the new one was asked for
+    assert not watcher.started
+    watcher.onPlayBackStarted()
+    assert not watcher.started
+    watcher.onAVStarted()
+    assert watcher.started
+    watcher.onPlayBackStarted()  # and the next one has not started yet
+    assert not watcher.started
+
+
 # Streams that do not work
 
 FAILED = "Could not play this: none of its streams opened"

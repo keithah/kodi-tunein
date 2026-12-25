@@ -20,6 +20,8 @@ OPEN_SECONDS = 60  # the longest to wait for any of a station's streams to open
 TRY_SECONDS = 25  # for one of them; Kodi itself gives up after about 20
 QUIET_SECONDS = 3  # with no player and no message for so long, it was stopped
 FAILED_DIALOG = "okdialog"  # how Kodi says "Playback failed"
+DIALOG_HEADING = 1  # the control with that dialog's heading
+PLAYBACK_FAILED = 16026  # Kodi's own string, which is the heading
 
 
 def fail(handle: int) -> None:
@@ -49,10 +51,13 @@ def publish(guide_id: str, url: str) -> None:
     """Tell the service what is playing, and how to know when it no longer is.
 
     There is no id while the url changes, so an old id never goes with a new url.
+    tunein.play differs each time, so the same station played again is a new play: the
+    service must not take its opening for the end of the one before.
     """
     window = xbmcgui.Window(HOME_WINDOW)
     window.clearProperty("tunein.guide_id")
     window.setProperty("tunein.url", url)
+    window.setProperty("tunein.play", repr(time.time()))
     window.setProperty("tunein.guide_id", guide_id)
 
 
@@ -62,6 +67,7 @@ def _unpublish(url: str) -> None:
     if window.getProperty("tunein.url") == url:
         window.clearProperty("tunein.guide_id")
         window.clearProperty("tunein.url")
+        window.clearProperty("tunein.play")
 
 
 def _streams(client, guide_id: str) -> Iterator[Stream]:
@@ -165,10 +171,15 @@ class _Watcher(xbmc.Player):
 
     def __init__(self):
         super().__init__()
-        self.started = False
+        self.begun = self.started = False
+
+    def onPlayBackStarted(self) -> None:
+        # Kodi says this first, for a stream that fails too. Whatever came before it
+        # was about the stream that played until now.
+        self.begun, self.started = True, False
 
     def onAVStarted(self) -> None:
-        self.started = True
+        self.started = self.begun
 
 
 def _playing_file(player: xbmc.Player) -> str:
@@ -176,6 +187,15 @@ def _playing_file(player: xbmc.Player) -> str:
         return player.getPlayingFile() if player.isPlaying() else ""
     except RuntimeError:  # it stopped between the two calls
         return ""
+
+
+def _says_failed() -> bool:
+    """Whether Kodi's "Playback failed" is up, and not some other message with an OK."""
+    if not xbmc.getCondVisibility("Window.IsActive(%s)" % FAILED_DIALOG):
+        return False
+    heading = xbmc.getInfoLabel("Control.GetLabel(%d)" % DIALOG_HEADING)
+    # If Kodi will not say what the heading is, take it for the failure, as before.
+    return not heading or heading == xbmc.getLocalizedString(PLAYBACK_FAILED)
 
 
 def _open(url: str, listitem: xbmcgui.ListItem, wanted, deadline: float) -> Optional[bool]:
@@ -200,13 +220,16 @@ def _open(url: str, listitem: xbmcgui.ListItem, wanted, deadline: float) -> Opti
         # Both of these wait for Kodi if it is busy.
         if xbmc.getCondVisibility("Window.IsActive(busydialog)"):
             xbmc.executebuiltin("Dialog.Close(busydialog,true)")
-        failed = xbmc.getCondVisibility("Window.IsActive(%s)" % FAILED_DIALOG)
+        failed = _says_failed()
         if failed:
             xbmc.executebuiltin("Dialog.Close(%s,true)" % FAILED_DIALOG)
         # The message comes at once if the stream failed. If the user stopped it, Kodi may
         # freeze until the server's time is up, and only then complain.
         if time.monotonic() - seen > QUIET_SECONDS:
-            return None
+            # Unless the time went by in the two questions above, with Kodi busy opening.
+            if _playing_file(player) != url:
+                return None
+            opening, seen = True, time.monotonic()
         if failed:
             return False
     if _playing_file(player) not in ("", url):

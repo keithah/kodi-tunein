@@ -1,5 +1,6 @@
 import http.client
 import io
+import time
 import threading
 import urllib.error
 
@@ -209,9 +210,25 @@ def test_nothing_is_probed_when_there_is_no_choice():
 
 
 def test_probing_stops_when_time_is_up():
+    """What was not asked is handed over as it is, in order."""
     asked = []
-    assert picked([stream(160), stream(64)], {}, asked, seconds=0) == ["http://s/160"]
+    assert picked([stream(160), stream(64)], {}, asked, seconds=0) == [
+        "http://s/160", "http://s/64"]
     assert asked == []
+
+
+def test_out_of_time_the_streams_not_asked_come_before_one_known_to_be_dead():
+    asked = []
+
+    def slow(url):
+        asked.append(url)
+        time.sleep(0.02)
+        return False
+
+    streams = [stream(160), stream(128), stream(64)]
+    urls = [s.url for s in working(streams, "best", never_fetch, slow, seconds=0.01)]
+    assert asked == ["http://s/160"]
+    assert urls == ["http://s/128", "http://s/64", "http://s/160"]
 
 
 def test_working_without_streams_raises():
