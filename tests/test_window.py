@@ -528,11 +528,29 @@ def test_signing_in_with_a_code(home, client, threads, sign_in_dialog):
     assert titles(home, 301) == ["Station s1"]  # the account's favourites
 
 
-def test_cancelling_the_code_changes_nothing(home, threads, sign_in_dialog):
+def test_cancelling_the_code_changes_nothing(home, client, threads, sign_in_dialog):
     section(home, "account")
     threads.run()
+    page = home._vm.current
+    client.replies["favorites"] = [Shelf("Stations (1)", [station("s2")])]
     home.onClick(CODE)
-    assert threads.jobs == []
+    threads.run()
+    assert home._vm.current is page and xbmcgui.notifications == []
+    assert home._vm.is_favorite("s2")  # read again all the same
+
+
+@pytest.mark.parametrize("use_password", [False, True])
+def test_leaving_the_dialog_just_as_tunein_links_the_device(
+        home, client, threads, sign_in_dialog, use_password):
+    section(home, "account")
+    threads.run()
+    client.replies["account"] = Account("someone")
+    client.replies["favorites"] = [Shelf("Stations (1)", [station("s2")])]
+    sign_in_dialog["use_password"] = use_password
+    home.onClick(CODE)
+    threads.run()
+    assert home.getControl(861).label == "[B]Signed in as someone[/B]"
+    assert home._vm.is_favorite("s2") and xbmcgui.dialogs == []
 
 
 @pytest.mark.parametrize("through_dialog", [True, False])

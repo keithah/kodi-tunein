@@ -87,6 +87,9 @@ class ViewModel:
         self._new_device = new_device
         self._history: List[Page] = []
         self._favorites = None  # the ids of all favourites, once TuneIn has told us
+        self._asked = 0  # requests for the favourites so far
+        self._oldest_valid = 0  # the first of them whose reply is not out of date
+        self._accounts = 0  # changes of account so far
         self._changing = threading.Lock()  # held while a favourite is changed
 
     @property
@@ -223,6 +226,7 @@ class ViewModel:
         message = "" if real else texts[0] if texts else self._text["empty"]
         if texts and not real:
             real = [_text_shelf(message)]
+        real = self._fit(real)
         return self._marked(Page(title, real, "grid" if len(real) == 1 else "shelves", nav,
                                  message=message), ask)
 
@@ -250,7 +254,7 @@ class ViewModel:
                    # Not the station itself again, nor the short form of its schedule.
                    if [i.guide_id for i in shelf.items] != [item.guide_id]
                    and (shelf.title or not page.schedule)]
-        shelves = self._real_shelves(shelves, item.title, MAX_SHELVES + 1)
+        shelves = self._real_shelves(shelves, item.title)
         episodes = next((s for s in shelves if any(i.kind == "episode" for i in s.items)), None)
         if episodes:
             page.entries, page.entries_title = episodes.items, episodes.title
@@ -267,13 +271,13 @@ class ViewModel:
             self._log("Profile without some details: %s" % error)
             return None
 
-    def _real_shelves(self, shelves: List[Shelf], title: str, limit: int = 0) -> List[Shelf]:
+    def _real_shelves(self, shelves: List[Shelf], title: str) -> List[Shelf]:
         """The shelves with something to pick in them, each with a title if there are more."""
         real = [shelf for shelf in map(self._shelf, shelves) if shelf.items]
         if len(real) > 1:
             for shelf in real:
                 shelf.title = shelf.title or title
-        return real if limit else self._fit(real)
+        return real
 
     def _fit(self, shelves: List[Shelf]) -> List[Shelf]:
         """If the window has too few rows, the last one holds a card for each other shelf."""
@@ -333,9 +337,14 @@ class ViewModel:
             return guide_id in (self._favorites or ())
 
     def _load_favorites(self) -> List[Shelf]:
+        with self.lock:
+            self._asked += 1
+            number = self._asked
         shelves = self.client.favorites()
         with self.lock:
-            self._favorites = {i.guide_id for s in shelves for i in s.items if i.guide_id}
+            if number >= self._oldest_valid:  # nothing newer is known by now
+                self._oldest_valid = number
+                self._favorites = {i.guide_id for s in shelves for i in s.items if i.guide_id}
         return shelves
 
     def _marked(self, page: Page, ask: bool = True) -> Page:
@@ -356,19 +365,26 @@ class ViewModel:
         if not self.can_favorite(item.guide_id):
             raise TuneInError(self._text["favorites_only"])
         with self._changing:  # so that a second press undoes the first
-            if self._favorites is None:
+            while self._favorites is None:
                 self._load_favorites()  # what to do depends on them
+            account = self._accounts
             favorite = not self.is_favorite(item.guide_id)
             (self.client.add_favorite if favorite
              else self.client.remove_favorite)(item.guide_id)
             with self.lock:
-                if self._favorites is not None:
-                    (self._favorites.add if favorite
-                     else self._favorites.discard)(item.guide_id)
+                if account != self._accounts:
+                    return favorite  # somebody else's by now
+                (self._favorites.add if favorite
+                 else self._favorites.discard)(item.guide_id)
+                self._outdate_favorites()
                 for other in [item] + [i for page in self._history for i in page.items()]:
                     if other.guide_id == item.guide_id:
                         other.is_favorite = favorite
         return favorite
+
+    def _outdate_favorites(self) -> None:
+        """Replies to requests under way do not count any more. Call with the lock."""
+        self._oldest_valid = self._asked + 1
 
     # The account
 
@@ -387,6 +403,16 @@ class ViewModel:
         except NetworkError as error:  # a blip; the code is still good
             self._log(error.message)
             return None
+
+    def refresh_account(self) -> Optional[Account]:
+        """The account, if signed in after all. Otherwise only reads the favourites again."""
+        account = self.poll_signin()
+        if account is None:
+            try:
+                self._load_favorites()
+            except TuneInError as error:
+                self._log("Favourites were not read again: %s" % error)
+        return account
 
     def password_signin(self, username: str, password: str) -> Account:
         """The password is passed on and not kept."""
@@ -409,6 +435,8 @@ class ViewModel:
         """Home and the account page, for show_only(). What was there is another user's."""
         with self.lock:
             self._favorites = None
+            self._accounts += 1
+            self._outdate_favorites()
         return [self.load_nav("home"), self.load_nav("account")]
 
 

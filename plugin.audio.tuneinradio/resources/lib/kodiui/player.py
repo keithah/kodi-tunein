@@ -11,6 +11,7 @@ from . import context
 from .listing import set_art, set_info
 
 HOME_WINDOW = 10000
+SUBTITLE = "tunein.subtitle"  # property of an item that cannot have a music tag
 POLL_SECONDS = 0.1
 OPEN_SECONDS = 60  # the longest to wait for a stream to open
 QUIET_SECONDS = 3  # with no player for so long, it has failed
@@ -115,6 +116,8 @@ def _background_item(url: str, item) -> xbmcgui.ListItem:
                          else "application/octet-stream")
     listitem.setContentLookup(False)
     set_art(listitem, item.image if item else "")
+    # A music tag would send it to the music player after all.
+    listitem.setProperty(SUBTITLE, item.subtitle if item else "")
     return listitem
 
 

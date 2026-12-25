@@ -248,7 +248,7 @@ class TuneInClient:
             guide_id=_str(data.get("guide_id")) or guide_id,
             title=_str(data.get("name")) or _str(data.get("title")),
             kind=kind,
-            subtitle=slogan,
+            subtitle=slogan or _str(data.get("show_title")),  # an episode has its show
             image=_https(_str(data.get("logo"))),
             playable=kind in ("station", "episode"),
             is_favorite=_bool(data.get("is_favorited")),

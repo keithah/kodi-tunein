@@ -724,7 +724,7 @@
 <control type="label" id="602"><left>136</left><top>18</top><width>1340</width><height>44</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(Window(Home).Property(tunein.np.title))</visible><label>[B]$INFO[Window(Home).Property(tunein.np.title)][/B]</label></control>
 <control type="label" id="603"><left>136</left><top>60</top><width>1340</width><height>36</height><font>font12</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(Window(Home).Property(tunein.np.title))</visible><label>$INFO[Window(Home).Property(tunein.np.subtitle)]</label></control>
 <control type="label"><left>136</left><top>18</top><width>1340</width><height>80</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>String.IsEmpty(Window(Home).Property(tunein.np.title))</visible><label>[B]$INFO[Player.Title][/B]</label></control>
-<control type="group"><visible>!String.IsEmpty(Window.Property(playing_can_favorite))</visible>
+<control type="group"><visible>[!String.IsEmpty(Window.Property(playing_can_favorite)) + !String.IsEmpty(Window(Home).Property(tunein.guide_id))]</visible>
 <control type="button" id="604">
   <left>1620</left><top>24</top><width>68</width><height>68</height><label></label>
   <texturefocus colordiffuse="FF14D8CC">circle.png</texturefocus>
@@ -737,7 +737,7 @@
   <left>1712</left><top>24</top><width>68</width><height>68</height><label></label>
   <texturefocus colordiffuse="FF14D8CC">circle.png</texturefocus>
   <texturenofocus colordiffuse="FF1D3A55">circle.png</texturenofocus>
-  <onleft condition="!String.IsEmpty(Window.Property(playing_can_favorite))">604</onleft><onleft condition="!!String.IsEmpty(Window.Property(playing_can_favorite))">100</onleft><onright>606</onright>
+  <onleft condition="[!String.IsEmpty(Window.Property(playing_can_favorite)) + !String.IsEmpty(Window(Home).Property(tunein.guide_id))]">604</onleft><onleft condition="![!String.IsEmpty(Window.Property(playing_can_favorite)) + !String.IsEmpty(Window(Home).Property(tunein.guide_id))]">100</onleft><onright>606</onright>
   <onup condition="Control.IsVisible(400)">400</onup><onup condition="Control.IsVisible(410)">410</onup><onup condition="Control.IsVisible(420)">420</onup><onup condition="Control.IsVisible(300)">300</onup><onup condition="Control.IsVisible(860)">860</onup><onup condition="Control.IsVisible(700)">100</onup>
 </control><control type="image"><left>1730</left><top>42</top><width>32</width><height>32</height><colordiffuse>FF0B1B2B</colordiffuse><visible>Control.HasFocus(605)</visible><texture>icon-stop.png</texture></control><control type="image"><left>1730</left><top>42</top><width>32</width><height>32</height><colordiffuse>FFFFFFFF</colordiffuse><visible>!Control.HasFocus(605)</visible><texture>icon-stop.png</texture></control>
 

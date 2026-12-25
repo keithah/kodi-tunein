@@ -101,3 +101,10 @@ def test_cards_and_tiles_have_badges(list_id):
         conditions = " ".join(e.text for e in layout.iter("visible"))
         for name in ("favorite", "premium", "guide_id"):
             assert "Property(%s)" % name in conditions
+
+
+def test_the_bars_heart_goes_when_something_else_than_tunein_plays():
+    skin = MAIN.read_text(encoding="utf-8")
+    heart = skin.index('id="604"')
+    condition = skin[:heart].rsplit("<visible>", 1)[1].split("</visible>")[0]
+    assert "!String.IsEmpty(Window(Home).Property(tunein.guide_id))" in condition

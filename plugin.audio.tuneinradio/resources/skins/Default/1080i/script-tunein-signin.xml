@@ -18,17 +18,17 @@
 <control type="label" id="803"><left>60</left><top>522</top><width>980</width><height>44</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label></label></control>
 
 <control type="radiobutton" id="810">
-  <left>200</left><top>600</top><width>340</width><height>60</height>
+  <left>50</left><top>600</top><width>680</width><height>60</height>
   <texturefocus colordiffuse="FF14D8CC" border="20">panel.png</texturefocus>
   <texturenofocus colordiffuse="FF1D3A55" border="20">panel.png</texturenofocus>
   <textureradioonfocus colordiffuse="FF0B1B2B">icon-account.png</textureradioonfocus><textureradioonnofocus colordiffuse="FF14D8CC">icon-account.png</textureradioonnofocus><textureradioofffocus colordiffuse="FF0B1B2B">icon-account.png</textureradioofffocus><textureradiooffnofocus colordiffuse="FFFFFFFF">icon-account.png</textureradiooffnofocus><radioposx>22</radioposx><radioposy>16</radioposy>
   <radiowidth>28</radiowidth><radioheight>28</radioheight>
   <font>font12</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1B2B</focusedcolor>
   <textoffsetx>66</textoffsetx><align>left</align><aligny>center</aligny>
-  <label>$ADDON[plugin.audio.tuneinradio 30128]</label><selected>false</selected><onleft>811</onleft><onright>811</onright>
+  <label>$ADDON[plugin.audio.tuneinradio 30054]</label><selected>false</selected><onleft>811</onleft><onright>811</onright>
 </control>
 <control type="radiobutton" id="811">
-  <left>560</left><top>600</top><width>340</width><height>60</height>
+  <left>750</left><top>600</top><width>300</width><height>60</height>
   <texturefocus colordiffuse="FF14D8CC" border="20">panel.png</texturefocus>
   <texturenofocus colordiffuse="FF1D3A55" border="20">panel.png</texturenofocus>
   <textureradioonfocus colordiffuse="FF0B1B2B">icon-close.png</textureradioonfocus><textureradioonnofocus colordiffuse="FF14D8CC">icon-close.png</textureradioonnofocus><textureradioofffocus colordiffuse="FF0B1B2B">icon-close.png</textureradioofffocus><textureradiooffnofocus colordiffuse="FFFFFFFF">icon-close.png</textureradiooffnofocus><radioposx>22</radioposx><radioposy>16</radioposy>

@@ -146,7 +146,7 @@ class TuneInWindow(xbmcgui.WindowXML):
         elif control_id == SIGN_IN_CODE:
             self._sign_in_with_code()
         elif control_id == SIGN_IN_PASSWORD:
-            self._sign_in_with_password()
+            self._sign_in(self._ask_password)
         elif control_id == SIGN_OUT:
             self._change_account(
                 lambda: account_ui.confirm_signout(self._vm.sign_out))
@@ -275,12 +275,17 @@ class TuneInWindow(xbmcgui.WindowXML):
         if dialog.account:
             context.notify(account_ui.signed_in_text(dialog.account))
             self._change_account(lambda: True)
-        elif dialog.use_password:
-            self._sign_in_with_password()
+        else:  # the code may have been used in the moment the dialog closed
+            self._sign_in(lambda: self._vm.refresh_account() or (
+                dialog.use_password and self._ask_password()))
 
-    def _sign_in_with_password(self) -> None:
+    def _ask_password(self):
+        return account_ui.by_password(self._vm.password_signin)
+
+    def _sign_in(self, ask) -> None:
+        """ask() gives the account, or nothing if the user is still not signed in."""
         def sign_in() -> bool:
-            account = account_ui.by_password(self._vm.password_signin)
+            account = ask()
             if account:
                 context.notify(account_ui.signed_in_text(account))
             return bool(account)

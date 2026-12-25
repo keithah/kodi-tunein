@@ -410,7 +410,9 @@ def bar():
     np = "Window(Home).Property(tunein.np.%s)"
     waiting = "String.IsEmpty(%s)" % (np % "title")
     ready = visible("!" + waiting)
-    can = "!String.IsEmpty(Window.Property(playing_can_favorite))"
+    # The service forgets the id when something that is not TuneIn's plays.
+    can = ("[!String.IsEmpty(Window.Property(playing_can_favorite)) + "
+           "!String.IsEmpty(Window(Home).Property(tunein.guide_id))]")
     favorite = "!String.IsEmpty(Window.Property(playing_favorite))"
     return """
 <control type="group" id="600">
@@ -547,12 +549,12 @@ def render_sign_in():
     width, height = 1100, 700
     middle = width - 120
     buttons = "".join([
-        pill(810, 340, "icon-account.png", text(30128),
+        pill(810, 680, "icon-account.png", text(30054),
              "<onleft>811</onleft><onright>811</onright>",
-             position="<left>%d</left><top>%d</top>" % (width // 2 - 350, height - 100)),
-        pill(811, 340, "icon-close.png", "$INFO[Window.Property(cancel_label)]",
+             position="<left>%d</left><top>%d</top>" % (50, height - 100)),
+        pill(811, 300, "icon-close.png", "$INFO[Window.Property(cancel_label)]",
              "<onleft>810</onleft><onright>810</onright>",
-             position="<left>%d</left><top>%d</top>" % (width // 2 + 10, height - 100))])
+             position="<left>%d</left><top>%d</top>" % (750, height - 100))])
     return """<?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/make_skin.py: change it there. -->
 <window>

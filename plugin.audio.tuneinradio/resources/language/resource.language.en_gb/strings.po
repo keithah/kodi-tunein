@@ -303,10 +303,6 @@ msgctxt "#30127"
 msgid "Waiting for you to enter the code…"
 msgstr ""
 
-msgctxt "#30128"
-msgid "Use password"
-msgstr ""
-
 msgctxt "#30129"
 msgid "Cancel"
 msgstr ""

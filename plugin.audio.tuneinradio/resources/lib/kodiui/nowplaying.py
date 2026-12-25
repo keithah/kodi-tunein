@@ -13,7 +13,7 @@ import xbmc
 import xbmcgui
 
 from . import context
-from .player import HOME_WINDOW
+from .player import HOME_WINDOW, SUBTITLE
 
 NOW_PLAYING = ("tunein.np.title", "tunein.np.subtitle", "tunein.np.image")
 PROPERTIES = ("tunein.guide_id", "tunein.url") + NOW_PLAYING
@@ -145,7 +145,8 @@ class NowPlayingUpdater:
         item = self._playing_item()
         title = tag.getTitle() or (item.getLabel() if item else "")
         comment = getattr(tag, "getComment", None)
-        subtitle = tag.getArtist() or (comment() if comment else "")
+        subtitle = (tag.getArtist() or (comment() if comment else "")
+                    or (item.getProperty(SUBTITLE) if item else ""))
         image = item.getArt("thumb") if item else ""
         self._publish(title, subtitle, image)
         self._pushed = (title, subtitle, image)

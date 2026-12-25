@@ -187,6 +187,17 @@ video info tag, and needs a MIME type and `setContentLookup(False)` not to ask t
 first, also on the application thread. The interface plays this way. Stations played from
 the plain folder still use the music player.
 
+Consequences for what the interface plays:
+
+- Kodi's own `Player.Title` and `VideoPlayer.Title` stay on the station's name. The
+  `tunein.np.*` properties and `MusicPlayer.Title`/`.Artist` follow the show or song.
+- Kodi's video database gets a row in `files` for each stream address (without its query),
+  and a resume point in `bookmark` when an episode is stopped partway. The interface
+  ignores the resume point. No way to prevent this was found: a music tag with the
+  properties `inputstream=inputstream.ffmpeg` and `inputstream-player=videodefaultplayer`
+  also reaches the video player, and leaves the same rows.
+- Kodi stays in the interface when playback starts and when an episode ends.
+
 **Schedule times.** `start` in TuneIn's schedule is in a time zone that differs between
 device ids, `start_utc` is always GMT. The addon uses the latter.
 

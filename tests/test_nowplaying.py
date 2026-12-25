@@ -12,6 +12,8 @@ from kodiui import context, nowplaying, player
 from kodiui.nowplaying import NowPlayingUpdater
 from tunein.models import NowPlaying
 
+from test_router import Server, ok
+
 SERVICE = Path(__file__).resolve().parents[1] / "plugin.audio.tuneinradio" / "service.py"
 URL = "http://stream.example/kexp.mp3"
 SHOW = NowPlaying("KEXP", "The Morning Show", "https://img.example/show.png")
@@ -240,6 +242,26 @@ def test_episode_without_artist_uses_comment(updater):
     start(title="Episode 7", comment="About things")
     updater.tick()
     assert window()["tunein.np.subtitle"] == "About things"
+
+
+def test_episode_from_the_interface_keeps_its_subtitle(updater, monkeypatch, tmp_path):
+    """The interface plays items without a music tag, which is where it is otherwise."""
+    monkeypatch.setattr(xbmcvfs, "profile", str(tmp_path))
+    server = Server()
+    server.replies["Describe"] = ok(
+        {"element": "topic", "guide_id": "t123", "title": "Episode 7",
+         "show_title": "A Show"})
+    monkeypatch.setattr(context, "fetch_json", server)
+    player.resolve_and_play("t123")
+    [(url, item)] = xbmc.started
+    expected = player._details(context.get_client(), "t123")
+    assert expected.title and expected.subtitle
+    # Kodi gives such an item an empty music tag.
+    monkeypatch.setattr(xbmc.Player, "getMusicInfoTag", lambda self: xbmcgui.InfoTagMusic({}))
+    xbmc.playing_file, xbmc.playing_item = url, item
+    assert updater.tick() is True
+    assert window()["tunein.np.title"] == expected.title
+    assert window()["tunein.np.subtitle"] == expected.subtitle
 
 
 def test_station_changed_during_the_request_is_not_mislabelled(updater, client):

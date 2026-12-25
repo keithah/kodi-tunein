@@ -351,6 +351,50 @@ def test_toggle_goes_by_the_known_favourites_not_by_the_item(vm, client):
     assert client.calls[-1] == ("remove_favorite", "s1")
 
 
+def during_the_next_favourites_request(client, action, shelves):
+    """action() happens after TuneIn has read the favourites, before the reply is here."""
+    def favorites():
+        del client.favorites
+        action()
+        return shelves
+
+    client.favorites = favorites
+
+
+def test_an_older_reply_does_not_undo_a_toggle(vm, client):
+    vm.open_nav("home")
+    during_the_next_favourites_request(
+        client, lambda: vm.toggle_favorite(station("s1")), [Shelf("", [NOTHING])])
+    page = vm.open_nav("favorites")
+    assert vm.is_favorite("s1") and page.message
+    client.replies["favorites"] = [Shelf("Stations (1)", [station("s2")])]
+    vm.open_nav("favorites")  # but a newer one counts
+    assert vm.is_favorite("s2") and not vm.is_favorite("s1")
+
+
+def test_an_older_reply_does_not_replace_a_newer_one(vm, client):
+    client.replies["favorites"] = [Shelf("Stations (1)", [station("s2")])]
+    during_the_next_favourites_request(
+        client, lambda: vm.load_nav("favorites"), [Shelf("Stations (1)", [station("s1")])])
+    vm.load_nav("favorites")
+    assert vm.is_favorite("s2") and not vm.is_favorite("s1")
+
+
+def test_a_reply_for_the_account_before_is_ignored(vm, client):
+    client.replies["favorites"] = [Shelf("Stations (1)", [station("s2")])]
+    during_the_next_favourites_request(
+        client, vm.load_after_account_change, [Shelf("Stations (1)", [station("s1")])])
+    vm.load_nav("favorites")
+    assert vm.is_favorite("s2") and not vm.is_favorite("s1")
+
+
+def test_a_toggle_for_the_account_before_does_not_count_for_the_new_one(vm, client):
+    vm.open_nav("home")
+    client.add_favorite = lambda guide_id: vm.load_after_account_change()
+    vm.toggle_favorite(station("s1"))
+    assert not vm.is_favorite("s1")
+
+
 def test_can_favourite_only_stations_and_shows(vm):
     assert [vm.can_favorite(i) for i in ("s1", "p1", "t1", "c1", "")] == [
         True, True, False, False, False]
