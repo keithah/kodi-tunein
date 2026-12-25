@@ -558,6 +558,15 @@ def test_open_ui_runs_the_script(run_plugin):
     assert xbmcplugin.ended == []
 
 
+@pytest.mark.parametrize("argv", [["default.py"], ["default.py", "something"]])
+def test_run_script_without_a_handle_opens_the_folder(argv):
+    xbmc.reset()
+    xbmcplugin.reset()
+    router.run(argv)  # what Kodi passes for RunScript(plugin.audio.tuneinradio)
+    assert xbmc.builtins == ["ActivateWindow(Music,%s,return)" % BASE]
+    assert xbmcplugin.ended == []
+
+
 def test_unknown_action_ends_the_directory(run_plugin):
     run_plugin("nonsense")
     assert xbmcplugin.ended == [(HANDLE, False)]

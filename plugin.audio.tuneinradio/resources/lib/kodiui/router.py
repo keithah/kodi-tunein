@@ -164,7 +164,12 @@ def _give_up(handle: int, action: str, message: str) -> None:
 
 
 def run(argv: list) -> None:
-    handle = int(argv[1])
+    try:
+        handle = int(argv[1])
+    except (IndexError, ValueError):
+        # RunScript(<addon id>) starts the plugin's entry point with no handle.
+        xbmc.executebuiltin("ActivateWindow(Music,plugin://%s/,return)" % ADDON_ID)
+        return
     params = dict(urllib.parse.parse_qsl(argv[2].lstrip("?")))
     action = params.pop("action", "root")
     try:
