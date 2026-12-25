@@ -35,6 +35,7 @@ checkout under `~/src` unless you grant it access, so copying is the default.
   show or song
 - Favourites (stations and shows), kept by TuneIn; recently played, kept on this device
 - Sign in with a code or a username and password, and sign out (see "Not verified")
+- If a stream is dead, the station's next one is tried
 - Settings: stream quality, location and language overrides, clear history
 
 ## The TuneIn interface
@@ -72,7 +73,20 @@ those, not what they write.
 
 ## Verified
 
-Final run, 2026-12-25, Kodi 21.3 (Flatpak), Estuary, a new empty profile under Xvfb,
+Fix run after the final review, 2026-12-25, same Kodi, in a test profile used before:
+
+- unit tests: 542 passed; live tests against TuneIn: 6 passed
+- a station offers "Remove from TuneIn favourites" in a Music folder and in Recents once
+  it is a favourite, and "Add" again after removal; with the favourites unknown (reply
+  delayed on purpose), both, and the folder opens after 3 seconds
+- a station played from the folder listing and one from the interface; Home; no
+  tracebacks, skin errors or account names in `kodi.log`
+- the interface's playback, given made-up lists of streams on a local server: a missing
+  stream, one that never answers and one that Kodi fails to open are each replaced by the
+  next; one message if all fail; a stream that the user stops is not replaced
+- the "Unavailable" badge, on cards marked so for the test
+
+Final run before that review, 2026-12-25, Kodi 21.3 (Flatpak), Estuary, a new empty profile under Xvfb,
 driven over JSON-RPC, with audio written to a pipe that nothing listens to:
 
 - unit tests: 475 passed; live tests against TuneIn: 6 passed
@@ -92,13 +106,17 @@ Seen in earlier runs during the build, not repeated in the final one:
 - clearing history; the settings dialog
 - card menu, recent searches, the pause, stop and heart buttons in the bar, back
 - the password keyboard appears and can be cancelled
-- the remote keeps working while a slow station opens, and a dead stream gives Kodi's
-  "Playback failed" message
+- the remote keeps working while a slow station opens, and a dead stream gave Kodi's
+  "Playback failed" message (it now gives the addon's own, once all streams have failed)
 - a few HLS stations start playing from the interface
-- the service sets the player's title and artist and the `tunein.np.*` window properties,
+- the service sets the player's title and the `tunein.np.*` window properties,
   and clears them on stop
 
 ## Not verified
+
+- a dead stream skipped when played from the folder listing in Kodi (unit tests only; the
+  check it uses is the interface's, which was tried)
+- the message for a station that TuneIn really refuses (unit tests only)
 
 These need a TuneIn account, and none has been linked to a test device:
 
@@ -121,7 +139,23 @@ Also not verified:
 - The full-screen interface plays through Kodi's video player, so that the remote keeps
   working while a stream opens. Kodi's own player title stays on the station's name, and
   Kodi writes a `files` row per stream address and a resume point for part-played episodes
-  in its video database (details under "Findings from real Kodi").
+  in its video database. Those rows also hold a play count and the time last played, so
+  they are a listening history that "clear history" does not remove (details under
+  "Findings from real Kodi").
+- Playing from the folder listing hands Kodi a single stream address: the first of the
+  station's that answers within 4 seconds, looking for at most about 10, or the very first
+  if none does. If Kodi then cannot play that one, the others are not tried. The interface
+  does go on to the next, for up to about a minute in all.
+- The check of a stream only asks whether its server has it. A station with one stream is
+  not checked.
+- If a stream that sends nothing is stopped while it opens, Kodi freezes for up to about 20
+  seconds.
+- "Unavailable" and "TuneIn says this is not available here" are all that is known: TuneIn
+  does not say whether the region, Premium or something else is the reason.
+- If TuneIn does not list the favourites within 3 seconds, a folder's context menus offer
+  both adding and removing.
+- Who is signed in is remembered for up to 5 minutes for the folder listing. Until then it
+  can miss a change made elsewhere, such as unlinking the device on TuneIn's website.
 - Playing from the folder listing can freeze Kodi briefly while the stream opens.
 - Password sign-in sends the password as an https query parameter, because the old TuneIn
   service requires it here (a POST is answered with a browser challenge). It is encrypted
@@ -231,11 +265,13 @@ the plain folder still use the music player.
 
 Consequences for what the interface plays:
 
-- Kodi's own `Player.Title` and `VideoPlayer.Title` stay on the station's name. The
-  `tunein.np.*` properties and `MusicPlayer.Title`/`.Artist` follow the show or song.
+- Kodi's own `Player.Title` and `VideoPlayer.Title` stay on the station's name. For
+  stations, `tunein.np.title`, the artwork and `MusicPlayer.Title` were seen to follow the
+  show or song. `MusicPlayer.Artist` is set too, but was not checked. For an episode they
+  are set once and do not change.
 - Kodi's video database gets a row in `files` for each stream address (without its query),
-  and a resume point in `bookmark` when an episode is stopped partway. The interface
-  ignores the resume point. No way to prevent this was found: a music tag with the
+  with its play count and the time it was last played, and a resume point in `bookmark`
+  when an episode is stopped partway. The interface ignores the resume point. No way to prevent this was found: a music tag with the
   properties `inputstream=inputstream.ffmpeg` and `inputstream-player=videodefaultplayer`
   also reaches the video player, and leaves the same rows.
 - Kodi stays in the interface when playback starts and when an episode ends.
@@ -247,6 +283,13 @@ device ids, `start_utc` is always GMT. The addon uses the latter.
 title the stream sends (ICY), including an empty one; this was seen on BBC
 Radio 1. A KEXP run that showed an empty `title` beside the label "KEXP" was
 probably the same thing (inferred).
+
+**Knowing whether a stream opened.** While a stream opens, `isPlayingAudio()` can still
+speak of the one before it, though `getPlayingFile()` already gives the new address; only
+`onAVStarted` is reliable. A stream that fails and one that the user stops both end with
+`onPlayBackStopped`; `onPlayBackError` was not seen. The difference is Kodi's "Playback
+failed" dialog, which comes within a second of a failure. Kodi gives up a server that
+accepts and never answers after about 21 seconds.
 
 **Updating what is playing.** A background service sets the player's title and
 artist and the `tunein.np.title`, `tunein.np.subtitle` and `tunein.np.image`

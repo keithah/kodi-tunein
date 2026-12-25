@@ -233,11 +233,10 @@ Recents.
 
 ### Settings
 
-Stream quality · open the full-screen interface when the addon is launched
-from the Addons menu (default on; never when called from a widget or a
-favourite) · location override (lat/long) for Local Radio · language of
+Stream quality · location override (lat/long) for Local Radio · language of
 results (default: Kodi's) · clear recents and search history · account
-(sign in / sign out).
+(sign in / sign out). (An auto-open setting was planned and removed: see
+"What the build found".)
 
 ### Errors
 
@@ -291,7 +290,8 @@ unhandled error dialog. A category that comes back empty says so.
   or whether the interface must be started with `RunScript` on a file path;
   verify on the local Kodi and pick what works.
 - How to detect "launched from the Addons menu" reliably; if it cannot be
-  done safely, drop the auto-open setting and keep the root menu item.
+  done safely, drop the auto-open setting and keep the root menu item. (It could
+  not, so the setting was dropped.)
 - Cache lifetimes, shelf sizes, focus and animation details, the precise
   palette and artwork.
 - How to install into the Flatpak Kodi for development (symlink or zip).
