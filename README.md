@@ -128,8 +128,8 @@ clock on a real device is the evidence):
 
 - the folder listing: a station, a local station and a podcast episode played, the clock
   ran and the track details showed; the interface played a station from a card
-- stations whose server calls the stream "audio/aacp" play again and again from the
-  folder listing, in Kodi's music player (see "Findings from real Kodi" for what happened
+- stations whose server calls the stream "audio/aacp" play again and again when started
+  over JSON-RPC, in Kodi's music player (see "Findings from real Kodi" for what happened
   before); MP3 and HLS stations still play
 - KEXP's AAC stream started in about 10 seconds instead of 14; an AAC+ station in under 4
 
@@ -238,12 +238,16 @@ The web server stays off, because Kodi cannot limit it to localhost.
 
 - Kodi asks a stream's server what it is unless the addon says. Many servers answer
   "audio/aacp" (10 of 120 stations sampled), and Kodi gives that to its video player.
-  Played from a `plugin://` address, that files the address in Kodi's video library, and
-  from then on Kodi refuses the item: "ListItem type must be audio or video type". The
-  station played once and never again, on Kodi 21.3 and 22.0 RC2. The folder listing now
-  names the format itself (from TuneIn's `media_type`) and turns the question off. A
-  station that Kodi filed before this fix stays refused until its row is removed from the
-  `files` table of Kodi's video database.
+  Played from a `plugin://` address, that files the address in Kodi's video library.
+  Chosen in Kodi's own Music window the station still plays every time. Started from
+  outside through JSON-RPC `Player.Open` (remote-control apps, automations, this
+  project's test tool) it plays once and is refused from then on: "ListItem type must be
+  audio or video type". Seen on Kodi 21.3 and 22.0 RC2. Kodi gives the item a video tag
+  because of the filed row, the addon's answer gives it a music tag, and an item with
+  both is turned away. The folder listing now names the format itself (from TuneIn's
+  `media_type`) and turns the question off, so Kodi keeps to its music player and files
+  nothing. A station that Kodi filed before this fix stays refused over JSON-RPC until
+  its row is removed from the `files` table of Kodi's video database.
 - Kodi's music player connects to a radio stream about seven times before it plays. A
   server that takes 1.7 seconds to accept a connection, as KEXP's does, therefore takes
   12 to 14 seconds to start, with or without the addon. Naming the format saves two of
