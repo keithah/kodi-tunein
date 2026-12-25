@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="plugin.audio.tuneinradio" name="TuneIn Radio (unofficial)" version="0.1.0" provider-name="unofficial">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>audio</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Listen to TuneIn radio and podcasts (unofficial)</summary>
+    <description lang="en_GB">Browse, search and play stations and podcasts from TuneIn, and manage your favourites. This is an unofficial addon, not made or endorsed by TuneIn.</description>
+    <platform>all</platform>
+    <assets>
+      <icon>resources/icon.png</icon>
+      <fanart>resources/fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>

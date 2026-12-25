@@ -1,0 +1,232 @@
+# Kodi Media Center language file
+# Addon id: plugin.audio.tuneinradio
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30000"
+msgid "Open TuneIn interface"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Home"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Favourites"
+msgstr ""
+
+msgctxt "#30003"
+msgid "Recents"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Local Radio"
+msgstr ""
+
+msgctxt "#30005"
+msgid "Music"
+msgstr ""
+
+msgctxt "#30006"
+msgid "Sports"
+msgstr ""
+
+msgctxt "#30007"
+msgid "News & Talk"
+msgstr ""
+
+msgctxt "#30008"
+msgid "Podcasts"
+msgstr ""
+
+msgctxt "#30009"
+msgid "By Location"
+msgstr ""
+
+msgctxt "#30010"
+msgid "By Language"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Search"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Sign in"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Sign out"
+msgstr ""
+
+msgctxt "#30020"
+msgid "Play"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Now playing"
+msgstr ""
+
+msgctxt "#30022"
+msgid "New search"
+msgstr ""
+
+msgctxt "#30030"
+msgid "Add to TuneIn favourites"
+msgstr ""
+
+msgctxt "#30031"
+msgid "Remove from TuneIn favourites"
+msgstr ""
+
+msgctxt "#30032"
+msgid "Station info"
+msgstr ""
+
+msgctxt "#30033"
+msgid "Schedule"
+msgstr ""
+
+msgctxt "#30034"
+msgid "More"
+msgstr ""
+
+msgctxt "#30035"
+msgid "Nothing here"
+msgstr ""
+
+msgctxt "#30036"
+msgid "Added to favourites"
+msgstr ""
+
+msgctxt "#30037"
+msgid "Removed from favourites"
+msgstr ""
+
+msgctxt "#30038"
+msgid "Only stations and shows can be favourites"
+msgstr ""
+
+msgctxt "#30039"
+msgid "Recents and search history cleared"
+msgstr ""
+
+msgctxt "#30040"
+msgid "Nothing to play here"
+msgstr ""
+
+msgctxt "#30041"
+msgid "Could not read or save addon data."
+msgstr ""
+
+msgctxt "#30042"
+msgid "Something went wrong. See the Kodi log."
+msgstr ""
+
+msgctxt "#30050"
+msgid "Signed in"
+msgstr ""
+
+msgctxt "#30051"
+msgid "Signed in as"
+msgstr ""
+
+msgctxt "#30052"
+msgid "Sign in to TuneIn"
+msgstr ""
+
+msgctxt "#30053"
+msgid "Link with a code"
+msgstr ""
+
+msgctxt "#30054"
+msgid "Username and password (older accounts)"
+msgstr ""
+
+msgctxt "#30055"
+msgid "On a phone or computer, go to"
+msgstr ""
+
+msgctxt "#30056"
+msgid "and enter the code"
+msgstr ""
+
+msgctxt "#30057"
+msgid "Favourites saved before signing in might not carry over to your account."
+msgstr ""
+
+msgctxt "#30058"
+msgid "Not signed in: the code was not used in time."
+msgstr ""
+
+msgctxt "#30059"
+msgid "TuneIn username or email"
+msgstr ""
+
+msgctxt "#30060"
+msgid "TuneIn password"
+msgstr ""
+
+msgctxt "#30061"
+msgid "Sign out of TuneIn"
+msgstr ""
+
+msgctxt "#30062"
+msgid "Sign this device out of your TuneIn account?"
+msgstr ""
+
+msgctxt "#30063"
+msgid "TuneIn still has this device linked. Reset the device ID instead? Favourites kept only on this device will be lost."
+msgstr ""
+
+msgctxt "#30064"
+msgid "Still signed in"
+msgstr ""
+
+msgctxt "#30065"
+msgid "Signed out"
+msgstr ""
+
+msgctxt "#30100"
+msgid "General"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Stream quality"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Best"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Balanced (up to 128 kbps)"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Data saver (up to 64 kbps)"
+msgstr ""
+
+msgctxt "#30105"
+msgid "Open the TuneIn interface on launch"
+msgstr ""
+
+msgctxt "#30106"
+msgid "Location for Local Radio (latitude,longitude)"
+msgstr ""
+
+msgctxt "#30107"
+msgid "Language of results (empty: same as Kodi)"
+msgstr ""
+
+msgctxt "#30108"
+msgid "Clear recents and search history"
+msgstr ""
+
+msgctxt "#30109"
+msgid "Account"
+msgstr ""

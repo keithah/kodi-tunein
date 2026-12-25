@@ -3,6 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "plugin.audio.tuneinradio" / "resources" / "lib"))
+sys.path.insert(0, str(ROOT / "tests" / "kodistubs"))  # stand-ins for Kodi's modules
 
 
 def pytest_configure(config):

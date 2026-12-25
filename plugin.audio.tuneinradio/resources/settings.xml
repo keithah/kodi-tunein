@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings version="1">
+  <section id="plugin.audio.tuneinradio">
+    <category id="general" label="30100" help="">
+      <group id="1">
+        <setting id="quality" type="string" label="30101" help="">
+          <level>0</level>
+          <default>best</default>
+          <constraints>
+            <options>
+              <option label="30102">best</option>
+              <option label="30103">balanced</option>
+              <option label="30104">saver</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="open_ui_on_launch" type="boolean" label="30105" help="">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="latlon" type="string" label="30106" help="">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="edit" format="string">
+            <heading>30106</heading>
+          </control>
+        </setting>
+        <setting id="locale" type="string" label="30107" help="">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="edit" format="string">
+            <heading>30107</heading>
+          </control>
+        </setting>
+        <setting id="clear_history" type="action" label="30108" help="">
+          <level>0</level>
+          <data>RunPlugin(plugin://plugin.audio.tuneinradio/?action=clear_history)</data>
+          <control type="button" format="action">
+            <close>true</close>
+          </control>
+        </setting>
+      </group>
+    </category>
+    <category id="account" label="30109" help="">
+      <group id="1">
+        <setting id="signin" type="action" label="30012" help="">
+          <level>0</level>
+          <data>RunPlugin(plugin://plugin.audio.tuneinradio/?action=signin)</data>
+          <control type="button" format="action">
+            <close>true</close>
+          </control>
+        </setting>
+        <setting id="signout" type="action" label="30013" help="">
+          <level>0</level>
+          <data>RunPlugin(plugin://plugin.audio.tuneinradio/?action=signout)</data>
+          <control type="button" format="action">
+            <close>true</close>
+          </control>
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>

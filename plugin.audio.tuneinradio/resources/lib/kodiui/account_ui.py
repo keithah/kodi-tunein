@@ -1,0 +1,93 @@
+"""Sign in and sign out dialogs."""
+import time
+
+import xbmc
+import xbmcgui
+
+from tunein.account import LINK_URL, rotate_serial
+from tunein.errors import NetworkError
+from tunein.models import Account
+
+from . import context
+from .context import notify, string
+
+POLL_SECONDS = 3
+LINK_SECONDS = 5 * 60
+
+
+def signed_in_text(account: Account) -> str:
+    name = account.display_name or account.username
+    return "%s %s" % (string(30051), name) if name else string(30050)
+
+
+def signin() -> None:
+    choice = xbmcgui.Dialog().select(string(30052), [string(30053), string(30054)])
+    if choice == 0:
+        account = _by_code()
+    elif choice == 1:
+        account = _by_password()
+    else:
+        return
+    if account:
+        notify(signed_in_text(account))
+        xbmc.executebuiltin("Container.Refresh")
+
+
+def _by_code():
+    client = context.get_client()
+    code = client.claim_code()
+    monitor = xbmc.Monitor()
+    progress = xbmcgui.DialogProgress()
+    progress.create(string(30052), "%s [B]%s[/B]\n%s [B]%s[/B]\n%s" % (
+        string(30055), LINK_URL, string(30056), code, string(30057)))
+    try:
+        deadline = time.monotonic() + LINK_SECONDS
+        polls = LINK_SECONDS // POLL_SECONDS
+        for poll in range(polls):
+            if progress.iscanceled() or monitor.waitForAbort(POLL_SECONDS):
+                return None
+            if progress.iscanceled():
+                return None
+            try:
+                account = client.account()
+            except NetworkError as error:  # a blip; the code is still good
+                context.log(error.message, xbmc.LOGWARNING)
+                account = None
+            if account:
+                return account
+            if time.monotonic() >= deadline:
+                break
+            progress.update((poll + 1) * 100 // polls)
+        notify(string(30058))
+        return None
+    finally:
+        progress.close()
+
+
+def _by_password():
+    dialog = xbmcgui.Dialog()
+    dialog.ok(string(30052), string(30057))
+    username = dialog.input(string(30059)).strip()
+    if not username:
+        return None
+    return _join(context.get_client(), username)
+
+
+def _join(client, username: str):
+    # The password lives only in this short function and is never logged or saved.
+    password = xbmcgui.Dialog().input(string(30060), option=xbmcgui.ALPHANUM_HIDE_INPUT)
+    return client.join(username, password) if password else None
+
+
+def signout() -> None:
+    dialog = xbmcgui.Dialog()
+    if not dialog.yesno(string(30061), string(30062)):
+        return
+    if not context.get_client().sign_out():
+        # TuneIn kept the link; a new device id is the only other way out.
+        if not dialog.yesno(string(30061), string(30063)):
+            notify(string(30064))
+            return
+        rotate_serial(context.data_dir())
+    notify(string(30065))
+    xbmc.executebuiltin("Container.Refresh")
