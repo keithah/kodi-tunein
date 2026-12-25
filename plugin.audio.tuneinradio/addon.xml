@@ -6,6 +6,7 @@
   <extension point="xbmc.python.pluginsource" library="default.py">
     <provides>audio</provides>
   </extension>
+  <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">Listen to TuneIn radio and podcasts (unofficial)</summary>
     <description lang="en_GB">Browse, search and play stations and podcasts from TuneIn, and manage your favourites. This is an unofficial addon, not made or endorsed by TuneIn.</description>

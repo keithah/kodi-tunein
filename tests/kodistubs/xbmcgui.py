@@ -73,6 +73,9 @@ class Window:
     def getProperty(self, key):
         return self._properties.get(key, "")
 
+    def clearProperty(self, key):
+        self._properties.pop(key, None)
+
 
 class InfoTagMusic:
     def __init__(self, info):
@@ -80,6 +83,18 @@ class InfoTagMusic:
 
     def setTitle(self, title):
         self._info["title"] = title
+
+    def getTitle(self):
+        return self._info.get("title", "")
+
+    def setArtist(self, artist):
+        self._info["artist"] = artist
+
+    def getArtist(self):
+        return self._info.get("artist", "")
+
+    def getComment(self):
+        return self._info.get("comment", "")
 
     def setComment(self, comment):
         self._info["comment"] = comment
@@ -111,6 +126,9 @@ class ListItem:
 
     def setArt(self, values):
         self.art.update(values)
+
+    def getArt(self, key):
+        return self.art.get(key, "")
 
     def setProperty(self, key, value):
         self.properties[key.lower()] = value

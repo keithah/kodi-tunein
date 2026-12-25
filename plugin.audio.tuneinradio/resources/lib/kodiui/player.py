@@ -54,6 +54,9 @@ def play(handle: int, guide_id: str) -> None:
         set_info(listitem, item.title, item.subtitle)
         set_art(listitem, item.image)
     xbmcplugin.setResolvedUrl(handle, True, listitem)
-    xbmcgui.Window(HOME_WINDOW).setProperty("tunein.guide_id", guide_id)
+    # For the service: what is playing, and how to tell when it no longer is.
+    window = xbmcgui.Window(HOME_WINDOW)
+    window.setProperty("tunein.url", url)  # first: the id is what it looks for
+    window.setProperty("tunein.guide_id", guide_id)
     if item:
         _remember(item)

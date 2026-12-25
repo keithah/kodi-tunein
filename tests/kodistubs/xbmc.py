@@ -6,12 +6,16 @@ logs = []  # (message, level)
 builtins = []
 waits = []  # seconds passed to Monitor.waitForAbort
 abort = False
+playing_file = ""  # "" when nothing is playing
+playing_item = None  # the ListItem of what is playing
+playing_video = False
+updates = []  # ListItems passed to Player.updateInfoTag
 
 
 def reset():
-    global abort
-    abort = False
-    del logs[:], builtins[:], waits[:]
+    global abort, playing_file, playing_item, playing_video
+    abort, playing_file, playing_item, playing_video = False, "", None, False
+    del logs[:], builtins[:], waits[:], updates[:]
 
 
 def log(msg, level=LOGDEBUG):
@@ -30,3 +34,36 @@ class Monitor:
     def waitForAbort(self, timeout=-1):
         waits.append(timeout)
         return abort
+
+
+class Player:
+    """Like Kodi's, most methods raise RuntimeError when nothing is playing."""
+
+    def _require_playing(self):
+        if not playing_file:
+            raise RuntimeError("Kodi is not playing any media file")
+
+    def isPlayingAudio(self):
+        return bool(playing_file) and not playing_video
+
+    def getPlayingFile(self):
+        self._require_playing()
+        return playing_file
+
+    def getPlayingItem(self):
+        self._require_playing()
+        return playing_item
+
+    def getMusicInfoTag(self):
+        self._require_playing()
+        return playing_item.getMusicInfoTag()
+
+    def updateInfoTag(self, item):
+        global playing_file, playing_item
+        self._require_playing()
+        # Kodi 21 silently ignores anything whose path is not the playing item's. For
+        # a plugin that is the plugin:// URL, not the stream getPlayingFile() gives.
+        if item.getPath() == playing_item.getPath():
+            updates.append(item)
+            # The item is replaced, and getPlayingFile() then gives its path.
+            playing_item, playing_file = item, item.getPath()

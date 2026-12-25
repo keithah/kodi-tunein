@@ -25,6 +25,8 @@ def test_manifest():
     [plugin] = root.findall("extension[@point='xbmc.python.pluginsource']")
     assert plugin.get("library") == "default.py" and plugin.findtext("provides") == "audio"
     assert (ADDON / "default.py").is_file()
+    [service] = root.findall("extension[@point='xbmc.service']")
+    assert service.get("library") == "service.py" and (ADDON / "service.py").is_file()
     assets = root.findall("extension[@point='xbmc.addon.metadata']/assets/*")
     assert {a.tag for a in assets} == {"icon", "fanart"}
     for asset in assets:

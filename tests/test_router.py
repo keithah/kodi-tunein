@@ -321,6 +321,7 @@ def test_play_resolves_and_records_recent(run_plugin):
     assert (handle, succeeded, li.path) == (HANDLE, True, STREAM)
     assert li.info["title"] == "KEXP" and li.art["thumb"].startswith("https://")
     assert xbmcgui.windows[10000]["tunein.guide_id"] == "s32537"
+    assert xbmcgui.windows[10000]["tunein.url"] == STREAM
     [recent] = Store(str(run_plugin.data_dir)).recents()
     assert (recent.guide_id, recent.title, recent.playable) == ("s32537", "KEXP", True)
     run_plugin("recents")

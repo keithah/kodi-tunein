@@ -102,5 +102,12 @@ replaces it with the song title the stream sends. If the stream sends an empty
 title, `Player.GetItem` shows an empty `title` while `label` keeps the station
 name.
 
+**Updating what is playing.** `xbmc.Player().updateInfoTag` does nothing, with
+no error, unless the item's path is the playing item's path. For a plugin that is
+the `plugin://` URL, not the stream URL. After a successful update
+`getPlayingFile()` returns that `plugin://` URL too. Titles sent by the stream
+(including empty ones) still replace the addon's title, so the skinned interface
+should read the `tunein.np.*` window properties.
+
 **Order.** TuneIn returns some lists in a different order on each request. Kodi
 shows the order the addon gives it.
