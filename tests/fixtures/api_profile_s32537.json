@@ -1,0 +1,110 @@
+{
+ "Header": {
+  "Title": "Profile"
+ },
+ "Item": {
+  "GuideId": "s32537",
+  "Index": 0,
+  "Type": "Station",
+  "ContainerType": "Undefined",
+  "Image": "http://cdn-profiles.tunein.com/s32537/images/logod.png?t=639331607560000000",
+  "HeroHeader": false,
+  "BannerImage": "http://cdn-profiles.tunein.com/s32537/images/bannerx.jpg?t=639332440550000000",
+  "AccessibilityTitle": "KEXP",
+  "Title": "KEXP",
+  "Subtitle": "Where the music matters",
+  "Description": "KEXP is a nonprofit arts organization and public broadcaster serving music lovers and artists through in-person, broadcast, and online music programming. KEXP operates one of the most influential listener-supported music radio stations in the country",
+  "Actions": {
+   "Follow": {
+    "CanFollow": true,
+    "IsFollowing": false,
+    "FollowerCount": 343792,
+    "GuideId": "s32537",
+    "FollowText": "343.8K Favorites"
+   },
+   "Play": {
+    "CanPlay": true,
+    "IsLive": true,
+    "GuideId": "s32537",
+    "SubscriptionRequired": false,
+    "CanCast": true,
+    "CanPlayOnAndroid": false,
+    "CanPlayOnIos": false,
+    "ScrollableNowPlaying": false
+   },
+   "Share": {
+    "CanShare": true,
+    "ShareUrl": "http://tun.in/seryR",
+    "ShareText": "Listen to Variety Mix w/ Rotating Hosts on KEXP on TuneIn",
+    "CanShareOnFacebook": true,
+    "CanShareOnTwitter": true
+   },
+   "Profile": {
+    "CanViewProfile": true,
+    "Url": "https://api.radiotime.com/profiles/s32537?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgUFAAAAAAAAAAAAAAABGX8AAAEFARl_AAABGX8AAA",
+    "DestinationInfo": {
+     "Id": "s32537",
+     "SeoName": "KEXP 90.3",
+     "CleanPath": "/radio/KEXP-903-s32537/",
+     "RequestType": "Profile"
+    }
+   },
+   "Embed": {
+    "CanEmbed": true,
+    "CanEmbedTwitterAudioCard": false,
+    "CanEmbedTwitterPlayerCard": false
+   }
+  },
+  "IsTitleVisible": true,
+  "IsSubtitleVisible": true,
+  "IsDescriptionVisible": true,
+  "Pivots": {
+   "Contents": {
+    "DisplayName": "Broadcasts",
+    "Count": 79,
+    "CountText": "79",
+    "Url": "https://api.radiotime.com/profiles/s32537/contents?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgUFAAAAAAAAAAAAAAABGX8AAAEFARl_AAABGX8AAA",
+    "RequiresAuth": false
+   },
+   "FollowedBy": {
+    "DisplayName": "Followers",
+    "Count": 343792,
+    "CountText": "343.8K",
+    "Url": "https://api.radiotime.com/profiles/s32537/followedby?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgUFAAAAAAAAAAAAAAABGX8AAAEFARl_AAABGX8AAA",
+    "RequiresAuth": false
+   }
+  },
+  "Behaviors": {
+   "Default": {
+    "ActionName": "Profile"
+   }
+  },
+  "Properties": {
+   "Location": {
+    "DisplayName": "Seattle-Tacoma, WA",
+    "CountryRegionId": 0
+   },
+   "Tier": {
+    "Tier": "Free"
+   },
+   "Genres": {
+    "RootClassification": "music"
+   },
+   "SEOInfo": {
+    "GuideId": "s32537",
+    "Title": "KEXP 90.3",
+    "Path": "radio",
+    "CleanPath": "/radio/KEXP-903-s32537/"
+   },
+   "BackgroundImage": {
+    "ImageUrl": "http://cdn-profiles.tunein.com/s32537/images/backgroundg.jpg?t=637298472890000000"
+   },
+   "ContentInfo": {
+    "Type": "Station",
+    "IsPremium": false,
+    "IsBoostStation": true
+   }
+  }
+ },
+ "Presentation": {}
+}

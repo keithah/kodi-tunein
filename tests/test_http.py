@@ -88,3 +88,9 @@ def test_chunked_reply_is_read_cleanly(monkeypatch):
 
     monkeypatch.setattr("urllib.request.urlopen", urlopen)
     assert fetch_json(URL, {}) == {"a": 1}
+
+
+@pytest.mark.parametrize("fetch", [lambda url: fetch_text(url), lambda url: fetch_json(url, {})])
+def test_malformed_url_raises_tunein_error(fetch):
+    with pytest.raises(TuneInError):
+        fetch("http://[")

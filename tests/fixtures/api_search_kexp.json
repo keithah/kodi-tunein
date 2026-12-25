@@ -1,0 +1,520 @@
+{
+ "Items": [
+  {
+   "Index": 1,
+   "Type": "Container",
+   "ContainerType": "SearchCategory",
+   "AccessibilityTitle": "Browse",
+   "Title": "Browse",
+   "Children": [
+    {
+     "GuideId": "a38627",
+     "Index": 1,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/a38627/images/logod.png?t=636324543150700000",
+     "AccessibilityTitle": "KEXP",
+     "Title": "KEXP",
+     "Description": "",
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/a38627?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgQEAAEAAQABAAEAVVUAAQQAAA",
+       "DestinationInfo": {
+        "Id": "a38627",
+        "SeoName": "Stream KEXP",
+        "CleanPath": "/radio/Stream-KEXP-a38627/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "a38627",
+       "Url": "https://api.radiotime.com/categories/a38627?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BgQEAAEAAQABAAEAVVUAAQQAAA",
+       "DestinationInfo": {
+        "Id": "a38627",
+        "SeoName": "Stream KEXP",
+        "CleanPath": "/radio/Stream-KEXP-a38627/",
+        "RequestType": "Browse"
+       }
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "",
+       "Breadcrumb": [],
+       "GuideId": "a38627",
+       "Title": "Stream KEXP",
+       "Path": "radio",
+       "CleanPath": "/radio/Stream-KEXP-a38627/",
+       "Keywords": ""
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true
+  },
+  {
+   "ContainerId": "v85",
+   "GuideId": "v85",
+   "Index": 2,
+   "Type": "Container",
+   "ContainerType": "Stations",
+   "AccessibilityTitle": "Stations",
+   "Title": "Stations",
+   "Children": [
+    {
+     "GuideId": "s32537",
+     "Index": 1,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s32537/images/logod.png?t=639331607560000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "KEXP",
+     "Title": "KEXP",
+     "Subtitle": "Variety Mix w/ Rotating Hosts",
+     "Description": "KEXP is a nonprofit arts organization and public broadcaster serving music lovers and artists through in-person, broadcast, and online music programming. KEXP operates one of the most influential listener-supported music radio stations in the country",
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 343792,
+       "GuideId": "s32537",
+       "FollowText": "343.8K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s32537",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/seryR",
+       "ShareText": "Listen to Variety Mix w/ Rotating Hosts on KEXP on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s32537?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgQEAAEAAQACAAIACwsAAQQTVQAAABNVAAAA",
+       "DestinationInfo": {
+        "Id": "s32537",
+        "SeoName": "KEXP 90.3",
+        "CleanPath": "/radio/KEXP-903-s32537/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Profile"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s32537",
+       "Title": "KEXP 90.3",
+       "Path": "radio",
+       "CleanPath": "/radio/KEXP-903-s32537/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": true
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true
+  },
+  {
+   "ContainerId": "v86",
+   "GuideId": "v86",
+   "Index": 3,
+   "Type": "Container",
+   "ContainerType": "Programs",
+   "AccessibilityTitle": "Shows",
+   "Title": "Shows",
+   "Children": [
+    {
+     "GuideId": "p1360631",
+     "Index": 1,
+     "Type": "Program",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s32537/images/logod.png?t=3",
+     "AccessibilityTitle": "Variety Mix w/ Rotating Hosts",
+     "Title": "Variety Mix w/ Rotating Hosts",
+     "Subtitle": "KEXP Radio hand selects all of its music, with expert DJs showcasing both established and emerging bands. Rock is generally a broad term for KEXP, as indie and alternative sounds are often blended with a variety of other genres in an innovative music...",
+     "Description": "KEXP Radio hand selects all of its music, with expert DJs showcasing both established and emerging bands. Rock is generally a broad term for KEXP, as indie and alternative sounds are often blended with a variety of other genres in an innovative music...",
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 28,
+       "GuideId": "p1360631",
+       "FollowText": "28 Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/pj03J",
+       "ShareText": "Listen to Variety Mix w/ Rotating Hosts on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/p1360631?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgQEAAEAAQADAAMADAwAAQQTVgAAABNWAAAA",
+       "DestinationInfo": {
+        "Id": "p1360631",
+        "SeoName": "Variety Mix w/ Rotating Hosts",
+        "CleanPath": "/radio/Variety-Mix-w%2f-Rotating-Hosts-p1360631/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": false,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Profile"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "Description": "",
+       "GuideId": "p1360631",
+       "Title": "Variety Mix w/ Rotating Hosts",
+       "Path": "radio",
+       "CleanPath": "/radio/Variety-Mix-w%2f-Rotating-Hosts-p1360631/"
+      },
+      "ContentInfo": {
+       "Type": "Show",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true
+  },
+  {
+   "ContainerId": "v50",
+   "GuideId": "v50",
+   "Index": 4,
+   "Type": "Container",
+   "ContainerType": "Podcasts",
+   "AccessibilityTitle": "Podcasts",
+   "Title": "Podcasts",
+   "Children": [
+    {
+     "GuideId": "p60254",
+     "Index": 1,
+     "Type": "Program",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/p60254/images/logod.png?t=637213786600000000",
+     "AccessibilityTitle": "Live on KEXP",
+     "Title": "Live on KEXP",
+     "Subtitle": "Live on KEXP brings you the very best of KEXP’s world-renowned live in-studio and remote performances. Each week, we’ll bring you a new live session, from emerging artists to well-established acts, spanning styles, genres and cultures. Full video of...",
+     "Description": "Live on KEXP brings you the very best of KEXP’s world-renowned live in-studio and remote performances. Each week, we’ll bring you a new live session, from emerging artists to well-established acts, spanning styles, genres and cultures. Full video of...",
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 13214,
+       "GuideId": "p60254",
+       "FollowText": "13.2K Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/peyLU",
+       "ShareText": "Listen to Live on KEXP on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/p60254?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgQEAAEAAQAEAAQAoKAAAQQTMgAAABMyAAAA",
+       "DestinationInfo": {
+        "Id": "p60254",
+        "SeoName": "Live on KEXP",
+        "CleanPath": "/podcasts/Music-Podcasts/Live-on-KEXP-p60254/",
+        "RequestType": "Profile"
+       }
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": false,
+       "StartTime": "2026-12-22T12:00:00",
+       "GuideId": "t588977316",
+       "SubscriptionRequired": false,
+       "CanCast": true
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Profile"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "Description": "",
+       "GuideId": "p60254",
+       "Title": "Live on KEXP",
+       "Path": "podcasts/Music Podcasts",
+       "CleanPath": "/podcasts/Music-Podcasts/Live-on-KEXP-p60254/"
+      },
+      "ContentInfo": {
+       "Type": "Podcast",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "p3334592",
+     "Index": 2,
+     "Type": "Program",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/p3334592/images/logod.png?t=638794594090000000",
+     "AccessibilityTitle": "KEXP Song of the Day",
+     "Title": "KEXP Song of the Day",
+     "Subtitle": "KEXP's Song of the Day podcast features exclusive in-studio performances, unreleased songs, and recordings from independent musicians that KEXP thinks listeners should hear along with songs from more well-known artists.",
+     "Description": "KEXP's Song of the Day podcast features exclusive in-studio performances, unreleased songs, and recordings from independent musicians that KEXP thinks listeners should hear along with songs from more well-known artists.",
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 59,
+       "GuideId": "p3334592",
+       "FollowText": "59 Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/psizO",
+       "ShareText": "Listen to KEXP Song of the Day on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/p3334592?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgQEAAIAAgAEAAQAoKAAAQQTMgAAABMyAAAA",
+       "DestinationInfo": {
+        "Id": "p3334592",
+        "SeoName": "KEXP Song of the Day",
+        "CleanPath": "/podcasts/Music-Podcasts/KEXP-Song-of-the-Day-p3334592/",
+        "RequestType": "Profile"
+       }
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": false,
+       "StartTime": "2020-01-07T14:00:00",
+       "GuideId": "t243418237",
+       "SubscriptionRequired": false,
+       "CanCast": true
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Profile"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "Description": "",
+       "GuideId": "p3334592",
+       "Title": "KEXP Song of the Day",
+       "Path": "podcasts/Music Podcasts",
+       "CleanPath": "/podcasts/Music-Podcasts/KEXP-Song-of-the-Day-p3334592/"
+      },
+      "ContentInfo": {
+       "Type": "Podcast",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true
+  },
+  {
+   "ContainerId": "v87",
+   "GuideId": "v87",
+   "Index": 5,
+   "Type": "Container",
+   "ContainerType": "Topics",
+   "AccessibilityTitle": "Episodes",
+   "Title": "Episodes",
+   "Children": [
+    {
+     "GuideId": "t564502345",
+     "Index": 1,
+     "Type": "Topic",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/p3531376/images/logod.png?t=5",
+     "AccessibilityTitle": "Bomba Estéreo Live on KEXP - Cancioneros Summer Break",
+     "Title": "Bomba Estéreo Live on KEXP - Cancioneros Summer Break",
+     "Subtitle": "Music Podcasts >",
+     "Description": "Mientras nos preparamos para la segunda mitad del año de El Sonido: Cancioneros, abrimos los archivos oficiales de KEXP para revisitar algunas de las sesiones Live on KEXP más memorables de artistas latinoamericanos que han pasado por nuestros...",
+     "Actions": {
+      "Play": {
+       "CanPlay": true,
+       "IsLive": false,
+       "StartTime": "2026-07-06T07:00:00",
+       "PublishTime": "2026-07-06T07:00:00",
+       "GuideId": "t564502345",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "Duration": 1378
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/tMqTWB",
+       "ShareText": "Listen to Bomba Estéreo Live on KEXP - Cancioneros Summer Break on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": true,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      }
+     },
+     "Properties": {
+      "PublishDate": {
+       "Date": "2026-07-06T07:00:00",
+       "LocalizedDate": "2026-07-06T00:00:00",
+       "FormattedLocalizedDate": "7/6/2026"
+      }
+     }
+    },
+    {
+     "GuideId": "t577921535",
+     "Index": 2,
+     "Type": "Topic",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/p3531376/images/logod.png?t=5",
+     "AccessibilityTitle": "Enjambre: rock mexicano, nostalgia y Daños Luz | El Sonido: Cancioneros",
+     "Title": "Enjambre: rock mexicano, nostalgia y Daños Luz | El Sonido: Cancioneros",
+     "Subtitle": "Music Podcasts >",
+     "Description": "Enjambre, una de las bandas más queridas del rock mexicano, regresa a KEXP. En 2024 grabaron en México su primera sesión Live on KEXP, presentada por Cheryl Waters. Poco más de un año después, volvimos a encontrarnos con ellos en Ciudad de México tras...",
+     "Actions": {
+      "Play": {
+       "CanPlay": true,
+       "IsLive": false,
+       "StartTime": "2026-09-21T07:00:00",
+       "PublishTime": "2026-09-21T07:00:00",
+       "GuideId": "t577921535",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "Duration": 1673
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/tNlcS9",
+       "ShareText": "Listen to Enjambre: rock mexicano, nostalgia y Daños Luz | El Sonido: Cancioneros on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": true,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      }
+     },
+     "Properties": {
+      "PublishDate": {
+       "Date": "2026-09-21T07:00:00",
+       "LocalizedDate": "2026-09-21T00:00:00",
+       "FormattedLocalizedDate": "9/21/2026"
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true,
+   "ContainerNavigation": {
+    "Type": "List",
+    "Title": "More",
+    "Url": "https://api.radiotime.com/profiles?fulltextSearch=true&filter=topic&query=kexp&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en&itemToken=BgQEAAUABQAAAAAADQ0AAQQTVwAAABNXAAAA",
+    "DestinationInfo": {
+     "Attributes": {
+      "fulltextSearch": "true",
+      "query": "kexp",
+      "filter": "topic"
+     },
+     "RequestType": "Search"
+    }
+   }
+  }
+ ]
+}

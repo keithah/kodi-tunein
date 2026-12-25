@@ -1,0 +1,2571 @@
+{
+ "Header": {
+  "Title": "Home"
+ },
+ "Items": [
+  {
+   "ContainerId": "c100003228",
+   "Style": "LeftAlignedTextContainer",
+   "GuideId": "c100003228",
+   "Index": 1,
+   "Type": "Container",
+   "ContainerType": "CategoryRollup",
+   "AccessibilityTitle": "Hear The Holidays",
+   "Title": "Hear The Holidays",
+   "Presentation": {
+    "RowCount": 1,
+    "Layout": "Gallery"
+   },
+   "Children": [
+    {
+     "GuideId": "s249952",
+     "Index": 1,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s249952/images/logod.jpg?t=637708859890000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Holiday Hits",
+     "Title": "Holiday Hits",
+     "Subtitle": "Christmas favorites to soundtrack the season",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 101718,
+       "GuideId": "s249952",
+       "FollowText": "101.7K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s249952",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfl7y",
+       "ShareText": "Listen to Holiday Hits on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s249952?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwEAAQABAAEAW1sMB_r1BQEVDJzt9QUMnO31Bd1ZAQAAAAAA",
+       "DestinationInfo": {
+        "Id": "s249952",
+        "SeoName": "Holiday Hits",
+        "CleanPath": "/radio/Holiday-Hits-s249952/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s249952",
+       "Title": "Christmas Hits",
+       "Path": "radio",
+       "CleanPath": "/radio/Holiday-Hits-s249952/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s257618",
+     "Index": 2,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s257618/images/logod.jpg?t=638024686300000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Holiday Standards",
+     "Title": "Holiday Standards",
+     "Subtitle": "Classic Christmas songs everyone knows",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 71349,
+       "GuideId": "s257618",
+       "FollowText": "71.3K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s257618",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfn7c",
+       "ShareText": "Listen to Holiday Standards on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s257618?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwIAAgABAAEAW1sMB_r1BQEVDJzt9QUMnO31Bd5ZAQAAAAAA",
+       "DestinationInfo": {
+        "Id": "s257618",
+        "SeoName": "Holiday Standards",
+        "CleanPath": "/radio/Holiday-Standards-s257618/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s257618",
+       "Title": "Christmas Classics",
+       "Path": "radio",
+       "CleanPath": "/radio/Holiday-Standards-s257618/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s363737",
+     "Index": 3,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s363737/images/logod.png?t=639286454640000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Apple Music Holiday Hits",
+     "Title": "Apple Music Holiday Hits",
+     "Subtitle": "The sounds of the season.",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 4690,
+       "GuideId": "s363737",
+       "FollowText": "4.7K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s363737",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfPIN",
+       "ShareText": "Listen to Apple Music Holiday Hits on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s363737?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwMAAwABAAEAW1sMB_r1BQEVDJzt9QUMnO31BZySAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s363737",
+        "SeoName": "Apple Music Holiday Hits",
+        "CleanPath": "/radio/Apple-Music-Holiday-Hits-s363737/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s363737",
+       "Title": "Apple Music Holiday Hits",
+       "Path": "radio",
+       "CleanPath": "/radio/Apple-Music-Holiday-Hits-s363737/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s257619",
+     "Index": 4,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s257619/images/logod.jpg?t=639283029840000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Classical Holiday",
+     "Title": "Classical Holiday",
+     "Subtitle": "Classical Christmas from around the world",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 38637,
+       "GuideId": "s257619",
+       "FollowText": "38.6K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s257619",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfn7d",
+       "ShareText": "Listen to Classical Holiday on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s257619?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwQABAABAAEAW1sMB_r1BQEVDJzt9QUMnO31BcURAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s257619",
+        "SeoName": "Classical Holiday",
+        "CleanPath": "/radio/Classical-Holiday-s257619/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s257619",
+       "Title": "Classical Holiday",
+       "Path": "radio",
+       "CleanPath": "/radio/Classical-Holiday-s257619/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s299658",
+     "Index": 5,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s299658/images/logod.jpg?t=639283031580000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Holiday Jazz",
+     "Title": "Holiday Jazz",
+     "Subtitle": "The smoothest Christmas soundtrack",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 18281,
+       "GuideId": "s299658",
+       "FollowText": "18.3K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s299658",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfy3g",
+       "ShareText": "Listen to Holiday Jazz on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s299658?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwUABQABAAEAW1sMB_r1BQEVDJzt9QUMnO31BccRAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s299658",
+        "SeoName": "Holiday Jazz",
+        "CleanPath": "/radio/Holiday-Jazz-s299658/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s299658",
+       "Title": "Holiday Jazz",
+       "Path": "radio",
+       "CleanPath": "/radio/Holiday-Jazz-s299658/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s257628",
+     "Index": 6,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s257628/images/logod.jpg?t=639283028200000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Country Christmas",
+     "Title": "Country Christmas",
+     "Subtitle": "Country Christmas is your home for the holidays",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 27144,
+       "GuideId": "s257628",
+       "FollowText": "27.1K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s257628",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfn7m",
+       "ShareText": "Listen to Country Christmas on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s257628?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwYABgABAAEAW1sMB_r1BQEVDJzt9QUMnO31BcYRAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s257628",
+        "SeoName": "Country Christmas",
+        "CleanPath": "/radio/Country-Christmas-s257628/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s257628",
+       "Title": "Country Christmas",
+       "Path": "radio",
+       "CleanPath": "/radio/Country-Christmas-s257628/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s308779",
+     "Index": 7,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s308779/images/logod.jpg?t=639283042130000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Navidad Latina",
+     "Title": "Navidad Latina",
+     "Subtitle": "Feliz Navidad! La radio mas festejada",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 5340,
+       "GuideId": "s308779",
+       "FollowText": "5.3K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s308779",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfBqn",
+       "ShareText": "Listen to Navidad Latina on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s308779?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwcABwABAAEAW1sMB_r1BQEVDJzt9QUMnO31BcgRAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s308779",
+        "SeoName": "Navidad Latina",
+        "CleanPath": "/radio/Navidad-Latina-s308779/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s308779",
+       "Title": "Radio Navidad",
+       "Path": "radio",
+       "CleanPath": "/radio/Navidad-Latina-s308779/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s308781",
+     "Index": 8,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s308781/images/logod.jpg?t=639320114160000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Rock Holiday",
+     "Title": "Rock Holiday",
+     "Subtitle": "Rock Your Christmas",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 3667,
+       "GuideId": "s308781",
+       "FollowText": "3.7K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s308781",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfBqp",
+       "ShareText": "Listen to Rock Holiday on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s308781?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwgACAABAAEAW1sMB_r1BQEVDJzt9QUMnO31BckRAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s308781",
+        "SeoName": "Rock Holiday",
+        "CleanPath": "/radio/Rock-Holiday-s308781/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s308781",
+       "Title": "Rock Holiday",
+       "Path": "radio",
+       "CleanPath": "/radio/Rock-Holiday-s308781/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s308776",
+     "Index": 9,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s308776/images/logod.jpg?t=639283044470000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Kids Christmas",
+     "Title": "Kids Christmas",
+     "Subtitle": "Christmas favorites for the little ones",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 3469,
+       "GuideId": "s308776",
+       "FollowText": "3.5K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s308776",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfBqk",
+       "ShareText": "Listen to Kids Christmas on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s308776?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwkACQABAAEAW1sMB_r1BQEVDJzt9QUMnO31BcoRAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s308776",
+        "SeoName": "Kids Christmas",
+        "CleanPath": "/radio/Kids-Christmas-s308776/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s308776",
+       "Title": "Kids Christmas",
+       "Path": "radio",
+       "CleanPath": "/radio/Kids-Christmas-s308776/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s335440",
+     "Index": 10,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s335440/images/logod.jpg?t=639283025400000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Christmas Hits",
+     "Title": "Christmas Hits",
+     "Subtitle": "Christmas favorites to soundtrack the season",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 2716,
+       "GuideId": "s335440",
+       "FollowText": "2.7K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s335440",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfImo",
+       "ShareText": "Listen to Christmas Hits on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s335440?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwoACgABAAEAW1sMB_r1BQEVDJzt9QUMnO31BdhzAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s335440",
+        "SeoName": "Christmas Hits",
+        "CleanPath": "/radio/Christmas-Hits-s335440/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s335440",
+       "Title": "Christmas Hits",
+       "Path": "radio",
+       "CleanPath": "/radio/Christmas-Hits-s335440/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s335444",
+     "Index": 11,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s335444/images/logod.jpg?t=638664190850000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Christmas Standards",
+     "Title": "Christmas Standards",
+     "Subtitle": "Classic Christmas songs everyone knows",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 2765,
+       "GuideId": "s335444",
+       "FollowText": "2.8K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s335444",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfIms",
+       "ShareText": "Listen to Christmas Standards on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s335444?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwsACwABAAEAW1sMB_r1BQEVDJzt9QUMnO31BdlzAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s335444",
+        "SeoName": "Christmas Standards",
+        "CleanPath": "/radio/Christmas-Standards-s335444/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s335444",
+       "Title": "Christmas Classics",
+       "Path": "radio",
+       "CleanPath": "/radio/Christmas-Standards-s335444/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s335446",
+     "Index": 12,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s335446/images/logod.jpg?t=639283046270000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Country Holiday",
+     "Title": "Country Holiday",
+     "Subtitle": "Country Christmas is your home for the holidays",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 525,
+       "GuideId": "s335446",
+       "FollowText": "525 Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s335446",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfImu",
+       "ShareText": "Listen to Country Holiday on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s335446?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwwADAABAAEAW1sMB_r1BQEVDJzt9QUMnO31BdpzAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s335446",
+        "SeoName": "Country Holiday",
+        "CleanPath": "/radio/Country-Holiday-s335446/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s335446",
+       "Title": "Country Holiday",
+       "Path": "radio",
+       "CleanPath": "/radio/Country-Holiday-s335446/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s335448",
+     "Index": 13,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s335448/images/logod.jpg?t=638664190890000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Christmas Jazz",
+     "Title": "Christmas Jazz",
+     "Subtitle": "The smoothest Christmas soundtrack",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 1376,
+       "GuideId": "s335448",
+       "FollowText": "1.4K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s335448",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfImw",
+       "ShareText": "Listen to Christmas Jazz on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s335448?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAw0ADQABAAEAW1sMB_r1BQEVDJzt9QUMnO31BdtzAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s335448",
+        "SeoName": "Christmas Jazz",
+        "CleanPath": "/radio/Christmas-Jazz-s335448/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s335448",
+       "Title": "Christmas Jazz",
+       "Path": "radio",
+       "CleanPath": "/radio/Christmas-Jazz-s335448/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s335450",
+     "Index": 14,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s335450/images/logod.jpg?t=639283047570000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Classical Christmas",
+     "Title": "Classical Christmas",
+     "Subtitle": "Classical Christmas from around the world",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 1429,
+       "GuideId": "s335450",
+       "FollowText": "1.4K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s335450",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfImy",
+       "ShareText": "Listen to Classical Christmas on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s335450?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAw4ADgABAAEAW1sMB_r1BQEVDJzt9QUMnO31BdxzAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s335450",
+        "SeoName": "Classical Christmas",
+        "CleanPath": "/radio/Classical-Christmas-s335450/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s335450",
+       "Title": "Classical Christmas",
+       "Path": "radio",
+       "CleanPath": "/radio/Classical-Christmas-s335450/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": false,
+   "IsDescriptionVisible": false
+  },
+  {
+   "ContainerId": "c100006182",
+   "Style": "Collections",
+   "GuideId": "c100006182",
+   "Index": 2,
+   "Type": "Container",
+   "ContainerType": "CategoryRollup",
+   "AccessibilityTitle": "Featured Collections",
+   "Title": "Featured Collections",
+   "Subtitle": "",
+   "Presentation": {
+    "RowCount": 1,
+    "Layout": "Gallery"
+   },
+   "Children": [
+    {
+     "GuideId": "c100003228",
+     "Index": 1,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/c100003228/images/logod.jpg?t=639295766050000000",
+     "AccessibilityTitle": "Hear The Holidays",
+     "Title": "Hear The Holidays",
+     "Description": "Get into the holiday spirit with our ultimate collection of Christmas music! Enjoy classic Christmas carols, festive songs, and joyful holiday tunes for a merry season. Perfect for your Christmas party, family gathering, or cozy holiday atmosphere.",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/c100003228?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwEAAQACAAIAW1sMB_r1BQEVDCb59QUMJvn1Ba5nAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100003228",
+        "SeoName": "Stream Hear The Holidays",
+        "CleanPath": "/radio/Stream-Hear-The-Holidays-c100003228/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "c100003228",
+       "Url": "https://api.radiotime.com/categories/c100003228?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BhUVAwEAAQACAAIAW1sMB_r1BQEVDCb59QUMJvn1Ba5nAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100003228",
+        "SeoName": "Stream Hear The Holidays",
+        "CleanPath": "/radio/Stream-Hear-The-Holidays-c100003228/",
+        "RequestType": "Browse"
+       }
+      },
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 201,
+       "GuideId": "c100003228",
+       "FollowText": "201 Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "https://tunein.com/radio/category-c100003228",
+       "ShareText": "Check out Hear The Holidays on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "Get into the holiday spirit with our ultimate collection of Christmas music! Enjoy classic Christmas carols, festive songs, and joyful holiday tunes for a merry season. Perfect for your Christmas party, family gathering, or cozy holiday atmosphere.",
+       "Breadcrumb": [],
+       "GuideId": "c100003228",
+       "Title": "Stream Hear The Holidays",
+       "Path": "radio",
+       "CleanPath": "/radio/Stream-Hear-The-Holidays-c100003228/",
+       "Keywords": ""
+      }
+     }
+    },
+    {
+     "GuideId": "c100001626",
+     "Index": 2,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/c100001626/images/logod.png?t=639233700590000000",
+     "AccessibilityTitle": "TuneIn's Exclusive Music Stations",
+     "Title": "TuneIn's Exclusive Music Stations",
+     "Description": "",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/c100001626?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwIAAgACAAIAW1sMB_r1BQEVDCb59QUMJvn1BRSKAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100001626",
+        "SeoName": "Stream TuneIn's Exclusive Music Stations",
+        "CleanPath": "/radio/Stream-TuneIns-Exclusive-Music-Stations-c100001626/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "c100001626",
+       "Url": "https://api.radiotime.com/categories/c100001626?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BhUVAwIAAgACAAIAW1sMB_r1BQEVDCb59QUMJvn1BRSKAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100001626",
+        "SeoName": "Stream TuneIn's Exclusive Music Stations",
+        "CleanPath": "/radio/Stream-TuneIns-Exclusive-Music-Stations-c100001626/",
+        "RequestType": "Browse"
+       }
+      },
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 0,
+       "GuideId": "c100001626",
+       "FollowText": "0 Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "https://tunein.com/radio/category-c100001626",
+       "ShareText": "Check out TuneIn's Exclusive Music Stations on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "",
+       "Breadcrumb": [],
+       "GuideId": "c100001626",
+       "Title": "Stream TuneIn's Exclusive Music Stations",
+       "Path": "radio",
+       "CleanPath": "/radio/Stream-TuneIns-Exclusive-Music-Stations-c100001626/",
+       "Keywords": ""
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true
+  },
+  {
+   "ContainerId": "c100006179",
+   "Style": "LeftAlignedTextContainer",
+   "GuideId": "c100006179",
+   "Index": 3,
+   "Type": "Container",
+   "ContainerType": "CategoryRollup",
+   "AccessibilityTitle": "TuneIn Spotlight",
+   "Title": "TuneIn Spotlight",
+   "Subtitle": "",
+   "Presentation": {
+    "RowCount": 1,
+    "Layout": "Gallery"
+   },
+   "Children": [
+    {
+     "Style": "GalleryLeftAlignedItemText",
+     "GuideId": "s297990",
+     "Index": 1,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s297990/images/logod.png?t=638987818810000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "MS NOW",
+     "Title": "MS NOW",
+     "Subtitle": "The Briefing with Jen Psaki",
+     "Description": "MS NOW is a premier destination for breaking news and best-in-class opinion journalism, reaching diverse audiences across cable, online, social, and audio. MS NOW is an essential part of millions of Americans’ daily lives, commanding one of the most...",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 505848,
+       "GuideId": "s297990",
+       "FollowText": "505.8K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s297990",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfyCm",
+       "ShareText": "Listen to The Briefing with Jen Psaki on MS NOW on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s297990?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwEAAQADAAMAW1sMB_r1BQEVDCP59QUMI_n1BaRBAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s297990",
+        "SeoName": "MS NOW",
+        "CleanPath": "/radio/MS-NOW-s297990/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s297990",
+       "Title": "MS NOW Live Streaming",
+       "Path": "radio",
+       "CleanPath": "/radio/MS-NOW-s297990/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": true
+      }
+     }
+    },
+    {
+     "Style": "GalleryLeftAlignedItemText",
+     "GuideId": "s322998",
+     "Index": 2,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s322998/images/logod.jpg?t=638151675980000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "CNN Originals",
+     "Title": "CNN Originals",
+     "Subtitle": "History and Politics: American Dynasties - The Kennedys",
+     "Description": "Now, TuneIn listeners can experience CNN’s award-winning documentaries and trailblazing series on TuneIn’s non-stop streaming ‘CNN Originals’ station. CNN Originals includes a catalog of series, specials, and news stories from CNN Originals and HLN...",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 11191,
+       "GuideId": "s322998",
+       "FollowText": "11.2K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s322998",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfE7I",
+       "ShareText": "Listen to History and Politics: American Dynasties - The Kennedys on CNN Originals on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s322998?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwIAAgADAAMAW1sMB_r1BQEVDCP59QUMI_n1BRFPAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s322998",
+        "SeoName": "CNN Originals",
+        "CleanPath": "/radio/CNN-Originals-s322998/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s322998",
+       "Title": "CNN Radio Live",
+       "Path": "radio",
+       "CleanPath": "/radio/CNN-Originals-s322998/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true
+  },
+  {
+   "ContainerId": "c100005760",
+   "Style": "LeftAlignedTextContainer",
+   "GuideId": "c100005760",
+   "Index": 4,
+   "Type": "Container",
+   "ContainerType": "CategoryRollup",
+   "AccessibilityTitle": "Only On TuneIn",
+   "Title": "Only On TuneIn",
+   "Subtitle": "",
+   "Presentation": {
+    "RowCount": 1,
+    "Layout": "Gallery"
+   },
+   "Children": [
+    {
+     "Style": "GalleryLeftAlignedItemText",
+     "GuideId": "s242677",
+     "Index": 1,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s242677/images/logod.jpg?t=637584263260000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Today's Hits",
+     "Title": "Today's Hits",
+     "Subtitle": "The chart-topping hits you love, updated every single day",
+     "Description": "Today's Hits is the pulse of popular music's beating heart. We’re curating the hottest new songs from some of today’s most exciting artists in pop, EDM, hip hop, and so many more. Follow every new song climbing up the charts, along with 24/7 hits from...",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 364302,
+       "GuideId": "s242677",
+       "FollowText": "364.3K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s242677",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfked",
+       "ShareText": "Listen to Today's Hits on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s242677?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwEAAQAEAAQAW1sMB_r1BQEVDID39QUMgPf1BbhBAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s242677",
+        "SeoName": "Today's Hits",
+        "CleanPath": "/todays-hits/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s242677",
+       "Title": "Today's Hits | Free Music Radio",
+       "Path": "radio",
+       "CleanPath": "/todays-hits/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "Style": "GalleryLeftAlignedItemText",
+     "GuideId": "s249973",
+     "Index": 2,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s249973/images/logod.jpg?t=637584260810000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Smooth Jazz",
+     "Title": "Smooth Jazz",
+     "Subtitle": "Smooth, instrumental jazz classics to fill your day with easy listening",
+     "Description": "Smooth Jazz is more than just jazz—it’s a whole vibe. The perfect way to set the tone for anyone who loves easy listening, our Smooth Jazz station can just play on repeat all down long. So sit down and relax, and we’ll deliver downtempo instrumental...",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 204990,
+       "GuideId": "s249973",
+       "FollowText": "205.0K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s249973",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfl7T",
+       "ShareText": "Listen to Smooth Jazz on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s249973?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwIAAgAEAAQAW1sMB_r1BQEVDID39QUMgPf1BewCAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s249973",
+        "SeoName": "Smooth Jazz",
+        "CleanPath": "/radio/Smooth-Jazz-s249973/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s249973",
+       "Title": "Smooth Jazz Radio",
+       "Path": "radio",
+       "CleanPath": "/radio/Smooth-Jazz-s249973/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true
+  },
+  {
+   "ContainerId": "c100005998",
+   "Style": "LeftAlignedTextContainer",
+   "GuideId": "c100005998",
+   "Index": 5,
+   "Type": "Container",
+   "ContainerType": "CategoryRollup",
+   "AccessibilityTitle": "Top Podcasts",
+   "Title": "Top Podcasts",
+   "Subtitle": "",
+   "Presentation": {
+    "RowCount": 1,
+    "Layout": "Gallery"
+   },
+   "Children": [
+    {
+     "GuideId": "p295446",
+     "Index": 1,
+     "Type": "Program",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/p295446/images/logod.png?t=638853589160000000",
+     "AccessibilityTitle": "Stuff You Should Know",
+     "Title": "Stuff You Should Know",
+     "Subtitle": "If you've ever wanted to know about champagne, satanism, the Stonewall Uprising, chaos theory, LSD, El Nino, true crime and Rosa Parks, then look no further. Josh and Chuck have you covered.",
+     "Description": "If you've ever wanted to know about champagne, satanism, the Stonewall Uprising, chaos theory, LSD, El Nino, true crime and Rosa Parks, then look no further. Josh and Chuck have you covered.",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 207548,
+       "GuideId": "p295446",
+       "FollowText": "207.5K Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/pfxXk",
+       "ShareText": "Listen to Stuff You Should Know on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/p295446?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwEAAQAFAAUAW1sMB_r1BQEVDG749QUMbvj1BVsxAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "p295446",
+        "SeoName": "Stuff You Should Know",
+        "CleanPath": "/podcasts/Science-Podcasts/Stuff-You-Should-Know-p295446/",
+        "RequestType": "Profile"
+       }
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": false,
+       "StartTime": "2026-12-24T10:00:00",
+       "GuideId": "t589137384",
+       "SubscriptionRequired": false,
+       "CanCast": true
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Profile"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "Description": "",
+       "GuideId": "p295446",
+       "Title": "Stuff You Should Know",
+       "Path": "podcasts/Science Podcasts",
+       "CleanPath": "/podcasts/Science-Podcasts/Stuff-You-Should-Know-p295446/"
+      },
+      "ContentInfo": {
+       "Type": "Podcast",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "p946961",
+     "Index": 2,
+     "Type": "Program",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/p946961/images/logod.png?t=639053900260000000",
+     "AccessibilityTitle": "Pod Save America",
+     "Title": "Pod Save America",
+     "Subtitle": "Pod Save America is a no-b******t conversation about politics hosted by former Obama aides Jon Favreau, Jon Lovett, Dan Pfeiffer, and Tommy Vietor. It cuts through the noise to break down the week’s news and helps people figure out what matters and...",
+     "Description": "Pod Save America is a no-b******t conversation about politics hosted by former Obama aides Jon Favreau, Jon Lovett, Dan Pfeiffer, and Tommy Vietor. It cuts through the noise to break down the week’s news and helps people figure out what matters and...",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 57166,
+       "GuideId": "p946961",
+       "FollowText": "57.2K Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/pihrD",
+       "ShareText": "Listen to Pod Save America on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/p946961?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwIAAgAFAAUAW1sMB_r1BQEVDG749QUMbvj1BVwxAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "p946961",
+        "SeoName": "Pod Save America",
+        "CleanPath": "/podcasts/News--Politics-Podcasts/Pod-Save-America-p946961/",
+        "RequestType": "Profile"
+       }
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": false,
+       "StartTime": "2026-12-20T10:55:00",
+       "GuideId": "t588797675",
+       "SubscriptionRequired": false,
+       "CanCast": true
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Profile"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "Description": "Four former aides to President Obama—Jon Favreau, Jon Lovett, Dan Pfeiffer, and Tommy Vietor—are joined by journalists, politicians, activists, and more in the Pod Save America podcast. Together, they cut through the noise to break down the week’s news, and help people figure out what matters and how they can help in each episode of Pod Save America. Text us questions and comments: (323) 405-9944. New Pod Save America episodes uploaded Mondays and Thursdays. To listen to previous Pod Save America podcasts, scroll down and select the episode you would like to play.",
+       "GuideId": "p946961",
+       "Title": "Pod Save America",
+       "Path": "podcasts/News & Politics Podcasts",
+       "CleanPath": "/podcasts/News--Politics-Podcasts/Pod-Save-America-p946961/"
+      },
+      "ContentInfo": {
+       "Type": "Podcast",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true
+  },
+  {
+   "ContainerId": "c100005513",
+   "Style": "LeftAlignedTextContainer",
+   "GuideId": "c100005513",
+   "Index": 6,
+   "Type": "Container",
+   "ContainerType": "CategoryRollup",
+   "AccessibilityTitle": "iHeartRadio",
+   "Title": "iHeartRadio",
+   "Subtitle": "",
+   "Presentation": {
+    "RowCount": 1,
+    "Layout": "Gallery"
+   },
+   "Children": [
+    {
+     "GuideId": "c100005513",
+     "Index": 1,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/c100005513/images/logod.jpg?t=637631641180000000",
+     "AccessibilityTitle": "iHeartRadio",
+     "Title": "iHeartRadio",
+     "Description": "",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/c100005513?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwEAAQAGAAYAW1sMB_r1BQEVDIn29QUMifb1BVo7AgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100005513",
+        "SeoName": "Stream iHeartRadio",
+        "CleanPath": "/radio/Stream-iHeartRadio-c100005513/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "c100005513",
+       "Url": "https://api.radiotime.com/categories/c100005513?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BhUVAwEAAQAGAAYAW1sMB_r1BQEVDIn29QUMifb1BVo7AgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100005513",
+        "SeoName": "Stream iHeartRadio",
+        "CleanPath": "/radio/Stream-iHeartRadio-c100005513/",
+        "RequestType": "Browse"
+       }
+      },
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 8,
+       "GuideId": "c100005513",
+       "FollowText": "8 Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "https://tunein.com/radio/category-c100005513",
+       "ShareText": "Check out iHeartRadio on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "",
+       "Breadcrumb": [],
+       "GuideId": "c100005513",
+       "Title": "Stream iHeartRadio",
+       "Path": "radio",
+       "CleanPath": "/radio/Stream-iHeartRadio-c100005513/",
+       "Keywords": ""
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true
+  },
+  {
+   "ContainerId": "c100006058",
+   "Style": "LeftAlignedTextContainer",
+   "GuideId": "c100006058",
+   "Index": 7,
+   "Type": "Container",
+   "ContainerType": "CategoryRollup",
+   "AccessibilityTitle": "New & Emerging Broadcasters",
+   "Title": "New & Emerging Broadcasters",
+   "Subtitle": "",
+   "Presentation": {
+    "RowCount": 1,
+    "Layout": "Gallery"
+   },
+   "Children": [
+    {
+     "GuideId": "s323007",
+     "Index": 1,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s323007/images/logod.jpg?t=638128344360000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Psyched! Radio",
+     "Title": "Psyched! Radio",
+     "Subtitle": "Diverse Independent San Francisco Radio.",
+     "Description": "Based in San Francisco, Psyched! Radio produces live shows, DJ nights and films music videos, live performances and short films. Everything we do at Psyched! Radio SF is made possible through the support of our local community, individual donors,...",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 518,
+       "GuideId": "s323007",
+       "FollowText": "518 Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s323007",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfE7R",
+       "ShareText": "Listen to Psyched! Radio on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s323007?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwEAAQAHAAcAW1sMB_r1BQEVDKr49QUMqvj1Be9KAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s323007",
+        "SeoName": "Psyched! Radio",
+        "CleanPath": "/radio/Psyched-Radio-s323007/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s323007",
+       "Title": "Psyched! Radio",
+       "Path": "radio",
+       "CleanPath": "/radio/Psyched-Radio-s323007/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": true
+      }
+     }
+    },
+    {
+     "GuideId": "s322961",
+     "Index": 2,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s322961/images/logod.jpg?t=638097196930000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "MIDDAY MEDITATION RADIO",
+     "Title": "MIDDAY MEDITATION RADIO",
+     "Subtitle": "WELCOME TO MIDDAY MEDITATION RADIO",
+     "Description": "GOSPEL SONGS AND PRAYERS. BIBLE STUDIES, PREACHING AND ONLINE COUNSELLING. Midday Meditation is an affiliate of the Search of life church of god.  In other words midday meditation was birth out of the search of life church of God.  Midday meditation...",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 655,
+       "GuideId": "s322961",
+       "FollowText": "655 Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s322961",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfE67",
+       "ShareText": "Listen to MIDDAY MEDITATION RADIO on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s322961?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwIAAgAHAAcAW1sMB_r1BQEVDKr49QUMqvj1BfFKAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s322961",
+        "SeoName": "MIDDAY MEDITATION RADIO",
+        "CleanPath": "/radio/MIDDAY-MEDITATION-RADIO-s322961/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s322961",
+       "Title": "MIDDAY MEDITATION RADIO",
+       "Path": "radio",
+       "CleanPath": "/radio/MIDDAY-MEDITATION-RADIO-s322961/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": true
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true
+  },
+  {
+   "ContainerId": "c100004472",
+   "GuideId": "c100004472",
+   "Index": 8,
+   "Type": "Container",
+   "ContainerType": "CategoryRollup",
+   "AccessibilityTitle": "What Do You Want To Listen To?",
+   "Title": "What Do You Want To Listen To?",
+   "Subtitle": "",
+   "Presentation": {
+    "RowCount": 1,
+    "Layout": "Gallery"
+   },
+   "Children": [
+    {
+     "GuideId": "c424724",
+     "Index": 1,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/z5340/images/logod.jpg?t=638162255650000000",
+     "AccessibilityTitle": "Music",
+     "Title": "Music",
+     "Description": "Listen to music radio stations any time! Stream free live radio online from any device.",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/c424724?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwEAAQAIAAgAW1sMB_r1BQEVDHjy9QUMePL1BTO9AQAAAAAA",
+       "DestinationInfo": {
+        "Id": "c424724",
+        "SeoName": "Live Stream Music Radio",
+        "CleanPath": "/radio/Live-Stream-Music-Radio-c424724/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "c424724",
+       "Url": "https://api.radiotime.com/categories/c424724?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BhUVAwEAAQAIAAgAW1sMB_r1BQEVDHjy9QUMePL1BTO9AQAAAAAA",
+       "DestinationInfo": {
+        "Id": "c424724",
+        "SeoName": "Live Stream Music Radio",
+        "CleanPath": "/radio/Live-Stream-Music-Radio-c424724/",
+        "RequestType": "Browse"
+       }
+      },
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 790,
+       "GuideId": "c424724",
+       "FollowText": "790 Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "https://tunein.com/radio/category-c424724",
+       "ShareText": "Check out Music on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "Listen to music radio stations any time! Stream free live radio online from any device.",
+       "Breadcrumb": [],
+       "GuideId": "c424724",
+       "Title": "Live Stream Music Radio",
+       "Path": "radio",
+       "CleanPath": "/radio/Live-Stream-Music-Radio-c424724/",
+       "Keywords": ""
+      }
+     }
+    },
+    {
+     "GuideId": "c57922",
+     "Index": 2,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/z5341/images/logod.jpg?t=638162255990000000",
+     "AccessibilityTitle": "News & Talk",
+     "Title": "News & Talk",
+     "Description": "Live stream news radio! Listen to breaking news from CNN, MSNBC, FOX News Radio & more, with TuneIn.",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/c57922?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwIAAgAIAAgAW1sMB_r1BQEVDHjy9QUMePL1BTS9AQAAAAAA",
+       "DestinationInfo": {
+        "Id": "c57922",
+        "SeoName": "Live Stream News Radio",
+        "CleanPath": "/radio/Live-Stream-News-Radio-c57922/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "c57922",
+       "Url": "https://api.radiotime.com/categories/c57922?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BhUVAwIAAgAIAAgAW1sMB_r1BQEVDHjy9QUMePL1BTS9AQAAAAAA",
+       "DestinationInfo": {
+        "Id": "c57922",
+        "SeoName": "Live Stream News Radio",
+        "CleanPath": "/radio/Live-Stream-News-Radio-c57922/",
+        "RequestType": "Browse"
+       }
+      },
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 1130817,
+       "GuideId": "c57922",
+       "FollowText": "1.1M Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "https://tunein.com/radio/category-c57922",
+       "ShareText": "Check out News & Talk on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "Live stream news radio! Listen to breaking news from CNN, MSNBC, FOX News Radio & more, with TuneIn.",
+       "Breadcrumb": [],
+       "GuideId": "c57922",
+       "Title": "Live Stream News Radio",
+       "Path": "radio",
+       "CleanPath": "/radio/Live-Stream-News-Radio-c57922/",
+       "Keywords": ""
+      }
+     }
+    },
+    {
+     "GuideId": "c424726",
+     "Index": 3,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/z5339/images/logod.jpg?t=638162255240000000",
+     "AccessibilityTitle": "Sports",
+     "Title": "Sports",
+     "Description": "Live stream sports radio! Follow your favorite teams and keep up with the latest news and analysis, with TuneIn.",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/c424726?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwMAAwAIAAgAW1sMB_r1BQEVDHjy9QUMePL1BTW9AQAAAAAA",
+       "DestinationInfo": {
+        "Id": "c424726",
+        "SeoName": "Live Stream Sports Radio",
+        "CleanPath": "/radio/Live-Stream-Sports-Radio-c424726/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "c424726",
+       "Url": "https://api.radiotime.com/categories/c424726?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BhUVAwMAAwAIAAgAW1sMB_r1BQEVDHjy9QUMePL1BTW9AQAAAAAA",
+       "DestinationInfo": {
+        "Id": "c424726",
+        "SeoName": "Live Stream Sports Radio",
+        "CleanPath": "/radio/Live-Stream-Sports-Radio-c424726/",
+        "RequestType": "Browse"
+       }
+      },
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 196,
+       "GuideId": "c424726",
+       "FollowText": "196 Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "https://tunein.com/radio/category-c424726",
+       "ShareText": "Check out Sports on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "Live stream sports radio! Follow your favorite teams and keep up with the latest news and analysis, with TuneIn.",
+       "Breadcrumb": [],
+       "GuideId": "c424726",
+       "Title": "Live Stream Sports Radio",
+       "Path": "radio",
+       "CleanPath": "/radio/Live-Stream-Sports-Radio-c424726/",
+       "Keywords": ""
+      }
+     }
+    },
+    {
+     "GuideId": "c100000088",
+     "Index": 4,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/z5342/images/logod.jpg?t=638162256250000000",
+     "AccessibilityTitle": "Podcasts",
+     "Title": "Podcasts",
+     "Description": "Listen to all your favorite podcasts, free on TuneIn. Download the app to listen to the best pods wherever, whenever.",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/c100000088?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwQABAAIAAgAW1sMB_r1BQEVDHjy9QUMePL1BTa9AQAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100000088",
+        "SeoName": "Stream Podcasts",
+        "CleanPath": "/podcasts/Stream-Podcasts-c100000088/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "c100000088",
+       "Url": "https://api.radiotime.com/categories/c100000088?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BhUVAwQABAAIAAgAW1sMB_r1BQEVDHjy9QUMePL1BTa9AQAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100000088",
+        "SeoName": "Stream Podcasts",
+        "CleanPath": "/podcasts/Stream-Podcasts-c100000088/",
+        "RequestType": "Browse"
+       }
+      },
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 13350,
+       "GuideId": "c100000088",
+       "FollowText": "13.4K Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "https://tunein.com/radio/category-c100000088",
+       "ShareText": "Check out Podcasts on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "Listen to all your favorite podcasts, free on TuneIn. Download the app to listen to the best pods wherever, whenever.",
+       "Breadcrumb": [],
+       "GuideId": "c100000088",
+       "Title": "Stream Podcasts",
+       "Path": "podcasts",
+       "CleanPath": "/podcasts/Stream-Podcasts-c100000088/",
+       "Keywords": ""
+      }
+     }
+    },
+    {
+     "GuideId": "v30",
+     "Index": 5,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/z4592/images/logod.jpg?t=638162253100000000",
+     "AccessibilityTitle": "Local",
+     "Title": "Local",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "v30",
+       "Url": "https://api.radiotime.com/categories/v30?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BhUVAwUABQAIAAgAW1sMB_r1BQEVDHjy9QUMePL1Bd5DAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "v30",
+        "SeoName": "Stream Local",
+        "CleanPath": "/radio/Stream-Local-v30/",
+        "RequestType": "Browse"
+       }
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Breadcrumb": [],
+       "GuideId": "v30",
+       "Title": "Stream Local",
+       "Path": "radio",
+       "CleanPath": "/radio/Stream-Local-v30/",
+       "Keywords": ""
+      }
+     }
+    },
+    {
+     "GuideId": "v81",
+     "Index": 6,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/z4593/images/logod.jpg?t=638162253310000000",
+     "AccessibilityTitle": "International",
+     "Title": "International",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "v81",
+       "Url": "https://api.radiotime.com/categories/v81?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BhUVAwYABgAIAAgAW1sMB_r1BQEVDHjy9QUMePL1Bd9DAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "v81",
+        "SeoName": "Stream Regions",
+        "CleanPath": "/radio/Stream-Regions-v81/",
+        "RequestType": "Browse"
+       }
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Breadcrumb": [],
+       "GuideId": "v81",
+       "Title": "Stream Regions",
+       "Path": "radio",
+       "CleanPath": "/radio/Stream-Regions-v81/",
+       "Keywords": ""
+      }
+     }
+    },
+    {
+     "GuideId": "c100006408",
+     "Index": 7,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/z5338/images/logod.jpg?t=638162105820000000",
+     "AccessibilityTitle": "Audiobooks",
+     "Title": "Audiobooks",
+     "Description": "Get started with your favorite classic titles",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/c100006408?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BhUVAwcABwAIAAgAW1sMB_r1BQEVDHjy9QUMePL1BY9RAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100006408",
+        "SeoName": "Stream Audiobooks",
+        "CleanPath": "/radio/Stream-Audiobooks-c100006408/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "c100006408",
+       "Url": "https://api.radiotime.com/categories/c100006408?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BhUVAwcABwAIAAgAW1sMB_r1BQEVDHjy9QUMePL1BY9RAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100006408",
+        "SeoName": "Stream Audiobooks",
+        "CleanPath": "/radio/Stream-Audiobooks-c100006408/",
+        "RequestType": "Browse"
+       }
+      },
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 11,
+       "GuideId": "c100006408",
+       "FollowText": "11 Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "https://tunein.com/radio/category-c100006408",
+       "ShareText": "Check out Audiobooks on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "Get started with your favorite classic titles",
+       "Breadcrumb": [],
+       "GuideId": "c100006408",
+       "Title": "Stream Audiobooks",
+       "Path": "radio",
+       "CleanPath": "/radio/Stream-Audiobooks-c100006408/",
+       "Keywords": ""
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true
+  }
+ ]
+}

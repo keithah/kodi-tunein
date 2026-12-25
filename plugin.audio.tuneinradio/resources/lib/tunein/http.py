@@ -15,7 +15,11 @@ MAX_BYTES = 1024 * 1024
 
 def _read(url: str, timeout: float, limit: Optional[int] = None) -> bytes:
     # Error messages never include the URL: it carries the device serial.
-    if urllib.parse.urlsplit(url).scheme.lower() not in ("http", "https"):
+    try:
+        scheme = urllib.parse.urlsplit(url).scheme.lower()
+    except ValueError:
+        scheme = ""
+    if scheme not in ("http", "https"):
         raise TuneInError("Unsupported web address")
     try:
         with urllib.request.urlopen(urllib.request.Request(url), timeout=timeout) as response:

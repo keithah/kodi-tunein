@@ -1,0 +1,759 @@
+{
+ "Header": {
+  "Title": "Music"
+ },
+ "Items": [
+  {
+   "ContainerId": "c100035096",
+   "Style": "ContainerNoSeeAll",
+   "GuideId": "c100035096",
+   "Index": 1,
+   "Type": "Container",
+   "ContainerType": "CategoryRollup",
+   "AccessibilityTitle": "Music Banners",
+   "Subtitle": "",
+   "Presentation": {
+    "AutoRotationTime": 5,
+    "ExtendedInfoEnabled": false,
+    "Layout": "Carousel"
+   },
+   "Children": [
+    {
+     "GuideId": "c100003228",
+     "Index": 1,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/c100003228/images/logod.jpg?t=639295766050000000",
+     "AccessibilityTitle": "Hear The Holidays",
+     "Presentation": {
+      "Layout": "LandscapeImage"
+     },
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/c100003228?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgcHAwEAAQABAAEAW1sMFHsGAAEHDBhq9gUMGGr2BQR7AgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100003228",
+        "SeoName": "Stream Hear The Holidays",
+        "CleanPath": "/radio/Stream-Hear-The-Holidays-c100003228/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "c100003228",
+       "Url": "https://api.radiotime.com/categories/c100003228?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BgcHAwEAAQABAAEAW1sMFHsGAAEHDBhq9gUMGGr2BQR7AgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100003228",
+        "SeoName": "Stream Hear The Holidays",
+        "CleanPath": "/radio/Stream-Hear-The-Holidays-c100003228/",
+        "RequestType": "Browse"
+       }
+      },
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 201,
+       "GuideId": "c100003228",
+       "FollowText": "201 Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "https://tunein.com/radio/category-c100003228",
+       "ShareText": "Check out Hear The Holidays on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      }
+     },
+     "IsTitleVisible": false,
+     "IsSubtitleVisible": false,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "Get into the holiday spirit with our ultimate collection of Christmas music! Enjoy classic Christmas carols, festive songs, and joyful holiday tunes for a merry season. Perfect for your Christmas party, family gathering, or cozy holiday atmosphere.",
+       "Breadcrumb": [],
+       "GuideId": "c100003228",
+       "Title": "Stream Hear The Holidays",
+       "Path": "radio",
+       "CleanPath": "/radio/Stream-Hear-The-Holidays-c100003228/",
+       "Keywords": ""
+      },
+      "LandscapeImage": {
+       "ImageUrl": "http://cdn-profiles.tunein.com/z8426/images/landscapeg.jpg?t=639295765090000000"
+      }
+     }
+    },
+    {
+     "GuideId": "s363737",
+     "Index": 2,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/z8418/images/logod.png?t=639292739910000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Apple Music Holiday Hits",
+     "Presentation": {
+      "Layout": "LandscapeImage"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 4692,
+       "GuideId": "s363737",
+       "FollowText": "4.7K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s363737",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfPIN",
+       "ShareText": "Listen to Apple Music Holiday Hits on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s363737?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgcHAwIAAgABAAEAW1sMFHsGAAEHDBhq9gUMGGr2BaSSAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s363737",
+        "SeoName": "Apple Music Holiday Hits",
+        "CleanPath": "/radio/Apple-Music-Holiday-Hits-s363737/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": false,
+     "IsSubtitleVisible": false,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Profile"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s363737",
+       "Title": "Apple Music Holiday Hits",
+       "Path": "radio",
+       "CleanPath": "/radio/Apple-Music-Holiday-Hits-s363737/"
+      },
+      "LandscapeImage": {
+       "ImageUrl": "http://cdn-profiles.tunein.com/z8418/images/landscapeg.jpg?t=639304617610000000"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "c100006205",
+     "Index": 3,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/c100006205/images/logod.jpg?t=639033187110000000",
+     "AccessibilityTitle": "Top Calm Radio Stations",
+     "Presentation": {
+      "Layout": "LandscapeImage"
+     },
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/c100006205?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgcHAwMAAwABAAEAW1sMFHsGAAEHDBhq9gUMGGr2BSN8AgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100006205",
+        "SeoName": "Stream Calm Radio",
+        "CleanPath": "/radio/Stream-Calm-Radio-c100006205/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "c100006205",
+       "Url": "https://api.radiotime.com/categories/c100006205?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BgcHAwMAAwABAAEAW1sMFHsGAAEHDBhq9gUMGGr2BSN8AgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c100006205",
+        "SeoName": "Stream Calm Radio",
+        "CleanPath": "/radio/Stream-Calm-Radio-c100006205/",
+        "RequestType": "Browse"
+       }
+      },
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 16,
+       "GuideId": "c100006205",
+       "FollowText": "16 Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "https://tunein.com/radio/category-c100006205",
+       "ShareText": "Check out Calm Radio on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      }
+     },
+     "IsTitleVisible": false,
+     "IsSubtitleVisible": false,
+     "IsDescriptionVisible": false,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "",
+       "Breadcrumb": [],
+       "GuideId": "c100006205",
+       "Title": "Stream Calm Radio",
+       "Path": "radio",
+       "CleanPath": "/radio/Stream-Calm-Radio-c100006205/",
+       "Keywords": ""
+      },
+      "LandscapeImage": {
+       "ImageUrl": "http://cdn-profiles.tunein.com/z5891/images/landscapeg.jpg?t=639016035080000000"
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": false,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true
+  },
+  {
+   "ContainerId": "c100001626",
+   "GuideId": "c100001626",
+   "Index": 2,
+   "Type": "Container",
+   "ContainerType": "CategoryRollup",
+   "AccessibilityTitle": "TuneIn Exclusive Music Stations",
+   "Title": "TuneIn Exclusive Music Stations",
+   "Subtitle": "",
+   "Presentation": {
+    "RowCount": 1,
+    "Layout": "Gallery"
+   },
+   "Children": [
+    {
+     "GuideId": "s242677",
+     "Index": 1,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s242677/images/logod.jpg?t=637584263260000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Today's Hits",
+     "Title": "Today's Hits",
+     "Subtitle": "The chart-topping hits you love, updated every single day",
+     "Description": "Today's Hits is the pulse of popular music's beating heart. We’re curating the hottest new songs from some of today’s most exciting artists in pop, EDM, hip hop, and so many more. Follow every new song climbing up the charts, along with 24/7 hits from...",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 364304,
+       "GuideId": "s242677",
+       "FollowText": "364.3K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s242677",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfked",
+       "ShareText": "Listen to Today's Hits on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s242677?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgcHAwEAAQACAAIAW1sMFHsGAAEHDFrn9QUMWuf1BfGGAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s242677",
+        "SeoName": "Today's Hits",
+        "CleanPath": "/todays-hits/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s242677",
+       "Title": "Today's Hits | Free Music Radio",
+       "Path": "radio",
+       "CleanPath": "/todays-hits/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s249994",
+     "Index": 2,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s249994/images/logod.jpg?t=639155934760000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Classic Rock Hits",
+     "Title": "Classic Rock Hits",
+     "Subtitle": "Turn it up to 11 with the biggest anthems from Classic Rock's Golden Age",
+     "Description": "Nothing hits quite like Classic Rock from the golden age. Turn the volume up to 11 with the classic hits of the 60’s, 70’s, and 80’s. We’re talking high-energy, high-octane hits from Led Zeppelin, Pink Floyd, AC/DC, Queen, Tom Petty, Guns N' Roses,...",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 311684,
+       "GuideId": "s249994",
+       "FollowText": "311.7K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s249994",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sfl8e",
+       "ShareText": "Listen to Classic Rock Hits on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s249994?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgcHAwIAAgACAAIAW1sMFHsGAAEHDFrn9QUMWuf1BfKGAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s249994",
+        "SeoName": "Classic Rock Hits",
+        "CleanPath": "/radio/Classic-Rock-Hits-s249994/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s249994",
+       "Title": "Classic Rock Music",
+       "Path": "radio",
+       "CleanPath": "/radio/Classic-Rock-Hits-s249994/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": false
+      }
+     }
+    },
+    {
+     "GuideId": "s224628",
+     "Index": 3,
+     "Type": "Station",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/s224628/images/logod.jpg?t=637601532950000000",
+     "HeroHeader": false,
+     "AccessibilityTitle": "Country Roads",
+     "Title": "Country Roads",
+     "Subtitle": "Find some Southern Hospitality with a homey mix of country hits and classics",
+     "Description": "If Country music is your jam, then buckle up for a trip down TuneIn’s Country Roads. This is the #1 station for today's biggest country music hits, from Carrie Underwood and Jason Aldean to Florida Georgia Line and Lady A. On this station all paths...",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 189640,
+       "GuideId": "s224628",
+       "FollowText": "189.6K Favorites"
+      },
+      "Play": {
+       "CanPlay": true,
+       "IsLive": true,
+       "GuideId": "s224628",
+       "SubscriptionRequired": false,
+       "CanCast": true,
+       "ScrollableNowPlaying": false
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "http://tun.in/sffw6",
+       "ShareText": "Listen to Country Roads on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      },
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/s224628?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgcHAwMAAwACAAIAW1sMFHsGAAEHDFrn9QUMWuf1Bf2GAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "s224628",
+        "SeoName": "Country Roads",
+        "CleanPath": "/countryroads/",
+        "RequestType": "Profile"
+       }
+      },
+      "Embed": {
+       "CanEmbed": true,
+       "CanEmbedTwitterAudioCard": false,
+       "CanEmbedTwitterPlayerCard": false
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Play"
+      },
+      "LongPress": {
+       "ActionName": "Menu"
+      }
+     },
+     "Properties": {
+      "SEOInfo": {
+       "GuideId": "s224628",
+       "Title": "Country Roads",
+       "Path": "radio",
+       "CleanPath": "/countryroads/"
+      },
+      "ContentInfo": {
+       "Type": "Station",
+       "IsPremium": false,
+       "IsBoostStation": true
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true,
+   "ContainerNavigation": {
+    "Type": "Browse",
+    "Title": "More",
+    "Url": "https://api.radiotime.com/categories/c100001626?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BgcHAAIAAgAAAAAAW1sMFHsGAAEHDFrn9QUMWuf1BQ",
+    "DestinationInfo": {
+     "Id": "c100001626",
+     "SeoName": "Stream TuneIn's Exclusive Music Stations",
+     "RequestType": "Browse"
+    }
+   }
+  },
+  {
+   "ContainerId": "c100002964",
+   "Style": "GalleryTwoRowContainer",
+   "GuideId": "c100002964",
+   "Index": 7,
+   "Type": "Container",
+   "ContainerType": "CategoryRollup",
+   "AccessibilityTitle": "Top Music Genres",
+   "Title": "Top Music Genres",
+   "Subtitle": "",
+   "Presentation": {
+    "RowCount": 2,
+    "Layout": "Gallery"
+   },
+   "Children": [
+    {
+     "Style": "GalleryCircleCenterTextItems",
+     "GuideId": "c57940",
+     "Index": 1,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/z882/images/logod.jpg?t=638145906710000000",
+     "AccessibilityTitle": "Country",
+     "Title": "Country",
+     "Description": "Listen to your favorite Country Music free on TuneIn! Stream Country Music radio stations online from any device.",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/c57940?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgcHAwEAAQAHAAcAW1sMFHsGAAEHDJTs9QUMlOz1BTtZAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c57940",
+        "SeoName": "Stream Country",
+        "CleanPath": "/radio/Stream-Country-c57940/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "c57940",
+       "Url": "https://api.radiotime.com/categories/c57940?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BgcHAwEAAQAHAAcAW1sMFHsGAAEHDJTs9QUMlOz1BTtZAgAAAAAA",
+       "DestinationInfo": {
+        "Id": "c57940",
+        "SeoName": "Stream Country",
+        "CleanPath": "/radio/Stream-Country-c57940/",
+        "RequestType": "Browse"
+       }
+      },
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 1048183,
+       "GuideId": "c57940",
+       "FollowText": "1.0M Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "https://tunein.com/radio/category-c57940",
+       "ShareText": "Check out Country on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "Listen to your favorite Country Music free on TuneIn! Stream Country Music radio stations online from any device.",
+       "Breadcrumb": [],
+       "GuideId": "c57940",
+       "Title": "Stream Country",
+       "Path": "radio",
+       "CleanPath": "/radio/Stream-Country-c57940/",
+       "Keywords": ""
+      }
+     }
+    },
+    {
+     "Style": "GalleryCircleCenterTextItems",
+     "GuideId": "c57943",
+     "Index": 2,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/z887/images/logod.jpg?t=638145901290000000",
+     "AccessibilityTitle": "Top 40 & Pop",
+     "Title": "Top 40 & Pop",
+     "Description": "Listen to your favorite Top 40 & Pop music free on TuneIn! Stream Top 40 & Pop music radio stations online from any device.",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/c57943?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgcHAwIAAgAHAAcAW1sMFHsGAAEHDJTs9QUMlOz1BYU_AQAAAAAA",
+       "DestinationInfo": {
+        "Id": "c57943",
+        "SeoName": "Top 40 & Pop Music | Free Internet Radio | TuneIn",
+        "CleanPath": "/radio/Top-40--Pop-Music--Free-Internet-Radio--TuneIn-c57943/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "c57943",
+       "Url": "https://api.radiotime.com/categories/c57943?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BgcHAwIAAgAHAAcAW1sMFHsGAAEHDJTs9QUMlOz1BYU_AQAAAAAA",
+       "DestinationInfo": {
+        "Id": "c57943",
+        "SeoName": "Top 40 & Pop Music | Free Internet Radio | TuneIn",
+        "CleanPath": "/radio/Top-40--Pop-Music--Free-Internet-Radio--TuneIn-c57943/",
+        "RequestType": "Browse"
+       }
+      },
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 1420597,
+       "GuideId": "c57943",
+       "FollowText": "1.4M Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "https://tunein.com/radio/category-c57943",
+       "ShareText": "Check out Top 40 & Pop Music on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "Listen to your favorite Top 40 & Pop music free on TuneIn! Stream Top 40 & Pop music radio stations online from any device.",
+       "Breadcrumb": [],
+       "GuideId": "c57943",
+       "Title": "Top 40 & Pop Music | Free Internet Radio | TuneIn",
+       "Path": "radio",
+       "CleanPath": "/radio/Top-40--Pop-Music--Free-Internet-Radio--TuneIn-c57943/",
+       "Keywords": ""
+      }
+     }
+    },
+    {
+     "Style": "GalleryCircleCenterTextItems",
+     "GuideId": "c57951",
+     "Index": 3,
+     "Type": "Category",
+     "ContainerType": "Undefined",
+     "Image": "http://cdn-profiles.tunein.com/z883/images/logod.jpg?t=638145902070000000",
+     "AccessibilityTitle": "Rock",
+     "Title": "Rock",
+     "Description": "Listen to your favorite Rock music free on TuneIn! Stream Rock music radio stations online from any device.",
+     "Presentation": {
+      "SupportsSubtitle": true,
+      "Layout": "SquareTile"
+     },
+     "Actions": {
+      "Profile": {
+       "CanViewProfile": true,
+       "Url": "https://api.radiotime.com/profiles/c57951?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&itemToken=BgcHAwMAAwAHAAcAW1sMFHsGAAEHDJTs9QUMlOz1BYc_AQAAAAAA",
+       "DestinationInfo": {
+        "Id": "c57951",
+        "SeoName": "Stream Rock",
+        "CleanPath": "/radio/Stream-Rock-c57951/",
+        "RequestType": "Profile"
+       }
+      },
+      "Browse": {
+       "CanBrowse": true,
+       "GuideId": "c57951",
+       "Url": "https://api.radiotime.com/categories/c57951?serial=test-serial&partnerId=RadioTime&formats=mp3%2caac%2cogg%2chls&locale=en&viewModel=False&itemToken=BgcHAwMAAwAHAAcAW1sMFHsGAAEHDJTs9QUMlOz1BYc_AQAAAAAA",
+       "DestinationInfo": {
+        "Id": "c57951",
+        "SeoName": "Stream Rock",
+        "CleanPath": "/radio/Stream-Rock-c57951/",
+        "RequestType": "Browse"
+       }
+      },
+      "Follow": {
+       "CanFollow": true,
+       "IsFollowing": false,
+       "FollowerCount": 1306236,
+       "GuideId": "c57951",
+       "FollowText": "1.3M Favorites"
+      },
+      "Share": {
+       "CanShare": true,
+       "ShareUrl": "https://tunein.com/radio/category-c57951",
+       "ShareText": "Check out Rock on TuneIn",
+       "CanShareOnFacebook": true,
+       "CanShareOnTwitter": true
+      }
+     },
+     "IsTitleVisible": true,
+     "IsSubtitleVisible": true,
+     "IsDescriptionVisible": true,
+     "Behaviors": {
+      "Default": {
+       "ActionName": "Browse"
+      }
+     },
+     "Properties": {
+      "Logo": {
+       "IsAlbumArt": false
+      },
+      "SEOInfo": {
+       "Description": "Listen to your favorite Rock music free on TuneIn! Stream Rock music radio stations online from any device.",
+       "Breadcrumb": [],
+       "GuideId": "c57951",
+       "Title": "Stream Rock",
+       "Path": "radio",
+       "CleanPath": "/radio/Stream-Rock-c57951/",
+       "Keywords": ""
+      }
+     }
+    }
+   ],
+   "IsTitleVisible": true,
+   "IsSubtitleVisible": true,
+   "IsDescriptionVisible": true
+  }
+ ]
+}

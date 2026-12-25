@@ -1,0 +1,67 @@
+{
+ "Header": {
+  "Title": "KEXP",
+  "Subtitle": "Variety Mix w/ Rotating Hosts"
+ },
+ "Primary": {
+  "GuideId": "s32537",
+  "Image": "http://cdn-profiles.tunein.com/s32537/images/logod.png?t=639331607560000000",
+  "Title": "KEXP",
+  "Subtitle": "Where the music matters"
+ },
+ "Secondary": {
+  "GuideId": "p1360631",
+  "Image": "http://cdn-profiles.tunein.com/s32537/images/logod.png?t=3",
+  "Title": "Variety Mix w/ Rotating Hosts",
+  "Subtitle": "KEXP Radio hand selects all of its music, with expert DJs showcasing both established and emerging bands. Rock is generally a broad term for KEXP, as indie and alternative sounds are often blended with a variety of other genres in an innovative music...",
+  "SecondsLeft": 9744
+ },
+ "BoostPrimary": {
+  "GuideId": "s325776",
+  "Image": "http://cdn-profiles.tunein.com/s325776/images/logod.jpg?t=638380844490000000",
+  "Title": "Switch Indie",
+  "Subtitle": "The alternative to music discovery"
+ },
+ "Donate": {
+  "CanDonate": true,
+  "Text": "Donate to KEXP!",
+  "Url": "https://www.kexp.org/donate"
+ },
+ "Share": {
+  "CanShare": true,
+  "ShareUrl": "http://tun.in/seryR"
+ },
+ "Follow": {
+  "Options": [
+   {
+    "Title": "Favorite Station",
+    "GuideId": "s32537",
+    "IsFollowing": false,
+    "Url": "http://opml.radiotime.com/favorites.ashx?c=add&id=s32537&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en&itemToken=BgwMAAAAAAAAAAAAAAABGX8AAAEMARl_AAABGX8AAA"
+   },
+   {
+    "Title": "Favorite Show",
+    "GuideId": "p1360631",
+    "IsFollowing": false,
+    "Url": "http://opml.radiotime.com/favorites.ashx?c=add&id=p1360631&formats=mp3,aac,ogg,hls&partnerId=RadioTime&serial=test-serial&locale=en&itemToken=BgwMAAAAAAAAAAAAAAABGX8AAAEMAvfCFAAC98IUAA"
+   }
+  ],
+  "IsPreset": false
+ },
+ "Record": {
+  "CanRecord": false
+ },
+ "Classification": {
+  "ContentType": "music",
+  "IsEvent": false,
+  "IsOnDemand": false,
+  "IsFamilyContent": false,
+  "IsMatureContent": false,
+  "GenreId": "g6",
+  "BandId": 2
+ },
+ "Link": {
+  "WebUrl": "https://www.kexp.org/"
+ },
+ "Ttl": 915
+}
