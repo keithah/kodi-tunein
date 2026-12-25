@@ -1,4 +1,5 @@
 """What every screen needs: settings, strings, the client, the store, messages."""
+import functools
 import urllib.parse
 
 import xbmc
@@ -35,13 +36,13 @@ def data_dir() -> str:
     return xbmcvfs.translatePath(addon().getAddonInfo("profile"))
 
 
-def get_client() -> TuneInClient:
+def get_client(timeout: float = 10) -> TuneInClient:
     """Raises OSError if the device id cannot be read or saved."""
     return TuneInClient(
         load_or_create_serial(data_dir()),
         locale=setting("locale").strip() or xbmc.getLanguage(xbmc.ISO_639_1),
         latlon=setting("latlon").strip(),
-        fetch=fetch_json,
+        fetch=functools.partial(fetch_json, timeout=timeout),
     )
 
 

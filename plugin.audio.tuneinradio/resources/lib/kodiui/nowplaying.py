@@ -34,7 +34,7 @@ class NowPlayingUpdater:
         self._away_since = None
         self._pushed = None  # what was published last
         self._path = None  # the item path last given to updateInfoTag
-        self._logo = ""  # the station's picture, from before any update
+        self._logo = None  # the station's picture, read once, before any update
         self._due = 0.0
 
     def run(self) -> None:
@@ -64,12 +64,12 @@ class NowPlayingUpdater:
     def _follow(self) -> bool:
         """True while the TuneIn stream is playing. Clears up after it is gone."""
         window = xbmcgui.Window(HOME_WINDOW)
-        key = (window.getProperty("tunein.guide_id"), window.getProperty("tunein.url"))
+        key = self._resolved(window)
         if key != self._key:
             if self._key[0]:
                 self._clear(NOW_PLAYING)
             self._key, self._played, self._away_since = key, False, None
-            self._path, self._logo = None, ""
+            self._path = self._logo = None
             self.restarted()
         if not key[0]:
             return False
@@ -85,6 +85,15 @@ class NowPlayingUpdater:
         if self._clock() - self._away_since >= grace:
             self._clear(PROPERTIES)
         return False
+
+    @staticmethod
+    def _resolved(window) -> tuple:
+        """What player.publish() wrote. Reads the id again in case it is writing now."""
+        while True:
+            guide_id = window.getProperty("tunein.guide_id")
+            url = window.getProperty("tunein.url")
+            if window.getProperty("tunein.guide_id") == guide_id:
+                return guide_id, url
 
     def _playing_url(self):
         try:
@@ -103,7 +112,7 @@ class NowPlayingUpdater:
         # TuneIn's title is the station's name; its subtitle is the show or track.
         title = now.subtitle or now.title
         item = self._playing_item()
-        if item and not self._logo:
+        if item and self._logo is None:
             self._logo = item.getArt("thumb")
         # Kodi silently ignores the update unless the path is the playing item's,
         # which is the plugin:// URL it was played from, not the stream's.
@@ -115,7 +124,7 @@ class NowPlayingUpdater:
             tag.setArtist(now.title)
         else:  # Kodi 19 has no tag setters
             listitem.setInfo("music", {"title": title, "artist": now.title})
-        image = now.image or self._logo  # the update replaces all the item's art
+        image = now.image or self._logo or ""  # the update replaces all the item's art
         if image:
             listitem.setArt({"thumb": image})
         self._player.updateInfoTag(listitem)

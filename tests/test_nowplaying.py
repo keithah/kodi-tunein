@@ -8,7 +8,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-from kodiui import context
+from kodiui import context, nowplaying, player
 from kodiui.nowplaying import NowPlayingUpdater
 from tunein.models import NowPlaying
 
@@ -173,6 +173,48 @@ def test_a_show_without_a_picture_gets_the_station_one_back(updater, client):
     assert xbmc.updates[-1].art["thumb"] == "https://img.example/logo.png"
 
 
+def test_a_show_picture_is_never_taken_for_the_station_logo(updater, client):
+    resolve()
+    start()
+    xbmc.playing_item.setArt({"thumb": ""})  # a station with no logo of its own
+    updater.tick()  # puts the show's picture on the playing item
+    client.result = NowPlaying("KEXP", "Drive Time")
+    updater.tick()
+    assert window()["tunein.np.image"] == ""
+
+
+def test_a_station_change_while_reading_is_not_paired_with_the_old_id(updater, monkeypatch):
+    resolve()
+    start()
+    updater.tick()
+    read = xbmcgui.Window.getProperty
+    changes = [lambda: player.publish("s999", "http://stream.example/other.mp3")]
+
+    def interrupted(self, key):
+        value = read(self, key)
+        if key == "tunein.guide_id" and changes:
+            changes.pop()()  # player.py runs between the service's two reads
+        return value
+
+    monkeypatch.setattr(xbmcgui.Window, "getProperty", interrupted)
+    updater.tick()
+    assert updater._key == ("s999", "http://stream.example/other.mp3")
+
+
+def test_the_id_is_absent_while_the_url_changes(monkeypatch):
+    resolve()
+    seen = []
+    write = xbmcgui.Window.setProperty
+
+    def spy(self, key, value):
+        write(self, key, value)
+        seen.append((window().get("tunein.guide_id"), window().get("tunein.url")))
+
+    monkeypatch.setattr(xbmcgui.Window, "setProperty", spy)
+    player.publish("s999", "http://new")
+    assert seen == [(None, "http://new"), ("s999", "http://new")]
+
+
 def test_no_now_playing_changes_nothing(updater, client):
     resolve()
     start()
@@ -302,7 +344,13 @@ def test_errors_are_logged_and_the_loop_survives(updater, client, monitor):
 
 def test_service_entry_point(monkeypatch, tmp_path, client):
     monkeypatch.setattr(xbmcvfs, "profile", str(tmp_path))
-    monkeypatch.setattr(context, "get_client", lambda: client)
+    timeouts = []
+
+    def get_client(timeout):
+        timeouts.append(timeout)
+        return client
+
+    monkeypatch.setattr(context, "get_client", get_client)
     waits = []
 
     def wait(self, timeout):
@@ -312,6 +360,22 @@ def test_service_entry_point(monkeypatch, tmp_path, client):
     monkeypatch.setattr(xbmc.Monitor, "waitForAbort", wait)
     resolve()
     start()
-    runpy.run_path(str(SERVICE), run_name="__main__")
+    service = runpy.run_path(str(SERVICE), run_name="__main__")
     assert client.calls == ["s32537"]
+    assert timeouts == [4]  # a hung request must not hold up Kodi's shutdown
     assert window()["tunein.np.title"] == "The Morning Show"
+
+    restarts = []
+    monkeypatch.setattr(nowplaying.NowPlayingUpdater, "restarted", lambda self: restarts.append(1))
+    service["player"].onAVStarted()
+    assert restarts == [1]
+
+
+def test_client_timeout_reaches_the_request(monkeypatch, tmp_path):
+    monkeypatch.setattr(xbmcvfs, "profile", str(tmp_path))
+    timeouts = []
+    monkeypatch.setattr(context, "fetch_json",
+                        lambda url, params, timeout: timeouts.append(timeout) or {})
+    context.get_client(timeout=4).now_playing("s1")
+    context.get_client().now_playing("s1")
+    assert timeouts == [4, 10]

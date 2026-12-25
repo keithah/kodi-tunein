@@ -36,6 +36,17 @@ def _remember(item: Item) -> None:
         context.log("Could not save recents: %s" % error, xbmc.LOGWARNING)
 
 
+def publish(guide_id: str, url: str) -> None:
+    """Tell the service what is playing, and how to know when it no longer is.
+
+    There is no id while the url changes, so an old id never goes with a new url.
+    """
+    window = xbmcgui.Window(HOME_WINDOW)
+    window.clearProperty("tunein.guide_id")
+    window.setProperty("tunein.url", url)
+    window.setProperty("tunein.guide_id", guide_id)
+
+
 def play(handle: int, guide_id: str) -> None:
     try:
         client = context.get_client()
@@ -54,9 +65,6 @@ def play(handle: int, guide_id: str) -> None:
         set_info(listitem, item.title, item.subtitle)
         set_art(listitem, item.image)
     xbmcplugin.setResolvedUrl(handle, True, listitem)
-    # For the service: what is playing, and how to tell when it no longer is.
-    window = xbmcgui.Window(HOME_WINDOW)
-    window.setProperty("tunein.url", url)  # first: the id is what it looks for
-    window.setProperty("tunein.guide_id", guide_id)
+    publish(guide_id, url)
     if item:
         _remember(item)
