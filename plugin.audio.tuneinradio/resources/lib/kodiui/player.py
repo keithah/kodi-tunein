@@ -11,6 +11,9 @@ from . import context
 from .listing import set_art, set_info
 
 HOME_WINDOW = 10000
+POLL_SECONDS = 0.1
+OPEN_SECONDS = 60  # the longest to wait for a stream to open
+QUIET_SECONDS = 3  # with no player for so long, it has failed
 
 
 def fail(handle: int) -> None:
@@ -76,16 +79,76 @@ def play(handle: int, guide_id: str) -> None:
 
 
 def resolve_and_play(guide_id: str, wanted=lambda: True) -> None:
-    """Start playing from the TuneIn interface, unless wanted() has turned false."""
+    """Start playing from the TuneIn interface, unless wanted() has turned false.
+
+    Returns once the stream plays, has failed, or is no longer wanted.
+    """
     try:
-        url, listitem, item = _resolve(guide_id)
+        url, _, item = _resolve(guide_id)
     except TuneInError as error:
         if wanted():
             context.notify(error.message)
         return
     if wanted():
-        xbmc.Player().play(url, listitem, windowed=True)  # not the visualisation
+        already = _is_playing(url)
+        xbmc.Player().play(url, _background_item(url, item), windowed=True)
         _started(guide_id, url, item)
+        _wait_until_open(url, already, wanted)
+
+
+def _background_item(url: str, item) -> xbmcgui.ListItem:
+    """An item that Kodi opens without freezing its interface.
+
+    Kodi's music player connects on the thread that draws the screen and takes the
+    remote; the one for video does not, and plays audio just as well. Without a type,
+    Kodi would first ask the server for it, on that same thread.
+    """
+    listitem = xbmcgui.ListItem(item.title if item else "", path=url)
+    title = item.title if item else ""
+    tag = getattr(listitem, "getVideoInfoTag", lambda: None)()
+    if hasattr(tag, "setTitle"):
+        tag.setTitle(title)
+    else:  # Kodi 19 has no tag setters
+        listitem.setInfo("video", {"title": title})
+    is_hls = url.split("?")[0].lower().endswith(".m3u8")
+    listitem.setMimeType("application/vnd.apple.mpegurl" if is_hls
+                         else "application/octet-stream")
+    listitem.setContentLookup(False)
+    set_art(listitem, item.image if item else "")
+    return listitem
+
+
+def _is_playing(url: str) -> bool:
+    player = xbmc.Player()
+    try:
+        return player.isPlayingAudio() and player.getPlayingFile() == url
+    except RuntimeError:  # it stopped between the two calls
+        return False
+
+
+def _wait_until_open(url: str, already: bool, wanted) -> None:
+    """Keep Kodi's busy dialog, which takes the remote, away until the stream plays.
+
+    already: this url was playing before, so the old playback has to end first.
+    """
+    player, monitor = xbmc.Player(), xbmc.Monitor()
+    quiet = 0  # seconds in which nothing happened
+    for _ in range(int(OPEN_SECONDS / POLL_SECONDS)):
+        if monitor.waitForAbort(POLL_SECONDS) or not wanted():
+            return
+        if xbmc.getCondVisibility("Window.IsActive(busydialog)"):
+            xbmc.executebuiltin("Dialog.Close(busydialog,true)")
+        playing = _is_playing(url)
+        if playing and not already:
+            return
+        if already and not playing:
+            already, quiet = False, 0
+        elif already or not player.isPlaying():
+            quiet += POLL_SECONDS
+        else:
+            quiet = 0
+        if quiet > QUIET_SECONDS:  # it failed, and Kodi has said so; or was very quick
+            return
 
 
 def _started(guide_id: str, url: str, item) -> None:

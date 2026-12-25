@@ -233,3 +233,12 @@ def test_unavailable_streams_are_not_playable(element):
     with pytest.raises(TuneInError) as error:
         resolve(streams, "best")
     assert error.value.message == "No playable stream"
+
+
+def test_schedule_times_are_gmt_whatever_zone_tunein_answers_in():
+    """It answers some devices in their own zone, and says so only in "tz"."""
+    body = [{"text": "Show", "guide_id": "p1", "start": "2026-12-25T01:00:00",
+             "start_utc": "2026-12-25T09:00:00", "tz": "Pacific"}]
+    client = TuneInClient("serial", fetch=lambda url, params: {"head": {"status": "200"},
+                                                               "body": body})
+    assert client.schedule("s1")[0].start == "2026-12-25T09:00:00"

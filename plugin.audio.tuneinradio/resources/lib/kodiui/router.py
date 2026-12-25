@@ -85,9 +85,9 @@ def _profile(handle, id):
 def _schedule(handle, id):
     items = context.get_client().schedule(id)
     for item in items:
-        clock = item.start[11:16]  # "2026-12-25T03:00:00" -> "03:00"
-        if clock:
-            item.title = "%s  %s" % (clock, item.title)
+        times = item.times()
+        if times:
+            item.title = "%s  %s" % (context.clock(times[0]), item.title)
     listing.show(handle, [Shelf("", items)])
 
 

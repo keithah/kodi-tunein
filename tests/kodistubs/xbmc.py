@@ -6,6 +6,7 @@ logs = []  # (message, level)
 builtins = []
 waits = []  # seconds passed to Monitor.waitForAbort
 abort = False
+region_time = "%H:%M:%S"
 playing_file = ""  # "" when nothing is playing
 playing_item = None  # the ListItem of what is playing
 playing_video = False
@@ -33,6 +34,10 @@ def getLanguage(format=ENGLISH_NAME, region=False):
     return "en" if format == ISO_639_1 else "English"
 
 
+def getRegion(id):
+    return {"time": region_time}[id]
+
+
 def getCondVisibility(condition):
     return condition not in hidden
 
@@ -56,6 +61,9 @@ class Player:
 
     def play(self, item="", listitem=None, windowed=False, startpos=-1):
         started.append((item, listitem))
+
+    def isPlaying(self):
+        return bool(playing_file)
 
     def isPlayingAudio(self):
         return bool(playing_file) and not playing_video

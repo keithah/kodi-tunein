@@ -3,7 +3,7 @@ INPUT_ALPHANUM = 0
 ALPHANUM_HIDE_INPUT = 2
 NOTIFICATION_INFO = "info"
 
-answers = {"input": [], "select": [], "yesno": []}
+answers = {"input": [], "select": [], "yesno": [], "contextmenu": []}
 dialogs = []  # (method, args, kwargs)
 notifications = []  # (heading, message)
 progress = []  # (method, args)
@@ -33,6 +33,9 @@ class Dialog:
 
     def select(self, heading, list, autoclose=0, preselect=-1, useDetails=False):
         return _answer("select", (heading, list), {})
+
+    def contextmenu(self, list):
+        return _answer("contextmenu", (list,), {})
 
     def yesno(self, heading, message, nolabel="", yeslabel="", autoclose=0, defaultbutton=0):
         return _answer("yesno", (heading, message), {})
@@ -118,6 +121,9 @@ class ListItem:
     def setLabel(self, label):
         self.label = label
 
+    def getLabel2(self):
+        return self.label2
+
     def getPath(self):
         return self.path
 
@@ -142,6 +148,13 @@ class ListItem:
     def getMusicInfoTag(self):
         return InfoTagMusic(self.info)
 
+    def getVideoInfoTag(self):
+        self.is_video = True
+        return InfoTagMusic(self.info)
+
+    def setMimeType(self, mime_type):
+        self.mime_type = mime_type
+
     def addContextMenuItems(self, items, replaceItems=False):
         self.context.extend(items)
 
@@ -150,10 +163,16 @@ class ListItem:
 
 
 class Control:
-    """A label or a list, whichever the test's window uses it as."""
+    """A label, textbox, picture or list, whichever the test's window uses it as."""
 
     def __init__(self):
-        self.label, self.items, self.position = "", [], 0
+        self.label, self.image, self.items, self.position = "", "", [], 0
+
+    def setText(self, text):
+        self.label = text
+
+    def setImage(self, image):
+        self.image = image
 
     def setLabel(self, label):
         self.label = label
@@ -193,6 +212,14 @@ class WindowXML(Window):
 
     def close(self):
         self.closed = True
+
+
+class WindowXMLDialog(WindowXML):
+    pass
+
+
+def getCurrentWindowId():
+    return 13000
 
 
 class Action:

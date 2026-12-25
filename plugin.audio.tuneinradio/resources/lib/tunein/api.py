@@ -102,7 +102,7 @@ def _item(outline: dict) -> Item:
         browse_url=_without_global_params(url) if url and not playable else "",
         premium=outline.get("key") == "unavailable",
         bitrate=_int(outline.get("bitrate")),
-        start=_str(outline.get("start")),
+        start=_str(outline.get("start_utc") or outline.get("start")),  # in GMT
         duration=_int(outline.get("duration") or outline.get("topic_duration")),
         is_favorite=_bool(outline.get("is_preset")),
     )

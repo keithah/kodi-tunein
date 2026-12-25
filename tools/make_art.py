@@ -176,6 +176,9 @@ ICONS = {
                      line(-0.75, 0, 0.75, 0, 0.06)),
     "account": join(circle(0, -0.38, 0.36),
                     within(circle(0, 0.86, 0.72), box(0, 0.3, 0.8, 0.46))),
+    # A phone, for signing in with a code.
+    "link": join(outline(box(0, 0, 0.42, 0.78, 0.14)), line(-0.1, 0.55, 0.1, 0.55, 0.06)),
+    "close": join(line(-0.5, -0.5, 0.5, 0.5, 0.1), line(-0.5, 0.5, 0.5, -0.5, 0.1)),
     "heart-outline": outline(HEART, 0.07),
     "play": polygon((-0.42, -0.62), (0.68, 0), (-0.42, 0.62)),
     "pause": join(box(-0.28, 0, 0.16, 0.58, 0.05), box(0.28, 0, 0.16, 0.58, 0.05)),

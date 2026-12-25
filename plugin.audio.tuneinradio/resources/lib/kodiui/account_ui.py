@@ -25,7 +25,7 @@ def signin() -> None:
     if choice == 0:
         account = _by_code()
     elif choice == 1:
-        account = _by_password()
+        account = by_password(context.get_client().join)
     else:
         return
     if account:
@@ -64,30 +64,48 @@ def _by_code():
         progress.close()
 
 
-def _by_password():
+def by_password(join):
+    """Ask, then the Account that join(username, password) gives. None if cancelled."""
     dialog = xbmcgui.Dialog()
     dialog.ok(string(30052), string(30057))
     username = dialog.input(string(30059)).strip()
     if not username:
         return None
-    return _join(context.get_client(), username)
-
-
-def _join(client, username: str):
     # The password lives only in this short function and is never logged or saved.
-    password = xbmcgui.Dialog().input(string(30060), option=xbmcgui.ALPHANUM_HIDE_INPUT)
-    return client.join(username, password) if password else None
+    password = dialog.input(string(30060), option=xbmcgui.ALPHANUM_HIDE_INPUT)
+    return join(username, password) if password else None
+
+
+def new_device():
+    """Forget this device's id, and the account with it. Returns a client with a new one."""
+    rotate_serial(context.data_dir())
+    return context.get_client()
 
 
 def signout() -> None:
+    client = context.get_client()
+
+    def leave(may_reset) -> bool:
+        if client.sign_out():
+            return True
+        if not may_reset():
+            return False
+        new_device()
+        return True
+
+    if confirm_signout(leave):
+        xbmc.executebuiltin("Container.Refresh")
+
+
+def confirm_signout(leave) -> bool:
+    """Ask, then sign out with leave(may_reset). True if signed out.
+
+    leave() calls may_reset() if TuneIn keeps the link: a new device id is then the only
+    way out, and the user is told what that loses.
+    """
     dialog = xbmcgui.Dialog()
     if not dialog.yesno(string(30061), string(30062)):
-        return
-    if not context.get_client().sign_out():
-        # TuneIn kept the link; a new device id is the only other way out.
-        if not dialog.yesno(string(30061), string(30063)):
-            notify(string(30064))
-            return
-        rotate_serial(context.data_dir())
-    notify(string(30065))
-    xbmc.executebuiltin("Container.Refresh")
+        return False
+    done = leave(lambda: dialog.yesno(string(30061), string(30063)))
+    notify(string(30065 if done else 30064))
+    return done

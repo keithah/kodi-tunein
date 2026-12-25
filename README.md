@@ -14,16 +14,31 @@ add-ons, from "Open TuneIn interface" in the addon's folder, or with
 `RunScript(plugin.audio.tuneinradio)`.
 
 ![Home while a station plays](docs/screenshots/ui-home-playing.png)
+![A station's page](docs/screenshots/ui-station.png)
+![A podcast's page](docs/screenshots/ui-podcast.png)
+![Search results](docs/screenshots/ui-search.png)
 ![The Music category](docs/screenshots/ui-category.png)
+![Account](docs/screenshots/ui-account.png)
+![Signing in with a code (the code shown is made up)](docs/screenshots/ui-signin.png)
 
 - Left and right move between the sidebar and the cards; back returns to the page
-  before, and closes the interface from the first one.
-- Select plays a station, or opens a category or show. The menu button (`C`) adds or
-  removes a favourite.
-- The bar at the bottom appears while audio plays.
+  before, and closes the interface from the first one. Opening Home clears the pages
+  that back would return to.
+- Select plays a station or an episode, and opens a show or category. Info (`I`) opens
+  the page of a station or show, and the menu button (`C`) offers that and adding or
+  removing the favourite.
+- A station's page has its shows and schedule, a show's page its episodes.
+- Search lists recent searches under "New search".
+- A heart marks favourites on every page. In the bar at the bottom, which appears while
+  audio plays, it adds or removes what plays. TuneIn cannot keep single episodes as
+  favourites, so they have none.
+- Account signs in with a code entered on TuneIn's website, or with a username and
+  password (older accounts). The password is not stored.
+- A page shows at most 12 rows. When TuneIn sends more, the last row has a card for each
+  of the rest.
 
-Station and show pages have no page of their own yet: a show opens as its shelves.
-Signing in uses Kodi's plain dialogs.
+Known limit: after a favourite is added or removed, the Favourites row on Home changes
+only when Home is opened again.
 
 `tools/make_skin.py` writes the skin XML and `tools/make_art.py` the textures. Edit
 those, not what they write.
@@ -41,17 +56,22 @@ In Kodi 21.3, in a throwaway profile under Xvfb:
 - a station and a podcast episode start playing
 - the TuneIn interface, under Estuary: moving between sidebar, rows, grid and bar;
   the sections; search; opening a genre and a show; back; playing from a card;
-  favourites; pause and stop; its skin file loads without errors in Kodi's log
+  favourites; pause and stop; its skin files load without errors in Kodi's log
+- in it, too: station and show pages, schedule, episodes, recent searches, the menu of a
+  card, the hearts, the account page; running it again returns to the open window
 - the sign-in choices, link code and password keyboard appear and can be
-  cancelled
+  cancelled, in the interface and from the folder
+- in the interface, the remote keeps working while a slow station opens, and a dead
+  stream gives Kodi's "Playback failed" message
+- a few HLS stations start playing from the interface
 - with a silent audio device, the background service sets the player's title and
   artist and the `tunein.np.*` window properties, and clears them on stop
 
 ## Not verified
 
-- signing in and signing out: neither was ever completed
+- signing in and signing out: neither was ever completed, so the signed-in account page
+  has only been seen by unit tests
 - `dev_install.sh --real` against a real Kodi profile, and `--link`: never run
-- HLS streams: not deliberately tried
 - the TuneIn interface under any skin but Estuary, with a mouse or touch, and with no
   network (unit tests only)
 - audible output
@@ -119,7 +139,9 @@ The web server stays off, because Kodi cannot limit it to localhost.
 Observed on Kodi 21.3, Flatpak, under Xvfb. Without an audio device, playback was
 checked as far as the player starting and the decoder opening. The service was
 checked with a silent one (`KODI_AE_SINK=ALSA` and `ALSA_CONFIG_PATH` naming a
-file that contains `pcm.default { type null }`). Nothing was heard.
+file that contains `pcm.default { type null }`). Nothing was heard. A null device takes
+sound faster than real time, which makes podcast episodes end within seconds; episodes
+were checked with one that writes to a FIFO read at the normal speed.
 
 **One addon can be both a plugin and a script.** Adding
 `<extension point="xbmc.python.script" library="script.py">` with
@@ -155,8 +177,18 @@ the Program add-ons entry opens the interface, and the Music add-ons entry and
 `Addons.ExecuteAddon` open the plain folder.
 
 **`xbmc.Player().play()` leaves the current window** for the visualisation unless it
-is given `windowed=True`. While a stream opens, Kodi shows its own busy dialog and
-ignores the remote; with a slow station that took about ten seconds.
+is given `windowed=True`.
+
+**Opening a stream can freeze Kodi.** Its music player opens the stream on the
+application thread: until the station answers, nothing is drawn and the remote is dead.
+Kodi's video player opens it in the background, and shows only a busy dialog, which can
+be closed without stopping the playback. Kodi picks the video player for an item with a
+video info tag, and needs a MIME type and `setContentLookup(False)` not to ask the server
+first, also on the application thread. The interface plays this way. Stations played from
+the plain folder still use the music player.
+
+**Schedule times.** `start` in TuneIn's schedule is in a time zone that differs between
+device ids, `start_utc` is always GMT. The addon uses the latter.
 
 **Titles follow the stream.** Kodi replaces the title the addon sets with the
 title the stream sends (ICY), including an empty one; this was seen on BBC

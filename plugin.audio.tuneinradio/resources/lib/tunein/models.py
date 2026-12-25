@@ -1,5 +1,6 @@
 from dataclasses import asdict, dataclass, field
-from typing import List
+from datetime import datetime, timedelta, timezone
+from typing import List, Optional, Tuple
 
 
 class Model:
@@ -25,6 +26,14 @@ class Item(Model):
     bitrate: int = 0
     start: str = ""
     duration: int = 0
+
+    def times(self) -> Optional[Tuple[datetime, datetime]]:
+        """When a scheduled show starts and ends, in local time. TuneIn's times are GMT."""
+        try:
+            start = datetime.fromisoformat(self.start).replace(tzinfo=timezone.utc).astimezone()
+            return start, start + timedelta(seconds=self.duration)
+        except (ValueError, OverflowError):
+            return None
 
 
 @dataclass

@@ -1,5 +1,6 @@
 """What every screen needs: settings, strings, the client, the store, messages."""
 import functools
+import traceback
 import urllib.parse
 
 import xbmc
@@ -9,6 +10,7 @@ import xbmcvfs
 
 from tunein.account import load_or_create_serial
 from tunein.api import TuneInClient
+from tunein.errors import TuneInError
 from tunein.http import fetch_json
 from tunein.store import Store
 
@@ -30,6 +32,13 @@ def setting(key: str) -> str:
 
 def string(string_id: int) -> str:
     return addon().getLocalizedString(string_id)
+
+
+def clock(moment) -> str:
+    """The time of day as Kodi's region settings write it, without seconds."""
+    form = xbmc.getRegion("time").replace(":%S", "")
+    text = moment.strftime(form)
+    return text.lstrip("0") if "%I" in form else text
 
 
 def data_dir() -> str:
@@ -57,3 +66,16 @@ def log(message: str, level: int = xbmc.LOGINFO) -> None:
 def notify(message: str) -> None:
     log(message)
     xbmcgui.Dialog().notification(addon().getAddonInfo("name"), message)
+
+
+def explain(error: Exception) -> str:
+    """What to tell the user about error. Logs what they cannot do anything about."""
+    if isinstance(error, TuneInError):
+        return error.message
+    if isinstance(error, OSError):
+        log("Storage error: %s" % error, xbmc.LOGERROR)
+        return string(30041)
+    # Where it happened, not what it said: a message can quote a URL or input.
+    log("%s\n%s" % (type(error).__name__, "".join(traceback.format_tb(error.__traceback__))),
+        xbmc.LOGERROR)
+    return string(30042)

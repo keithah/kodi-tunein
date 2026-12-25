@@ -308,10 +308,10 @@ def test_station_profile(run_plugin):
     assert xbmcplugin.ended == [(HANDLE, True)]
 
 
-def test_schedule_lists_start_times(run_plugin):
+def test_schedule_lists_start_times(run_plugin, pacific_time):
     run_plugin("schedule", id="s32537")
     url, li, folder = xbmcplugin.items[0]
-    assert li.label == "00:00  Drive Time w/ Evie Stokes"
+    assert li.label == "16:00  Drive Time w/ Evie Stokes"  # TuneIn says 00:00, in GMT
     assert folder and params_of(url) == {"action": "profile", "id": "p1360619"}
 
 

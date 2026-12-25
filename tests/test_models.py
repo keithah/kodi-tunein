@@ -26,3 +26,14 @@ def test_list_defaults_are_not_shared():
     first, second = Profile(ITEM), Profile(ITEM)
     first.shelves.append(SHELF)
     assert second.shelves == []
+
+
+def test_a_shows_times_are_local(pacific_time):
+    show = Item("p1", "Show", "show", start="2026-12-25T03:00:00", duration=5400)
+    start, end = show.times()
+    assert (start.strftime("%d %H:%M"), end.strftime("%d %H:%M")) == ("24 19:00", "24 20:30")
+
+
+@pytest.mark.parametrize("start", ["", "soon", "0001-01-01T00:00:00"])
+def test_a_start_that_makes_no_sense_gives_no_times(start, pacific_time):
+    assert Item("p1", "Show", "show", start=start).times() is None

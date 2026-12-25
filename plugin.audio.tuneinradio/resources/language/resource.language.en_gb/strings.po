@@ -230,3 +230,87 @@ msgstr ""
 msgctxt "#30109"
 msgid "Account"
 msgstr ""
+
+msgctxt "#30110"
+msgid "Station"
+msgstr ""
+
+msgctxt "#30111"
+msgid "Show"
+msgstr ""
+
+msgctxt "#30112"
+msgid "Episode"
+msgstr ""
+
+msgctxt "#30113"
+msgid "Go to this station"
+msgstr ""
+
+msgctxt "#30114"
+msgid "Go to this show"
+msgstr ""
+
+msgctxt "#30115"
+msgid "Go to this episode"
+msgstr ""
+
+msgctxt "#30116"
+msgid "Add to favourites"
+msgstr ""
+
+msgctxt "#30117"
+msgid "In favourites"
+msgstr ""
+
+msgctxt "#30118"
+msgid "On now"
+msgstr ""
+
+msgctxt "#30119"
+msgid "%d min"
+msgstr ""
+
+msgctxt "#30120"
+msgid "Premium"
+msgstr ""
+
+msgctxt "#30121"
+msgid "unofficial"
+msgstr ""
+
+msgctxt "#30122"
+msgid "Sign in to use the favourites in your TuneIn account. Until then, favourites are kept for this device only."
+msgstr ""
+
+msgctxt "#30123"
+msgid "This device uses the favourites in your TuneIn account."
+msgstr ""
+
+msgctxt "#30124"
+msgid "Sign in with a code"
+msgstr ""
+
+msgctxt "#30125"
+msgid "If that page does not accept the code, try tunein.com/pair"
+msgstr ""
+
+msgctxt "#30126"
+msgid "Getting a code…"
+msgstr ""
+
+msgctxt "#30127"
+msgid "Waiting for you to enter the code…"
+msgstr ""
+
+msgctxt "#30128"
+msgid "Use password"
+msgstr ""
+
+msgctxt "#30129"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#30130"
+msgid "Close"
+msgstr ""
