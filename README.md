@@ -313,3 +313,7 @@ the `plugin://` URL, not the stream URL. After a successful update
 `getPlayingFile()` returns that `plugin://` URL too. Titles sent by the stream can
 still override the player's title, so the skinned interface should read the
 `tunein.np.*` properties.
+
+## Licence
+
+MIT, see `LICENSE`.

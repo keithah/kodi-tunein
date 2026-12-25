@@ -14,6 +14,8 @@
     <summary lang="en_GB">Listen to TuneIn radio and podcasts (unofficial)</summary>
     <description lang="en_GB">Browse, search and play stations and podcasts from TuneIn, and manage your favourites. This is an unofficial addon, not made or endorsed by TuneIn.</description>
     <platform>all</platform>
+    <license>MIT</license>
+    <source>https://github.com/keithah/kodi-tunein</source>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
