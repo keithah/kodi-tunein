@@ -11,6 +11,7 @@
   kodi_rpc.py builtin 'Name(args)'    run a Kodi builtin (through the EventServer)
 """
 import codecs
+import inspect
 import json
 import os
 import socket
@@ -56,7 +57,13 @@ def builtin(function):
     payload = b"\x01" + function.encode() + b"\0"  # 1 = run as a builtin
     header = struct.pack(">4sBBHIIHI10x", b"XBMC", 2, 0, 0x0A, 1, 1, len(payload), 0)
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as events:
-        events.sendto(header + payload, ("127.0.0.1", EVENT_PORT))
+        events.connect(("127.0.0.1", EVENT_PORT))
+        events.send(header + payload)
+        events.settimeout(0.2)
+        try:
+            events.recv(1)  # raises if nothing is listening on the port
+        except socket.timeout:
+            pass
 
 
 def enable():
@@ -94,13 +101,22 @@ def main(argv):
     command, args = (argv[0] if argv else ""), argv[1:]
     commands = {"enable": enable, "ls": list_directory, "play": play,
                 "item": playing_item, "window": activate_window, "screenshot": screenshot,
-                "builtin": builtin}
-    if command == "call" and args:
-        result = call(args[0], json.loads(args[1]) if len(args) > 1 else None)
-    elif command in commands:
-        result = commands[command](*args)
-    else:
+                "builtin": builtin, "call": call}
+    if command not in commands:
         sys.exit(__doc__)
+    function = commands[command]
+    try:
+        inspect.signature(function).bind(*args)
+    except TypeError:
+        sys.exit("%s: wrong number of arguments (run without arguments for help)" % command)
+    try:
+        if command == "call" and len(args) > 1:
+            args = [args[0], json.loads(args[1])]
+        result = function(*args)
+    except OSError as error:
+        sys.exit("Cannot talk to Kodi on 127.0.0.1 (is it running?): %s" % error)
+    except (RuntimeError, ValueError) as error:
+        sys.exit("%s: %s" % (command, error))
     print(json.dumps(result, indent=1, ensure_ascii=False))
 
 
