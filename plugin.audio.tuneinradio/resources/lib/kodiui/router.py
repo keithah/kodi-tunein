@@ -12,7 +12,6 @@ from tunein.models import Shelf
 from . import account_ui, context, listing, player
 from .context import ADDON_ID, build_url, notify, string
 
-SCRIPT = "special://home/addons/%s/script.py" % ADDON_ID
 # Root folders after Recents: (string id, what to browse). The same links as
 # TuneIn's own root menu: places are an id, and languages are "lang".
 CATEGORIES = ((30004, {"category": "local"}), (30005, {"category": "music"}),
@@ -99,7 +98,7 @@ def _search(handle, q=""):
         return
     # Ask, then move to a URL that holds the query. Listing the results here would
     # make Kodi ask again every time it refreshed or returned to this folder.
-    q = _ask_query()
+    q = ask_query()
     if handle >= 0:
         xbmcplugin.endOfDirectory(handle, succeeded=False)
     if q:
@@ -110,7 +109,7 @@ def _search(handle, q=""):
         xbmc.executebuiltin("Container.Update(%s)" % build_url("search", q=q))
 
 
-def _ask_query() -> str:
+def ask_query() -> str:
     """What to search for; "" if the user backed out."""
     dialog = xbmcgui.Dialog()
     try:
@@ -150,7 +149,7 @@ COMMANDS = {
     "signin": account_ui.signin,
     "signout": account_ui.signout,
     "clear_history": _clear_history,
-    "open_ui": lambda: xbmc.executebuiltin("RunScript(%s)" % SCRIPT),
+    "open_ui": lambda: xbmc.executebuiltin("RunScript(%s)" % ADDON_ID),
     "noop": lambda: None,
 }
 
@@ -167,7 +166,7 @@ def run(argv: list) -> None:
     try:
         handle = int(argv[1])
     except (IndexError, ValueError):
-        # RunScript(<addon id>) starts the plugin's entry point with no handle.
+        # Run as a file, not through plugin://. (RunScript(<addon id>) runs script.py.)
         xbmc.executebuiltin("ActivateWindow(Music,plugin://%s/,return)" % ADDON_ID)
         return
     params = dict(urllib.parse.parse_qsl(argv[2].lstrip("?")))

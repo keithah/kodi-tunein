@@ -9,13 +9,16 @@ abort = False
 playing_file = ""  # "" when nothing is playing
 playing_item = None  # the ListItem of what is playing
 playing_video = False
+started = []  # (url, listitem) passed to Player.play
+hidden = set()  # conditions getCondVisibility answers False to
 updates = []  # ListItems passed to Player.updateInfoTag
 
 
 def reset():
     global abort, playing_file, playing_item, playing_video
     abort, playing_file, playing_item, playing_video = False, "", None, False
-    del logs[:], builtins[:], waits[:], updates[:]
+    del logs[:], builtins[:], waits[:], updates[:], started[:]
+    hidden.clear()
 
 
 def log(msg, level=LOGDEBUG):
@@ -30,6 +33,14 @@ def getLanguage(format=ENGLISH_NAME, region=False):
     return "en" if format == ISO_639_1 else "English"
 
 
+def getCondVisibility(condition):
+    return condition not in hidden
+
+
+def sleep(milliseconds):
+    pass
+
+
 class Monitor:
     def waitForAbort(self, timeout=-1):
         waits.append(timeout)
@@ -42,6 +53,9 @@ class Player:
     def _require_playing(self):
         if not playing_file:
             raise RuntimeError("Kodi is not playing any media file")
+
+    def play(self, item="", listitem=None, windowed=False, startpos=-1):
+        started.append((item, listitem))
 
     def isPlayingAudio(self):
         return bool(playing_file) and not playing_video

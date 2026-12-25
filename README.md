@@ -7,8 +7,26 @@ dependencies. It has been run on Kodi 21.3 (Flatpak, Linux) only.
 
 ![Root folder in the Music window](docs/screenshots/root-music-window.png)
 
-The "Open TuneIn interface" row does nothing yet: the skinned interface it opens
-has not been written.
+## The TuneIn interface
+
+A full-screen interface of its own, for a remote control. Open it from Program
+add-ons, from "Open TuneIn interface" in the addon's folder, or with
+`RunScript(plugin.audio.tuneinradio)`.
+
+![Home while a station plays](docs/screenshots/ui-home-playing.png)
+![The Music category](docs/screenshots/ui-category.png)
+
+- Left and right move between the sidebar and the cards; back returns to the page
+  before, and closes the interface from the first one.
+- Select plays a station, or opens a category or show. The menu button (`C`) adds or
+  removes a favourite.
+- The bar at the bottom appears while audio plays.
+
+Station and show pages have no page of their own yet: a show opens as its shelves.
+Signing in uses Kodi's plain dialogs.
+
+`tools/make_skin.py` writes the skin XML and `tools/make_art.py` the textures. Edit
+those, not what they write.
 
 ## Verified
 
@@ -21,6 +39,9 @@ In Kodi 21.3, in a throwaway profile under Xvfb:
 - recents, and clearing history
 - the settings dialog
 - a station and a podcast episode start playing
+- the TuneIn interface, under Estuary: moving between sidebar, rows, grid and bar;
+  the sections; search; opening a genre and a show; back; playing from a card;
+  favourites; pause and stop; its skin file loads without errors in Kodi's log
 - the sign-in choices, link code and password keyboard appear and can be
   cancelled
 - with a silent audio device, the background service sets the player's title and
@@ -31,6 +52,8 @@ In Kodi 21.3, in a throwaway profile under Xvfb:
 - signing in and signing out: neither was ever completed
 - `dev_install.sh --real` against a real Kodi profile, and `--link`: never run
 - HLS streams: not deliberately tried
+- the TuneIn interface under any skin but Estuary, with a mouse or touch, and with no
+  network (unit tests only)
 - audible output
 - Kodi versions other than 21.3, including the Kodi 19 fallbacks
 - `tunein.np.image` falling back to the station's picture (unit tests only)
@@ -127,9 +150,13 @@ plugin. What the root listing sees:
 list was distinct, and running the addon looked the same as `ActivateWindow`.
 Favourites, menu items and widgets were not tried; they are expected to look like
 one of the rows above.
-Recommendation: do not auto-open from the plugin. Declare both extension points,
-so the Program add-ons entry opens the TuneIn interface and the Music add-ons
-entry stays a plain folder. The `open_ui_on_launch` setting then has no job.
+So the addon never opens the interface by itself. It declares both extension points:
+the Program add-ons entry opens the interface, and the Music add-ons entry and
+`Addons.ExecuteAddon` open the plain folder.
+
+**`xbmc.Player().play()` leaves the current window** for the visualisation unless it
+is given `windowed=True`. While a stream opens, Kodi shows its own busy dialog and
+ignores the remote; with a slow station that took about ten seconds.
 
 **Titles follow the stream.** Kodi replaces the title the addon sets with the
 title the stream sends (ICY), including an empty one; this was seen on BBC

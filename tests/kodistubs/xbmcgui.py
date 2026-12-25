@@ -147,3 +147,57 @@ class ListItem:
 
     def setContentLookup(self, enable):
         self.content_lookup = enable
+
+
+class Control:
+    """A label or a list, whichever the test's window uses it as."""
+
+    def __init__(self):
+        self.label, self.items, self.position = "", [], 0
+
+    def setLabel(self, label):
+        self.label = label
+
+    def reset(self):
+        self.items, self.position = [], 0
+
+    def addItems(self, items):
+        self.items.extend(items)
+
+    def getListItem(self, index):
+        return self.items[index]
+
+    def selectItem(self, position):
+        self.position = position
+
+    def getSelectedPosition(self):
+        return self.position
+
+
+class WindowXML(Window):
+    def __init__(self, xmlFilename, scriptPath, defaultSkin="Default", defaultRes="720p"):
+        self._properties, self.controls, self.focus = {}, {}, 0
+        self.files, self.closed = (xmlFilename, scriptPath, defaultSkin, defaultRes), False
+
+    def getControl(self, control_id):
+        return self.controls.setdefault(control_id, Control())
+
+    def setFocusId(self, control_id):
+        self.focus = control_id
+
+    def getFocusId(self):
+        return self.focus
+
+    def doModal(self):
+        self.onInit()
+
+    def close(self):
+        self.closed = True
+
+
+class Action:
+    def __init__(self, action_id):
+        self._id = action_id
+
+    def getId(self):
+        return self._id

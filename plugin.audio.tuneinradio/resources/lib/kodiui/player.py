@@ -47,24 +47,48 @@ def publish(guide_id: str, url: str) -> None:
     window.setProperty("tunein.guide_id", guide_id)
 
 
-def play(handle: int, guide_id: str) -> None:
-    try:
-        client = context.get_client()
-        streams = client.tune(guide_id)
-        if not streams:
-            raise TuneInError(context.string(30040))
-        url = resolve(streams, context.setting("quality"))
-    except TuneInError as error:
-        context.notify(error.message)
-        fail(handle)
-        return
+def _resolve(guide_id: str) -> tuple:
+    """(url, what to show, what to remember). Raises TuneInError."""
+    client = context.get_client()
+    streams = client.tune(guide_id)
+    if not streams:
+        raise TuneInError(context.string(30040))
+    url = resolve(streams, context.setting("quality"))
     item = _details(client, guide_id)
     listitem = xbmcgui.ListItem(path=url)
     if item:
         listitem.setLabel(item.title)
         set_info(listitem, item.title, item.subtitle)
         set_art(listitem, item.image)
+    return url, listitem, item
+
+
+def play(handle: int, guide_id: str) -> None:
+    """Answer Kodi, which is waiting on a plugin:// URL."""
+    try:
+        url, listitem, item = _resolve(guide_id)
+    except TuneInError as error:
+        context.notify(error.message)
+        fail(handle)
+        return
     xbmcplugin.setResolvedUrl(handle, True, listitem)
+    _started(guide_id, url, item)
+
+
+def resolve_and_play(guide_id: str, wanted=lambda: True) -> None:
+    """Start playing from the TuneIn interface, unless wanted() has turned false."""
+    try:
+        url, listitem, item = _resolve(guide_id)
+    except TuneInError as error:
+        if wanted():
+            context.notify(error.message)
+        return
+    if wanted():
+        xbmc.Player().play(url, listitem, windowed=True)  # not the visualisation
+        _started(guide_id, url, item)
+
+
+def _started(guide_id: str, url: str, item) -> None:
     publish(guide_id, url)
     if item:
         _remember(item)

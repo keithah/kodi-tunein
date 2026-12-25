@@ -25,6 +25,9 @@ def test_manifest():
     [plugin] = root.findall("extension[@point='xbmc.python.pluginsource']")
     assert plugin.get("library") == "default.py" and plugin.findtext("provides") == "audio"
     assert (ADDON / "default.py").is_file()
+    [script] = root.findall("extension[@point='xbmc.python.script']")
+    assert script.get("library") == "script.py" and script.findtext("provides") == "executable"
+    assert (ADDON / "script.py").is_file()
     [service] = root.findall("extension[@point='xbmc.service']")
     assert service.get("library") == "service.py" and (ADDON / "service.py").is_file()
     assets = root.findall("extension[@point='xbmc.addon.metadata']/assets/*")
@@ -37,11 +40,10 @@ def test_settings():
     root = settings()
     assert root.get("version") == "1"
     found = {s.get("id"): s for s in root.iter("setting")}
-    assert set(found) == {"quality", "open_ui_on_launch", "latlon", "locale",
+    assert set(found) == {"quality", "latlon", "locale",
                           "clear_history", "signin", "signout"}
     assert found["quality"].findtext("default") == "best"
     assert [o.text for o in found["quality"].iter("option")] == ["best", "balanced", "saver"]
-    assert found["open_ui_on_launch"].findtext("default") == "true"
     assert not found["locale"].findtext("default")
     for action in ("clear_history", "signin", "signout"):
         assert found[action].get("type") == "action"

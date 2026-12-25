@@ -1,0 +1,647 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by tools/make_skin.py: change it there. -->
+<window>
+<defaultcontrol always="true">1</defaultcontrol>
+<backgroundcolor>FF0B1B2B</backgroundcolor>
+<controls>
+<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><colordiffuse>FF0B1B2B</colordiffuse><texture>white.png</texture></control>
+<!-- Holds the focus for the moment before the lists have anything in them. -->
+<control type="button" id="1">
+  <left>-10</left><top>-10</top><width>1</width><height>1</height><label></label>
+  <texturefocus>white.png</texturefocus><texturenofocus>white.png</texturenofocus>
+  <onleft>100</onleft><onright>100</onright><onup>100</onup><ondown>100</ondown>
+</control>
+<control type="grouplist" id="300">
+  <left>328</left><top>112</top><width>1592</width><height>968</height>
+  <orientation>vertical</orientation><itemgap>-116</itemgap>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <onleft>100</onleft><onright>noop</onright><onup>noop</onup><ondown>606</ondown>
+  <visible>String.IsEqual(Window.Property(layout),shelves)</visible>
+
+<control type="label" id="311">
+  <width>1200</width><height>116</height><textoffsetx>16</textoffsetx>
+  <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>top</aligny><label></label>
+  <visible>Integer.IsGreater(Container(301).NumItems,0)</visible>
+</control>
+<control type="list" id="301">
+  <left>0</left><width>1592</width><height>484</height>
+  <orientation>horizontal</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright>
+  <visible>Integer.IsGreater(Container(301).NumItems,0)</visible>
+<itemlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group">
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></itemlayout>
+<focusedlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group"><animation effect="zoom" start="100" end="105" center="126,124" time="150" tween="sine" condition="Control.HasFocus(301)">Conditional</animation>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+<control type="image"><left>9</left><top>7</top><width>234</width><height>234</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(301)</visible><texture border="24">focus.png</texture></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>Control.HasFocus(301)</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></focusedlayout>
+</control>
+
+<control type="label" id="312">
+  <width>1200</width><height>116</height><textoffsetx>16</textoffsetx>
+  <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>top</aligny><label></label>
+  <visible>Integer.IsGreater(Container(302).NumItems,0)</visible>
+</control>
+<control type="list" id="302">
+  <left>0</left><width>1592</width><height>484</height>
+  <orientation>horizontal</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright>
+  <visible>Integer.IsGreater(Container(302).NumItems,0)</visible>
+<itemlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group">
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></itemlayout>
+<focusedlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group"><animation effect="zoom" start="100" end="105" center="126,124" time="150" tween="sine" condition="Control.HasFocus(302)">Conditional</animation>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+<control type="image"><left>9</left><top>7</top><width>234</width><height>234</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(302)</visible><texture border="24">focus.png</texture></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>Control.HasFocus(302)</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></focusedlayout>
+</control>
+
+<control type="label" id="313">
+  <width>1200</width><height>116</height><textoffsetx>16</textoffsetx>
+  <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>top</aligny><label></label>
+  <visible>Integer.IsGreater(Container(303).NumItems,0)</visible>
+</control>
+<control type="list" id="303">
+  <left>0</left><width>1592</width><height>484</height>
+  <orientation>horizontal</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright>
+  <visible>Integer.IsGreater(Container(303).NumItems,0)</visible>
+<itemlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group">
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></itemlayout>
+<focusedlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group"><animation effect="zoom" start="100" end="105" center="126,124" time="150" tween="sine" condition="Control.HasFocus(303)">Conditional</animation>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+<control type="image"><left>9</left><top>7</top><width>234</width><height>234</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(303)</visible><texture border="24">focus.png</texture></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>Control.HasFocus(303)</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></focusedlayout>
+</control>
+
+<control type="label" id="314">
+  <width>1200</width><height>116</height><textoffsetx>16</textoffsetx>
+  <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>top</aligny><label></label>
+  <visible>Integer.IsGreater(Container(304).NumItems,0)</visible>
+</control>
+<control type="list" id="304">
+  <left>0</left><width>1592</width><height>484</height>
+  <orientation>horizontal</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright>
+  <visible>Integer.IsGreater(Container(304).NumItems,0)</visible>
+<itemlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group">
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></itemlayout>
+<focusedlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group"><animation effect="zoom" start="100" end="105" center="126,124" time="150" tween="sine" condition="Control.HasFocus(304)">Conditional</animation>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+<control type="image"><left>9</left><top>7</top><width>234</width><height>234</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(304)</visible><texture border="24">focus.png</texture></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>Control.HasFocus(304)</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></focusedlayout>
+</control>
+
+<control type="label" id="315">
+  <width>1200</width><height>116</height><textoffsetx>16</textoffsetx>
+  <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>top</aligny><label></label>
+  <visible>Integer.IsGreater(Container(305).NumItems,0)</visible>
+</control>
+<control type="list" id="305">
+  <left>0</left><width>1592</width><height>484</height>
+  <orientation>horizontal</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright>
+  <visible>Integer.IsGreater(Container(305).NumItems,0)</visible>
+<itemlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group">
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></itemlayout>
+<focusedlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group"><animation effect="zoom" start="100" end="105" center="126,124" time="150" tween="sine" condition="Control.HasFocus(305)">Conditional</animation>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+<control type="image"><left>9</left><top>7</top><width>234</width><height>234</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(305)</visible><texture border="24">focus.png</texture></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>Control.HasFocus(305)</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></focusedlayout>
+</control>
+
+<control type="label" id="316">
+  <width>1200</width><height>116</height><textoffsetx>16</textoffsetx>
+  <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>top</aligny><label></label>
+  <visible>Integer.IsGreater(Container(306).NumItems,0)</visible>
+</control>
+<control type="list" id="306">
+  <left>0</left><width>1592</width><height>484</height>
+  <orientation>horizontal</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright>
+  <visible>Integer.IsGreater(Container(306).NumItems,0)</visible>
+<itemlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group">
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></itemlayout>
+<focusedlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group"><animation effect="zoom" start="100" end="105" center="126,124" time="150" tween="sine" condition="Control.HasFocus(306)">Conditional</animation>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+<control type="image"><left>9</left><top>7</top><width>234</width><height>234</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(306)</visible><texture border="24">focus.png</texture></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>Control.HasFocus(306)</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></focusedlayout>
+</control>
+
+<control type="label" id="331">
+  <width>1200</width><height>116</height><textoffsetx>16</textoffsetx>
+  <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>top</aligny><label></label>
+  <visible>Integer.IsGreater(Container(321).NumItems,0)</visible>
+</control>
+<control type="list" id="321">
+  <left>0</left><width>1592</width><height>484</height>
+  <orientation>horizontal</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright>
+  <visible>Integer.IsGreater(Container(321).NumItems,0)</visible>
+<itemlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group">
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></itemlayout>
+<focusedlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group"><animation effect="zoom" start="100" end="105" center="126,124" time="150" tween="sine" condition="Control.HasFocus(321)">Conditional</animation>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+<control type="image"><left>9</left><top>7</top><width>234</width><height>234</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(321)</visible><texture border="24">focus.png</texture></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>Control.HasFocus(321)</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></focusedlayout>
+</control>
+
+<control type="label" id="332">
+  <width>1200</width><height>116</height><textoffsetx>16</textoffsetx>
+  <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>top</aligny><label></label>
+  <visible>Integer.IsGreater(Container(322).NumItems,0)</visible>
+</control>
+<control type="list" id="322">
+  <left>0</left><width>1592</width><height>484</height>
+  <orientation>horizontal</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright>
+  <visible>Integer.IsGreater(Container(322).NumItems,0)</visible>
+<itemlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group">
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></itemlayout>
+<focusedlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group"><animation effect="zoom" start="100" end="105" center="126,124" time="150" tween="sine" condition="Control.HasFocus(322)">Conditional</animation>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+<control type="image"><left>9</left><top>7</top><width>234</width><height>234</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(322)</visible><texture border="24">focus.png</texture></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>Control.HasFocus(322)</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></focusedlayout>
+</control>
+
+<control type="label" id="333">
+  <width>1200</width><height>116</height><textoffsetx>16</textoffsetx>
+  <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>top</aligny><label></label>
+  <visible>Integer.IsGreater(Container(323).NumItems,0)</visible>
+</control>
+<control type="list" id="323">
+  <left>0</left><width>1592</width><height>484</height>
+  <orientation>horizontal</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright>
+  <visible>Integer.IsGreater(Container(323).NumItems,0)</visible>
+<itemlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group">
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></itemlayout>
+<focusedlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group"><animation effect="zoom" start="100" end="105" center="126,124" time="150" tween="sine" condition="Control.HasFocus(323)">Conditional</animation>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+<control type="image"><left>9</left><top>7</top><width>234</width><height>234</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(323)</visible><texture border="24">focus.png</texture></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>Control.HasFocus(323)</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></focusedlayout>
+</control>
+
+<control type="label" id="334">
+  <width>1200</width><height>116</height><textoffsetx>16</textoffsetx>
+  <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>top</aligny><label></label>
+  <visible>Integer.IsGreater(Container(324).NumItems,0)</visible>
+</control>
+<control type="list" id="324">
+  <left>0</left><width>1592</width><height>484</height>
+  <orientation>horizontal</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright>
+  <visible>Integer.IsGreater(Container(324).NumItems,0)</visible>
+<itemlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group">
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></itemlayout>
+<focusedlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group"><animation effect="zoom" start="100" end="105" center="126,124" time="150" tween="sine" condition="Control.HasFocus(324)">Conditional</animation>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+<control type="image"><left>9</left><top>7</top><width>234</width><height>234</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(324)</visible><texture border="24">focus.png</texture></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>Control.HasFocus(324)</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></focusedlayout>
+</control>
+
+<control type="label" id="335">
+  <width>1200</width><height>116</height><textoffsetx>16</textoffsetx>
+  <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>top</aligny><label></label>
+  <visible>Integer.IsGreater(Container(325).NumItems,0)</visible>
+</control>
+<control type="list" id="325">
+  <left>0</left><width>1592</width><height>484</height>
+  <orientation>horizontal</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright>
+  <visible>Integer.IsGreater(Container(325).NumItems,0)</visible>
+<itemlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group">
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></itemlayout>
+<focusedlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group"><animation effect="zoom" start="100" end="105" center="126,124" time="150" tween="sine" condition="Control.HasFocus(325)">Conditional</animation>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+<control type="image"><left>9</left><top>7</top><width>234</width><height>234</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(325)</visible><texture border="24">focus.png</texture></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>Control.HasFocus(325)</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></focusedlayout>
+</control>
+
+<control type="label" id="336">
+  <width>1200</width><height>116</height><textoffsetx>16</textoffsetx>
+  <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>top</aligny><label></label>
+  <visible>Integer.IsGreater(Container(326).NumItems,0)</visible>
+</control>
+<control type="list" id="326">
+  <left>0</left><width>1592</width><height>484</height>
+  <orientation>horizontal</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright>
+  <visible>Integer.IsGreater(Container(326).NumItems,0)</visible>
+<itemlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group">
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></itemlayout>
+<focusedlayout width="248" height="484"><control type="group"><top>52</top>
+<control type="group"><animation effect="zoom" start="100" end="105" center="126,124" time="150" tween="sine" condition="Control.HasFocus(326)">Conditional</animation>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+<control type="image"><left>9</left><top>7</top><width>234</width><height>234</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(326)</visible><texture border="24">focus.png</texture></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>Control.HasFocus(326)</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></focusedlayout>
+</control>
+</control>
+<control type="panel" id="400">
+  <left>328</left><top>112</top><width>1592</width><height>960</height>
+  <orientation>vertical</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright><onup>noop</onup><ondown>606</ondown>
+  <visible>String.IsEqual(Window.Property(layout),grid)</visible>
+<itemlayout width="248" height="322"><control type="group"><top>0</top>
+<control type="group">
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></itemlayout>
+<focusedlayout width="248" height="322"><control type="group"><top>0</top>
+<control type="group"><animation effect="zoom" start="100" end="105" center="126,124" time="150" tween="sine" condition="Control.HasFocus(400)">Conditional</animation>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture diffuse="card.png">$INFO[ListItem.Art(thumb)]</texture></control>
+<control type="image"><left>16</left><top>14</top><width>220</width><height>220</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><visible>String.IsEmpty(ListItem.Art(thumb))</visible><texture>card.png</texture></control>
+<control type="textbox"><left>28</left><top>34</top><width>196</width><height>180</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEmpty(ListItem.Art(thumb))</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(favorite))</visible><control type="image"><left>186</left><top>24</top><width>40</width><height>40</height><colordiffuse>CC0B1B2B</colordiffuse><texture>circle.png</texture></control><control type="image"><left>194</left><top>32</top><width>24</width><height>24</height><colordiffuse>FF14D8CC</colordiffuse><texture>icon-favorites.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(guide_id)) + String.IsEqual(ListItem.Property(guide_id),Window(Home).Property(tunein.guide_id))</visible><control type="image"><left>26</left><top>24</top><width>40</width><height>40</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control><control type="image"><left>32</left><top>30</top><width>28</width><height>28</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-playing.png</texture></control></control>
+<control type="group"><visible>!String.IsEmpty(ListItem.Property(premium))</visible><control type="image"><left>26</left><top>190</top><width>120</width><height>34</height><colordiffuse>E60B1B2B</colordiffuse><texture border="16">panel.png</texture></control><control type="label"><left>26</left><top>190</top><width>120</width><height>34</height><font>font10</font><textcolor>FF14D8CC</textcolor><align>center</align><aligny>center</aligny><label>Premium</label></control></control>
+<control type="image"><left>9</left><top>7</top><width>234</width><height>234</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(400)</visible><texture border="24">focus.png</texture></control>
+</control>
+<control type="label"><left>16</left><top>247</top><width>220</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><scroll>Control.HasFocus(400)</scroll><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>16</left><top>279</top><width>220</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(ListItem.Art(thumb))</visible><label>$INFO[ListItem.Label2]</label></control>
+</control></focusedlayout>
+</control>
+<control type="panel" id="410">
+  <left>328</left><top>112</top><width>1592</width><height>968</height>
+  <orientation>vertical</orientation>
+  <scrolltime tween="cubic" easing="out">300</scrolltime>
+  <preloaditems>2</preloaditems>
+  <onleft>100</onleft><onright>noop</onright><onup>noop</onup><ondown>606</ondown>
+  <visible>String.IsEqual(Window.Property(layout),tiles)</visible>
+<itemlayout width="316" height="166"><control type="image"><left>16</left><top>14</top><width>288</width><height>138</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><texture border="20">panel.png</texture></control><control type="textbox"><left>30</left><top>22</top><width>260</width><height>122</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Label][/B]</label></control></itemlayout>
+<focusedlayout width="316" height="166"><control type="group"><animation effect="zoom" start="100" end="105" center="160,83" time="150" tween="sine" condition="Control.HasFocus(410)">Conditional</animation><control type="image"><left>16</left><top>14</top><width>288</width><height>138</height><colordiffuse>$INFO[ListItem.Property(tint)]</colordiffuse><texture border="20">panel.png</texture></control><control type="textbox"><left>30</left><top>22</top><width>260</width><height>122</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Label][/B]</label></control><control type="image"><left>9</left><top>7</top><width>302</width><height>152</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(410)</visible><texture border="24">focus.png</texture></control></control></focusedlayout>
+</control>
+<control type="label" id="700"><left>328</left><top>440</top><width>1532</width><height>60</height><font>font13</font><textcolor>FFA9BACB</textcolor><align>center</align><aligny>center</aligny><visible>String.IsEqual(Window.Property(layout),message)</visible><label></label></control>
+<control type="image"><left>0</left><top>0</top><width>300</width><height>1080</height><colordiffuse>FF12283D</colordiffuse><texture>white.png</texture></control>
+<control type="list" id="100">
+  <left>0</left><top>140</top><width>300</width><height>800</height>
+  <orientation>vertical</orientation>
+  <onup>noop</onup><ondown>606</ondown><onleft>noop</onleft>
+  <onright condition="Control.IsVisible(400)">400</onright>
+  <onright condition="Control.IsVisible(410)">410</onright>
+  <onright condition="Control.IsVisible(300)">300</onright>
+  <itemlayout width="300" height="64">
+<control type="image"><left>24</left><top>0</top><width>252</width><height>1</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Property(divider))</visible><texture>white.png</texture></control>
+<control type="image"><left>32</left><top>16</top><width>32</width><height>32</height><colordiffuse>FF14D8CC</colordiffuse><visible>String.IsEqual(ListItem.Property(key),Window.Property(section))</visible><texture>$INFO[ListItem.Property(icon)]</texture></control>
+<control type="label"><left>80</left><top>4</top><width>200</width><height>56</height><font>font12</font><textcolor>FF14D8CC</textcolor><align>left</align><aligny>center</aligny><visible>String.IsEqual(ListItem.Property(key),Window.Property(section))</visible><label>$INFO[ListItem.Label]</label></control>
+<control type="image"><left>32</left><top>16</top><width>32</width><height>32</height><colordiffuse>FFA9BACB</colordiffuse><visible>!String.IsEqual(ListItem.Property(key),Window.Property(section))</visible><texture>$INFO[ListItem.Property(icon)]</texture></control>
+<control type="label"><left>80</left><top>4</top><width>200</width><height>56</height><font>font12</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEqual(ListItem.Property(key),Window.Property(section))</visible><label>$INFO[ListItem.Label]</label></control>
+<control type="image"><left>0</left><top>14</top><width>5</width><height>36</height><colordiffuse>FF14D8CC</colordiffuse><visible>String.IsEqual(ListItem.Property(key),Window.Property(section))</visible><texture>white.png</texture></control>
+  </itemlayout>
+  <focusedlayout width="300" height="64">
+<control type="image"><left>24</left><top>0</top><width>252</width><height>1</height><colordiffuse>FF1D3A55</colordiffuse><visible>!String.IsEmpty(ListItem.Property(divider))</visible><texture>white.png</texture></control>
+<control type="image"><left>12</left><top>4</top><width>276</width><height>56</height><colordiffuse>FF14D8CC</colordiffuse><visible>Control.HasFocus(100)</visible><texture border="20">panel.png</texture></control>
+<control type="image"><left>32</left><top>16</top><width>32</width><height>32</height><colordiffuse>FF0B1B2B</colordiffuse><visible>Control.HasFocus(100)</visible><texture>$INFO[ListItem.Property(icon)]</texture></control>
+<control type="label"><left>80</left><top>4</top><width>200</width><height>56</height><font>font12</font><textcolor>FF0B1B2B</textcolor><align>left</align><aligny>center</aligny><visible>Control.HasFocus(100)</visible><label>[B]$INFO[ListItem.Label][/B]</label></control>
+<control type="image"><left>32</left><top>16</top><width>32</width><height>32</height><colordiffuse>FF14D8CC</colordiffuse><visible>String.IsEqual(ListItem.Property(key),Window.Property(section)) + !Control.HasFocus(100)</visible><texture>$INFO[ListItem.Property(icon)]</texture></control>
+<control type="label"><left>80</left><top>4</top><width>200</width><height>56</height><font>font12</font><textcolor>FF14D8CC</textcolor><align>left</align><aligny>center</aligny><visible>String.IsEqual(ListItem.Property(key),Window.Property(section)) + !Control.HasFocus(100)</visible><label>$INFO[ListItem.Label]</label></control>
+<control type="image"><left>32</left><top>16</top><width>32</width><height>32</height><colordiffuse>FFA9BACB</colordiffuse><visible>!String.IsEqual(ListItem.Property(key),Window.Property(section)) + !Control.HasFocus(100)</visible><texture>$INFO[ListItem.Property(icon)]</texture></control>
+<control type="label"><left>80</left><top>4</top><width>200</width><height>56</height><font>font12</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEqual(ListItem.Property(key),Window.Property(section)) + !Control.HasFocus(100)</visible><label>$INFO[ListItem.Label]</label></control>
+<control type="image"><left>0</left><top>14</top><width>5</width><height>36</height><colordiffuse>FF14D8CC</colordiffuse><visible>String.IsEqual(ListItem.Property(key),Window.Property(section))</visible><texture>white.png</texture></control>
+  </focusedlayout>
+</control>
+<control type="image"><left>24</left><top>40</top><width>52</width><height>52</height><colordiffuse>FF14D8CC</colordiffuse><texture>circle.png</texture></control>
+<control type="image"><left>35</left><top>51</top><width>30</width><height>30</height><colordiffuse>FF0B1B2B</colordiffuse><texture>icon-play.png</texture></control>
+<control type="label"><left>90</left><top>34</top><width>200</width><height>40</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label>[B]TuneIn Radio[/B]</label></control>
+<control type="label"><left>90</left><top>68</top><width>200</width><height>28</height><font>font10</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><label>unofficial</label></control>
+<control type="label" id="200"><left>344</left><top>34</top><width>1200</width><height>60</height><font>font14</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label></label></control>
+<control type="label"><left>1620</left><top>34</top><width>260</width><height>60</height><font>font13</font><textcolor>FFA9BACB</textcolor><align>right</align><aligny>center</aligny><label>$INFO[System.Time]</label></control>
+<control type="group" id="500">
+  <left>1076</left><top>470</top><width>96</width><height>96</height>
+  <visible>!String.IsEmpty(Window.Property(busy))</visible>
+  <animation effect="fade" start="0" end="100" delay="150" time="150">Visible</animation>
+  <control type="image"><left>0</left><top>0</top><width>96</width><height>96</height><colordiffuse>FF14D8CC</colordiffuse><animation effect="rotate" start="360" end="0" center="48,48" time="1000" loop="true" condition="true">Conditional</animation><texture>spinner.png</texture></control>
+</control>
+
+<control type="group" id="600">
+  <left>0</left><top>964</top><width>1920</width><height>116</height>
+  <visible>Player.HasAudio</visible>
+  <animation effect="slide" start="0,116" end="0,0" time="250" tween="cubic">Visible</animation>
+<control type="image"><left>0</left><top>0</top><width>1920</width><height>116</height><colordiffuse>FF12283D</colordiffuse><texture>white.png</texture></control>
+<control type="image"><left>0</left><top>0</top><width>1920</width><height>2</height><colordiffuse>FF14D8CC</colordiffuse><texture>white.png</texture></control>
+<control type="image"><left>24</left><top>14</top><width>88</width><height>88</height><colordiffuse>FF1D3A55</colordiffuse><texture>card.png</texture></control>
+<control type="image"><left>48</left><top>38</top><width>40</width><height>40</height><colordiffuse>FFA9BACB</colordiffuse><texture>icon-music.png</texture></control>
+<control type="image" id="601"><left>24</left><top>14</top><width>88</width><height>88</height><aspectratio>scale</aspectratio><texture diffuse="card.png">$INFO[Window(Home).Property(tunein.np.image)]</texture></control>
+<control type="label" id="602"><left>136</left><top>18</top><width>1340</width><height>44</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(Window(Home).Property(tunein.np.title))</visible><label>[B]$INFO[Window(Home).Property(tunein.np.title)][/B]</label></control>
+<control type="label" id="603"><left>136</left><top>60</top><width>1340</width><height>36</height><font>font12</font><textcolor>FFA9BACB</textcolor><align>left</align><aligny>center</aligny><visible>!String.IsEmpty(Window(Home).Property(tunein.np.title))</visible><label>$INFO[Window(Home).Property(tunein.np.subtitle)]</label></control>
+<control type="label"><left>136</left><top>18</top><width>1340</width><height>80</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><visible>String.IsEmpty(Window(Home).Property(tunein.np.title))</visible><label>[B]$INFO[MusicPlayer.Title][/B]</label></control>
+
+<control type="button" id="604">
+  <left>1620</left><top>24</top><width>68</width><height>68</height><label></label>
+  <texturefocus colordiffuse="FF14D8CC">circle.png</texturefocus>
+  <texturenofocus colordiffuse="FF1D3A55">circle.png</texturenofocus>
+  <onleft>100</onleft><onright>605</onright>
+  <onup condition="Control.IsVisible(400)">400</onup>
+  <onup condition="Control.IsVisible(410)">410</onup>
+  <onup condition="Control.IsVisible(300)">300</onup>
+  <onup condition="Control.IsVisible(700)">100</onup>
+</control><control type="image"><left>1638</left><top>42</top><width>32</width><height>32</height><colordiffuse>FF0B1B2B</colordiffuse><visible>Control.HasFocus(604)</visible><texture>icon-heart-outline.png</texture></control><control type="image"><left>1638</left><top>42</top><width>32</width><height>32</height><colordiffuse>FFFFFFFF</colordiffuse><visible>!Control.HasFocus(604)</visible><texture>icon-heart-outline.png</texture></control>
+
+<control type="button" id="605">
+  <left>1712</left><top>24</top><width>68</width><height>68</height><label></label>
+  <texturefocus colordiffuse="FF14D8CC">circle.png</texturefocus>
+  <texturenofocus colordiffuse="FF1D3A55">circle.png</texturenofocus>
+  <onleft>604</onleft><onright>606</onright>
+  <onup condition="Control.IsVisible(400)">400</onup>
+  <onup condition="Control.IsVisible(410)">410</onup>
+  <onup condition="Control.IsVisible(300)">300</onup>
+  <onup condition="Control.IsVisible(700)">100</onup>
+</control><control type="image"><left>1730</left><top>42</top><width>32</width><height>32</height><colordiffuse>FF0B1B2B</colordiffuse><visible>Control.HasFocus(605)</visible><texture>icon-stop.png</texture></control><control type="image"><left>1730</left><top>42</top><width>32</width><height>32</height><colordiffuse>FFFFFFFF</colordiffuse><visible>!Control.HasFocus(605)</visible><texture>icon-stop.png</texture></control>
+
+<control type="button" id="606">
+  <left>1804</left><top>24</top><width>68</width><height>68</height><label></label>
+  <texturefocus colordiffuse="FF14D8CC">circle.png</texturefocus>
+  <texturenofocus colordiffuse="FF1D3A55">circle.png</texturenofocus>
+  <onleft>605</onleft><onright>noop</onright>
+  <onup condition="Control.IsVisible(400)">400</onup>
+  <onup condition="Control.IsVisible(410)">410</onup>
+  <onup condition="Control.IsVisible(300)">300</onup>
+  <onup condition="Control.IsVisible(700)">100</onup>
+</control><control type="image"><left>1822</left><top>42</top><width>32</width><height>32</height><colordiffuse>FF0B1B2B</colordiffuse><visible>Player.Paused + Control.HasFocus(606)</visible><texture>icon-play.png</texture></control><control type="image"><left>1822</left><top>42</top><width>32</width><height>32</height><colordiffuse>FFFFFFFF</colordiffuse><visible>Player.Paused + !Control.HasFocus(606)</visible><texture>icon-play.png</texture></control><control type="image"><left>1822</left><top>42</top><width>32</width><height>32</height><colordiffuse>FF0B1B2B</colordiffuse><visible>!Player.Paused + Control.HasFocus(606)</visible><texture>icon-pause.png</texture></control><control type="image"><left>1822</left><top>42</top><width>32</width><height>32</height><colordiffuse>FFFFFFFF</colordiffuse><visible>!Player.Paused + !Control.HasFocus(606)</visible><texture>icon-pause.png</texture></control>
+</control>
+</controls>
+</window>

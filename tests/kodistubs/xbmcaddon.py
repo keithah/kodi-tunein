@@ -28,6 +28,7 @@ class Addon:
 
     def getAddonInfo(self, id):
         return {"id": "plugin.audio.tuneinradio",
+                "path": "/addons/plugin.audio.tuneinradio",
                 "name": "TuneIn Radio (unofficial)",
                 "profile": "special://profile/addon_data/plugin.audio.tuneinradio/"}.get(id, "")
 
