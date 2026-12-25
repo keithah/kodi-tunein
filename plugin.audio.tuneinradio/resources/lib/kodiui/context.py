@@ -81,8 +81,9 @@ def log(message: str, level: int = xbmc.LOGINFO) -> None:
     xbmc.log("[%s] %s" % (ADDON_ID, message), level)
 
 
-def notify(message: str) -> None:
-    log(message)
+def notify(message: str, logged: str = "") -> None:
+    """logged: what to write to the log instead, if message says who somebody is."""
+    log(logged or message)
     xbmcgui.Dialog().notification(addon().getAddonInfo("name"), message)
 
 

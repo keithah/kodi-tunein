@@ -554,6 +554,20 @@ def test_leaving_the_dialog_just_as_tunein_links_the_device(
     assert home._vm.is_favorite("s2") and xbmcgui.dialogs == []
 
 
+@pytest.mark.parametrize("by_code", [True, False])
+def test_the_account_is_never_logged(home, client, threads, sign_in_dialog, by_code):
+    who = Account("me@example.com", "Example Listener")
+    client.replies.update(account=who, join=who)
+    sign_in_dialog["account"] = who
+    xbmcgui.answers["input"].extend(["me@example.com", "hunter2"])
+    home.onClick(CODE if by_code else PASSWORD)
+    threads.run()
+    assert xbmcgui.notifications[-1][1] == "Signed in as Example Listener"
+    log = repr(xbmc.logs)
+    assert "Signed in" in log
+    assert "me@example.com" not in log and "Example Listener" not in log
+
+
 @pytest.mark.parametrize("through_dialog", [True, False])
 def test_a_wrong_password(home, client, threads, sign_in_dialog, through_dialog):
     client.replies["join"] = TuneInError("Authentication failure", "403")

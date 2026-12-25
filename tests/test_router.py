@@ -574,6 +574,21 @@ def test_signin_password_is_never_stored_or_logged(run_plugin, server):
         assert b"s3cret" not in path.read_bytes()
 
 
+@pytest.mark.parametrize("linked", [LINKED, ok()])  # with a name, and without
+@pytest.mark.parametrize("by_code", [True, False])
+def test_the_account_is_never_logged(run_plugin, server, linked, by_code):
+    server.replies["Account:query"] = linked
+    xbmcgui.answers["select"].append(0 if by_code else 1)
+    xbmcgui.answers["input"].extend(["me@example.com", "s3cret-pw"])
+    run_plugin("signin", handle=-1)
+    if not by_code and linked is not LINKED:
+        assert xbmcgui.notifications[-1][1] == "Signed in as me@example.com"
+    run_plugin()  # its last entry says who is signed in
+    log = repr(xbmc.logs)
+    assert "Signed in" in log
+    assert "me@example.com" not in log and "example-listener" not in log
+
+
 def test_signin_wrong_password_is_not_logged(run_plugin, server):
     server.replies["Account:join"] = load("opml_account_join_bad.json")
     xbmcgui.answers["select"].append(1)

@@ -20,6 +20,10 @@ def signed_in_text(account: Account) -> str:
     return "%s %s" % (string(30051), name) if name else string(30050)
 
 
+def welcome(account: Account) -> None:
+    notify(signed_in_text(account), logged=string(30050))
+
+
 def signin() -> None:
     choice = xbmcgui.Dialog().select(string(30052), [string(30053), string(30054)])
     if choice == 0:
@@ -29,7 +33,7 @@ def signin() -> None:
     else:
         return
     if account:
-        notify(signed_in_text(account))
+        welcome(account)
         xbmc.executebuiltin("Container.Refresh")
 
 

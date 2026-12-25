@@ -273,7 +273,7 @@ class TuneInWindow(xbmcgui.WindowXML):
         dialog.start(self._vm)
         dialog.doModal()
         if dialog.account:
-            context.notify(account_ui.signed_in_text(dialog.account))
+            account_ui.welcome(dialog.account)
             self._change_account(lambda: True)
         else:  # the code may have been used in the moment the dialog closed
             self._sign_in(lambda: self._vm.refresh_account() or (
@@ -287,7 +287,7 @@ class TuneInWindow(xbmcgui.WindowXML):
         def sign_in() -> bool:
             account = ask()
             if account:
-                context.notify(account_ui.signed_in_text(account))
+                account_ui.welcome(account)
             return bool(account)
 
         self._change_account(sign_in)
