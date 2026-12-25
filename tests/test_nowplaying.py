@@ -395,14 +395,29 @@ def test_service_entry_point(monkeypatch, tmp_path, client):
     monkeypatch.setattr(xbmc.Monitor, "waitForAbort", wait)
     resolve()
     start()
-    service = runpy.run_path(str(SERVICE), run_name="__main__")
+    players = []
+    created = nowplaying._Player.__init__
+    monkeypatch.setattr(nowplaying._Player, "__init__",
+                        lambda self: created(self) or players.append(self))
+    runpy.run_path(str(SERVICE), run_name="__main__")
     assert client.calls == ["s32537"]
     assert timeouts == [4]  # a hung request must not hold up Kodi's shutdown
     assert window()["tunein.np.title"] == "The Morning Show"
+    # Kodi warns in its log about a script that ends with its player still referenced
+    [service_player] = players
+    assert service_player.updater is None
 
+
+def test_service_player_tells_the_updater_that_playback_restarted():
     restarts = []
-    monkeypatch.setattr(nowplaying.NowPlayingUpdater, "restarted", lambda self: restarts.append(1))
-    service["player"].onAVStarted()
+
+    class Updater:
+        restarted = staticmethod(lambda: restarts.append(1))
+
+    service_player = nowplaying._Player()
+    service_player.onAVStarted()  # nothing to tell yet
+    service_player.updater = Updater()
+    service_player.onAVStarted()
     assert restarts == [1]
 
 

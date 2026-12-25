@@ -21,7 +21,7 @@ def test_manifest():
     assert root.get("id") == "plugin.audio.tuneinradio"
     assert root.get("name") == "TuneIn Radio (unofficial)"
     assert [(i.get("addon"), i.get("version")) for i in root.findall("requires/import")] == [
-        ("xbmc.python", "3.0.0")]
+        ("xbmc.python", "3.0.1")]
     [plugin] = root.findall("extension[@point='xbmc.python.pluginsource']")
     assert plugin.get("library") == "default.py" and plugin.findtext("provides") == "audio"
     assert (ADDON / "default.py").is_file()

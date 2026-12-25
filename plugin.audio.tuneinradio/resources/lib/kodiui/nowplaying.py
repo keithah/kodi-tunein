@@ -164,3 +164,35 @@ class NowPlayingUpdater:
         window = xbmcgui.Window(HOME_WINDOW)
         for name in names:
             window.clearProperty(name)
+
+
+SERVICE_TIMEOUT = 4  # seconds: a hung request must not hold up Kodi's shutdown
+
+
+class _Client:
+    """Built for each request, so changed settings apply and a failure is retried."""
+
+    def now_playing(self, guide_id):
+        return context.get_client(timeout=SERVICE_TIMEOUT).now_playing(guide_id)
+
+
+class _Player(xbmc.Player):
+    updater = None
+
+    def onAVStarted(self):
+        if self.updater:
+            self.updater.restarted()
+
+
+def run_service() -> None:
+    """Run until Kodi shuts down, then let go of the player and the monitor.
+
+    Kodi logs a warning for a script that ends with either still referenced, and the
+    player and the updater refer to each other.
+    """
+    player = _Player()
+    player.updater = NowPlayingUpdater(_Client(), player, xbmc.Monitor())
+    try:
+        player.updater.run()
+    finally:
+        player.updater = None

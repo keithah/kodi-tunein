@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="plugin.audio.tuneinradio" name="TuneIn Radio (unofficial)" version="0.1.0" provider-name="unofficial">
+<addon id="plugin.audio.tuneinradio" name="TuneIn Radio (unofficial)" version="0.1.1" provider-name="keithah">
   <requires>
-    <import addon="xbmc.python" version="3.0.0"/>
+    <import addon="xbmc.python" version="3.0.1"/>
   </requires>
   <extension point="xbmc.python.pluginsource" library="default.py">
     <provides>audio</provides>
@@ -13,9 +13,15 @@
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">Listen to TuneIn radio and podcasts (unofficial)</summary>
     <description lang="en_GB">Browse, search and play stations and podcasts from TuneIn, and manage your favourites. This is an unofficial addon, not made or endorsed by TuneIn.</description>
+    <disclaimer lang="en_GB">Not made or endorsed by TuneIn. It uses interfaces TuneIn does not document, which can change or stop working without notice.</disclaimer>
     <platform>all</platform>
     <license>MIT</license>
+    <website>https://github.com/keithah/kodi-tunein</website>
     <source>https://github.com/keithah/kodi-tunein</source>
+    <news>0.1.1
+- Stations whose server calls the stream "audio/aacp" start again and again when played from a remote-control app
+- Radio streams start a little sooner
+- No warnings in Kodi's log when the add-on stops</news>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>

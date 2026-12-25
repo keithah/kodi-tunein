@@ -713,3 +713,23 @@ def test_any_other_failure_to_open_is_a_notification(monkeypatch):
     window.open_window()
     assert xbmcgui.notifications[-1][1] == "Something went wrong. See the Kodi log."
     assert "abcdef" not in repr(xbmc.logs) and "tunein.window" not in xbmcgui.windows[10000]
+
+
+def test_release_lets_go_of_the_player(ui):
+    # Kodi warns in its log about a script that ends with its player still referenced
+    watcher = ui._player
+    assert watcher.changed is not None
+    ui.release()
+    assert ui._player is None and watcher.changed is None
+    watcher.onAVStarted()  # something starts after the window has closed
+    ui.release()  # and a second call is harmless
+
+
+def test_open_window_releases_the_player(threads, tmp_path, monkeypatch):
+    monkeypatch.setattr(xbmcvfs, "profile", str(tmp_path))
+    released = []
+    monkeypatch.setattr(window.TuneInWindow, "release", lambda self: released.append(1))
+    monkeypatch.setattr(window.TuneInWindow, "doModal", lambda self: 1 / 0)
+    xbmcgui.reset()
+    window.open_window()
+    assert released == [1]  # also when the window ends with an error

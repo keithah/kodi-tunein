@@ -104,6 +104,16 @@ class TuneInWindow(xbmcgui.WindowXML):
         self._player = _Player()
         self._player.changed = self._show_playing
 
+    def release(self) -> None:
+        """Let go of the player once the window has closed.
+
+        The two refer to each other, and Kodi logs a warning for a script that ends
+        with a player still referenced.
+        """
+        if self._player is not None:
+            self._player.changed = None
+            self._player = None
+
     # Called by Kodi
 
     def onInit(self) -> None:
@@ -542,7 +552,10 @@ def open_window() -> None:
                               account_ui.new_device)
         window = TuneInWindow(XML, context.addon().getAddonInfo("path"), "Default", "1080i")
         window.start(viewmodel)
-        window.doModal()
+        try:
+            window.doModal()
+        finally:
+            window.release()
     except Exception as error:  # never show Kodi's error dialog
         context.notify(context.explain(error))
     finally:
