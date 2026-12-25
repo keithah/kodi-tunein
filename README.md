@@ -123,6 +123,16 @@ Follow-up after the re-review of those fixes, same day and setup (548 unit tests
 - unit tests only: streams left unasked when the time for asking runs out, Kodi being slow
   to answer while a stream opens, and a "started" signal that belongs to the stream before
 
+On a Mac, 2026-12-25, Kodi 22.0 RC2 with a real audio output (nobody listened; a playing
+clock on a real device is the evidence):
+
+- the folder listing: a station, a local station and a podcast episode played, the clock
+  ran and the track details showed; the interface played a station from a card
+- stations whose server calls the stream "audio/aacp" play again and again from the
+  folder listing, in Kodi's music player (see "Findings from real Kodi" for what happened
+  before); MP3 and HLS stations still play
+- KEXP's AAC stream started in about 10 seconds instead of 14; an AAC+ station in under 4
+
 ## Not verified
 
 - a dead stream skipped when played from the folder listing in Kodi (unit tests only; the
@@ -225,6 +235,19 @@ that already exist are kept as they are.
 The web server stays off, because Kodi cannot limit it to localhost.
 
 ## Findings from real Kodi
+
+- Kodi asks a stream's server what it is unless the addon says. Many servers answer
+  "audio/aacp" (10 of 120 stations sampled), and Kodi gives that to its video player.
+  Played from a `plugin://` address, that files the address in Kodi's video library, and
+  from then on Kodi refuses the item: "ListItem type must be audio or video type". The
+  station played once and never again, on Kodi 21.3 and 22.0 RC2. The folder listing now
+  names the format itself (from TuneIn's `media_type`) and turns the question off. A
+  station that Kodi filed before this fix stays refused until its row is removed from the
+  `files` table of Kodi's video database.
+- Kodi's music player connects to a radio stream about seven times before it plays. A
+  server that takes 1.7 seconds to accept a connection, as KEXP's does, therefore takes
+  12 to 14 seconds to start, with or without the addon. Naming the format saves two of
+  those connections. The rest is Kodi's.
 
 Observed on Kodi 21.3, Flatpak, under Xvfb. Without an audio device, playback was
 checked as far as the player starting and the decoder opening. The service was

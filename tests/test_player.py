@@ -249,3 +249,36 @@ def test_the_folder_listing_gets_a_stream_that_answers(server, monkeypatch):
     [(_, succeeded, listitem)] = xbmcplugin.resolved
     assert succeeded and listitem.getPath() == "http://s/ok"
     assert playing() == ("s1", "http://s/ok")
+
+
+def resolved(server, monkeypatch, **stream):
+    server.replies["Tune"] = ok(dict({"url": "http://s/a", "bitrate": "128"}, **stream))
+    xbmcplugin.reset()
+    player.play(7, "s1")
+    [(_, succeeded, listitem)] = xbmcplugin.resolved
+    assert succeeded
+    return listitem
+
+
+@pytest.mark.parametrize("media_type, mime_type", [
+    ("mp3", "audio/mpeg"), ("aac", "audio/aac"), ("AAC", "audio/aac"), ("ogg", "audio/ogg")])
+def test_the_folder_listing_tells_kodi_the_format(server, monkeypatch, media_type, mime_type):
+    """Asked, a server may say "audio/aacp": Kodi then uses its video player, files the
+    address in the video library, and Kodi 22 never plays it again."""
+    listitem = resolved(server, monkeypatch, media_type=media_type)
+    assert listitem.mime_type == mime_type and listitem.content_lookup is False
+
+
+@pytest.mark.parametrize("stream", [
+    {"media_type": "hls"}, {"media_type": "wma"}, {},
+    {"media_type": "aac", "url": "https://s/live.m3u8?x=1"},
+    {"media_type": "aac", "is_hls_advanced": "true"}])
+def test_kodi_finds_out_itself_what_the_addon_cannot_name(server, monkeypatch, stream):
+    listitem = resolved(server, monkeypatch, **stream)
+    assert not hasattr(listitem, "mime_type") and listitem.content_lookup is True
+
+
+def test_the_resolved_item_is_audio_even_without_details(server, monkeypatch):
+    server.replies["Describe"] = RuntimeError("no details")
+    listitem = resolved(server, monkeypatch, media_type="mp3")
+    assert listitem.is_audio and not hasattr(listitem, "is_video")

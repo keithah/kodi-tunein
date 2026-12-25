@@ -19,6 +19,8 @@ POLL_SECONDS = 0.1
 OPEN_SECONDS = 60  # the longest to wait for any of a station's streams to open
 TRY_SECONDS = 25  # for one of them; Kodi itself gives up after about 20
 QUIET_SECONDS = 3  # with no player and no message for so long, it was stopped
+# TuneIn's name for a format, and one for it that Kodi gives to its music player.
+MIME_TYPES = {"mp3": "audio/mpeg", "aac": "audio/aac", "ogg": "audio/ogg", "flac": "audio/flac"}
 FAILED_DIALOG = "okdialog"  # how Kodi says "Playback failed"
 DIALOG_HEADING = 1  # the control with that dialog's heading
 PLAYBACK_FAILED = 16026  # Kodi's own string, which is the heading
@@ -89,19 +91,36 @@ def play(handle: int, guide_id: str) -> None:
     """
     client = context.get_client()
     try:
-        url = next(_streams(client, guide_id)).url
+        stream = next(_streams(client, guide_id))
     except TuneInError as error:
         context.notify(_reason(error))
         fail(handle)
         return
+    url = stream.url
     item = _details(client, guide_id)
     listitem = xbmcgui.ListItem(path=url)
+    _say_what_it_is(listitem, stream)
     if item:
         listitem.setLabel(item.title)
         set_info(listitem, item.title, item.subtitle)
         set_art(listitem, item.image)
     xbmcplugin.setResolvedUrl(handle, True, listitem)
     _started(guide_id, url, item)
+
+
+def _say_what_it_is(listitem: xbmcgui.ListItem, stream: Stream) -> None:
+    """Tell Kodi the format, so that it does not ask the server.
+
+    Asked, many servers say "audio/aacp", which Kodi gives to its video player. That one
+    files the plugin:// address in the video library, and Kodi 22 then refuses to play it
+    ever again. Not asking also saves connections, which some servers are slow to accept.
+    The music tag is what makes the item audio to Kodi even with no details to show.
+    """
+    listitem.getMusicInfoTag()
+    mime_type = MIME_TYPES.get(stream.media_type.lower())
+    if mime_type and not stream.is_hls and not stream.url.split("?")[0].lower().endswith(".m3u8"):
+        listitem.setMimeType(mime_type)
+        listitem.setContentLookup(False)
 
 
 def resolve_and_play(guide_id: str, wanted=lambda: True) -> None:

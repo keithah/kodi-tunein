@@ -18,6 +18,8 @@ import socket
 import struct
 import sys
 
+# Kodi may listen on ::1 only, when something else has the port on 127.0.0.1.
+HOST = os.environ.get("KODI_RPC_HOST", "127.0.0.1")
 PORT = int(os.environ.get("KODI_RPC_PORT", "9099"))
 EVENT_PORT = int(os.environ.get("KODI_EVENT_PORT", "9787"))
 ADDON_ID = "plugin.audio.tuneinradio"
@@ -31,7 +33,7 @@ def call(method, params=None, timeout=60):
         request["params"] = params
     decoder, text = json.JSONDecoder(), ""
     utf8 = codecs.getincrementaldecoder("utf-8")()  # a character can span chunks
-    with socket.create_connection(("127.0.0.1", PORT), timeout=timeout) as connection:
+    with socket.create_connection((HOST, PORT), timeout=timeout) as connection:
         connection.sendall(json.dumps(request).encode())
         while True:
             chunk = connection.recv(65536)

@@ -146,6 +146,7 @@ class ListItem:
         self.info.update(infoLabels)
 
     def getMusicInfoTag(self):
+        self.is_audio = True  # asking for the tag is what makes an item audio to Kodi
         return InfoTagMusic(self.info)
 
     def getVideoInfoTag(self):
